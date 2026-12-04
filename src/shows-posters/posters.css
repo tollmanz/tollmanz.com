@@ -1,0 +1,1186 @@
+/* ==========================================================================
+   Version C: The Poster Wall
+   A screen-print-shop concert archive: warm paper, heavy ink, condensed
+   display type, slight rotation, tape/pin details. Light-only appearance --
+   this stylesheet sets color-scheme explicitly so dark-mode browsers don't
+   repaint it. Self-contained: no webfonts, no CDN, system font stacks only.
+   ========================================================================== */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- Design tokens ----------
+   3 paper tones + 6 ink colors, total, shared by every palette below.
+   Contrast-checked (WCAG): every ink hits >=4.5:1 against every paper at
+   body-copy size, except ink-mustard (~3.5-3.9:1), which is used only for
+   large display text and small decorative accents, never body copy. */
+:root {
+  color-scheme: light;
+
+  --paper-1: #f4ead2; /* cream */
+  --paper-2: #e9dcc0; /* tan */
+  --paper-3: #ece6d8; /* pale grey-paper */
+
+  --ink-black: #211a13;
+  --ink-red: #a5311f;
+  --ink-navy: #1c3654;
+  --ink-teal: #1c5a4c;
+  --ink-plum: #6a2f52;
+  --ink-mustard: #9c6a12;
+
+  --wall-dark: #241e18;
+  --wall-dark-2: #2c241c;
+  --cream-text: #f0e6cf;
+
+  --font-display:
+    "Futura", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Impact,
+    sans-serif;
+  --font-cond:
+    "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body.pw {
+  background: var(--paper-1);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring that reads on both the dark wall and light paper pages. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.55);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Palettes ----------
+   Paper + primary ink + accent ink, picked deterministically per show by
+   lib/poster-assign.js. Grouped by decade feel: 2000s (raw/high-contrast),
+   2010s (warmer), 2020s (cooler/cleaner). */
+.p-riso-red {
+  --paper: var(--paper-2);
+  --ink: var(--ink-black);
+  --accent: var(--ink-red);
+}
+.p-xerox-blue {
+  --paper: var(--paper-3);
+  --ink: var(--ink-black);
+  --accent: var(--ink-navy);
+}
+.p-sunfade {
+  --paper: var(--paper-1);
+  --ink: var(--ink-red);
+  --accent: var(--ink-black);
+}
+.p-teal-cream {
+  --paper: var(--paper-1);
+  --ink: var(--ink-teal);
+  --accent: var(--ink-black);
+}
+.p-mustard-navy {
+  --paper: var(--paper-2);
+  --ink: var(--ink-navy);
+  --accent: var(--ink-mustard);
+}
+.p-plum-paper {
+  --paper: var(--paper-3);
+  --ink: var(--ink-plum);
+  --accent: var(--ink-black);
+}
+.p-teal-red {
+  --paper: var(--paper-1);
+  --ink: var(--ink-black);
+  --accent: var(--ink-teal);
+}
+.p-navy-plum {
+  --paper: var(--paper-3);
+  --ink: var(--ink-navy);
+  --accent: var(--ink-plum);
+}
+
+/* ---------- Nav ---------- */
+.pw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--wall-dark);
+  color: var(--cream-text);
+  border-bottom: 4px solid var(--ink-red);
+}
+.pw-nav__brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+}
+.pw-nav__links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.pw-nav__links a {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.pw-nav__links a[aria-current="page"] {
+  border-bottom-color: var(--ink-red);
+}
+.pw-nav__links a:hover {
+  border-bottom-color: var(--cream-text);
+}
+
+/* ---------- Page hero ---------- */
+.pw-hero {
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) 1rem;
+  max-width: 60rem;
+}
+.pw-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  line-height: 0.95;
+}
+.pw-hero p {
+  margin-top: 0.6rem;
+  font-family: var(--font-cond);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  max-width: 42rem;
+}
+.pw-wall .pw-hero,
+.pw-wall .pw-nav__links a {
+  color: var(--cream-text);
+}
+.pw-wall .pw-hero {
+  color: var(--cream-text);
+}
+
+/* ==========================================================================
+   THE WALL
+   ========================================================================== */
+body.pw-wall {
+  background-color: var(--wall-dark);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.12) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0 1px,
+      transparent 1px 5px
+    ),
+    radial-gradient(
+      ellipse at 20% 10%,
+      rgba(255, 255, 255, 0.05),
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 80% 60%, rgba(0, 0, 0, 0.25), transparent 60%);
+  background-color: var(--wall-dark);
+}
+
+/* Filter chips: hidden by default (no-JS default state); a tiny inline
+   script at the end of the wall page un-hides the bar and wires it up. */
+.wall-filters {
+  margin: 0 clamp(1rem, 4vw, 2.5rem) 1.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--wall-dark-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.wall-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.wall-filters button[data-filter-value],
+.wall-filters button[data-filter-toggle] {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  color: var(--cream-text);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+.wall-filters button[aria-pressed="true"] {
+  background: var(--ink-red);
+  border-color: var(--ink-red);
+  color: #fff;
+}
+.wall-filters label {
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  color: var(--cream-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wall-filters select {
+  font: inherit;
+  background: var(--paper-1);
+  color: var(--ink-black);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+  padding: 0.25rem 0.4rem;
+}
+.wall-filters__count {
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  color: var(--cream-text);
+  opacity: 0.8;
+}
+
+/* Masonry via CSS columns -- fixed column width, natural item height. */
+.wall {
+  columns: 1;
+  column-gap: clamp(1rem, 3vw, 1.75rem);
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+@media (min-width: 560px) {
+  .wall {
+    columns: 2;
+  }
+}
+@media (min-width: 820px) {
+  .wall {
+    columns: 3;
+  }
+}
+@media (min-width: 1150px) {
+  .wall {
+    columns: 4;
+  }
+}
+@media (min-width: 1500px) {
+  .wall {
+    columns: 5;
+  }
+}
+
+.wall-item {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+}
+.wall-item[hidden] {
+  display: none;
+}
+.wall-item__link {
+  display: block;
+}
+
+/* Slight, stable per-item rotation -- pinned-to-the-wall feel. Reduced to
+   0 on hover/focus so the poster reads straight when you're looking at it,
+   and skipped entirely for reduced-motion users (it's a static tilt, not
+   an animation, but the straighten-on-hover *is* a transform transition). */
+.wall-item:nth-child(6n + 1) .frame {
+  transform: rotate(-1.1deg);
+}
+.wall-item:nth-child(6n + 2) .frame {
+  transform: rotate(0.7deg);
+}
+.wall-item:nth-child(6n + 3) .frame {
+  transform: rotate(-0.5deg);
+}
+.wall-item:nth-child(6n + 4) .frame {
+  transform: rotate(1.3deg);
+}
+.wall-item:nth-child(6n + 5) .frame {
+  transform: rotate(-1.4deg);
+}
+.wall-item:nth-child(6n + 6) .frame {
+  transform: rotate(0.5deg);
+}
+
+.frame {
+  position: relative;
+  display: block;
+  background: var(--paper-2);
+  padding: 0.5rem 0.5rem 0.75rem;
+  box-shadow:
+    0 12px 20px -10px rgba(0, 0, 0, 0.6),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+.wall-item__link:hover .frame,
+.wall-item__link:focus-visible .frame {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow:
+    0 16px 26px -10px rgba(0, 0, 0, 0.65),
+    0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.frame__img {
+  width: 100%;
+}
+.frame--small {
+  max-width: 62%;
+  margin: 0 auto;
+}
+.frame--gen {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+.frame--gen .poster-gen {
+  box-shadow:
+    0 12px 20px -10px rgba(0, 0, 0, 0.6),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.frame__pin {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f4f4, #9a9a9a 60%, #3f3f3f);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+.frame__pin--tl {
+  top: -6px;
+  left: 12px;
+}
+.frame__pin--tr {
+  top: -6px;
+  right: 12px;
+}
+.frame__pin--bl {
+  bottom: -6px;
+  left: 12px;
+}
+.frame__pin--br {
+  bottom: -6px;
+  right: 12px;
+}
+
+.frame__stamp {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  padding: 0.1em 0.5em;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: clamp(0.7rem, 3.4cqi, 1.1rem);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  background: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+[data-stamp="missed"] {
+  color: var(--ink-red);
+}
+[data-stamp="cancelled"] {
+  color: var(--ink-black);
+}
+[data-stamp="upcoming"] {
+  color: var(--ink-teal);
+}
+
+.frame__jrt {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  font-size: 1.1rem;
+  color: var(--ink-red);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.wall-item__caption {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  color: var(--cream-text);
+  line-height: 1.35;
+}
+.wall-item__caption strong {
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   GENERATED TYPOGRAPHIC POSTERS
+   One shared markup shape, six CSS-only layouts (tmpl-*), 8 palettes.
+   Container-query units (cqi) scale type with the poster's own box width
+   rather than the viewport, so the same poster reads well in a 1-column
+   mobile wall and a 5-column desktop wall without extra breakpoints.
+   ========================================================================== */
+.poster-gen {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  font-family: var(--font-body);
+}
+.poster-gen--detail {
+  width: min(100%, 30rem);
+  margin: 0 auto;
+}
+
+.poster-gen__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 9cqi 7cqi;
+  gap: 0.55em;
+}
+.poster-gen__eyebrow {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(0.55rem, 3.4cqi, 0.85rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.poster-gen__headliner {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 11.5cqi, 3.4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.poster-gen__support {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: clamp(0.68rem, 3.6cqi, 1.05rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.poster-gen__meta {
+  margin-top: 0.5em;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: clamp(0.6rem, 3cqi, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+.poster-gen__venue {
+  font-weight: 800;
+}
+.poster-gen__date,
+.poster-gen__city {
+  opacity: 0.85;
+}
+
+/* decorative elements, off by default -- each template turns on what it needs */
+.poster-gen__wedge,
+.poster-gen__ticker,
+.poster-gen__numblock {
+  display: none;
+}
+
+.poster-gen__stamp {
+  position: absolute;
+  z-index: 3;
+  top: 16%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  padding: 0.1em 0.6em;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: clamp(0.75rem, 5cqi, 1.5rem);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  background: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+.poster-gen[data-status="missed"] .poster-gen__stamp {
+  color: var(--ink-red);
+}
+.poster-gen[data-status="cancelled"] .poster-gen__stamp {
+  color: var(--ink-black);
+}
+.poster-gen[data-status="upcoming"] .poster-gen__stamp {
+  color: var(--ink-teal);
+}
+
+.poster-gen__jrt {
+  position: absolute;
+  z-index: 3;
+  bottom: 4cqi;
+  right: 4cqi;
+  font-size: clamp(0.9rem, 5cqi, 1.4rem);
+  color: var(--ink-red);
+}
+
+/* --- tmpl-stacked: the classic centered gig-poster bill. Base layout
+   already delivers this; a double rule top/bottom is its one flourish. --- */
+.tmpl-stacked .poster-gen__body {
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+/* --- tmpl-numerals: giant date numerals as the dominant graphic --- */
+.tmpl-numerals .poster-gen__numblock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding-top: 8cqi;
+  color: var(--accent);
+}
+.tmpl-numerals .poster-gen__num-day {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34cqi;
+  line-height: 0.82;
+}
+.tmpl-numerals .poster-gen__num-month,
+.tmpl-numerals .poster-gen__num-year {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 6.5cqi;
+  letter-spacing: 0.3em;
+}
+.tmpl-numerals .poster-gen__body {
+  padding-top: 2cqi;
+  gap: 0.35em;
+}
+.tmpl-numerals .poster-gen__headliner {
+  font-size: clamp(1.15rem, 8cqi, 2.2rem);
+}
+
+/* --- tmpl-marquee: repeating ticker border, ruled inner frame --- */
+.tmpl-marquee .poster-gen__ticker {
+  display: block;
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: clamp(0.45rem, 2.6cqi, 0.65rem);
+  line-height: 2.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.25em 0;
+}
+.tmpl-marquee .poster-gen__body {
+  border: 3px solid var(--ink);
+  margin: 5cqi;
+  padding: 6cqi 5cqi;
+}
+
+/* --- tmpl-diagonal: split two-tone diagonal wedge. Wedge = --ink (so the
+   paper-colored eyebrow text inside it always clears 4.5:1); headliner
+   sits in the paper zone colored with --accent (large text, >=3:1 is
+   enough and every accent clears that against every paper). --- */
+.tmpl-diagonal .poster-gen__wedge {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.tmpl-diagonal .poster-gen__body {
+  align-items: flex-end;
+  text-align: right;
+  justify-content: flex-end;
+  padding-bottom: 10cqi;
+}
+.tmpl-diagonal .poster-gen__eyebrow {
+  position: absolute;
+  z-index: 2;
+  top: 7cqi;
+  left: 7cqi;
+  text-align: left;
+  color: var(--paper);
+}
+.tmpl-diagonal .poster-gen__headliner {
+  color: var(--accent);
+}
+
+/* --- tmpl-swiss: minimalist left-aligned grid, ruled metadata row --- */
+.tmpl-swiss .poster-gen__body {
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-end;
+  padding-bottom: 9cqi;
+  gap: 0.4em;
+}
+.tmpl-swiss .poster-gen__eyebrow {
+  width: 100%;
+  border-top: 2px solid var(--ink);
+  padding-top: 0.5em;
+}
+.tmpl-swiss .poster-gen__headliner {
+  letter-spacing: -0.02em;
+}
+.tmpl-swiss .poster-gen__support {
+  color: var(--accent);
+}
+.tmpl-swiss .poster-gen__meta {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2em 1em;
+  border-top: 1px solid var(--ink);
+  padding-top: 0.5em;
+  text-align: left;
+}
+
+/* --- tmpl-festival: multi-day bill listing --- */
+.poster-gen__body--festival {
+  justify-content: flex-start;
+  padding-top: 9cqi;
+  gap: 0.5em;
+}
+.poster-gen__headliner--festival {
+  font-size: clamp(1.15rem, 8.5cqi, 2.6rem);
+}
+.poster-gen__days {
+  margin-top: 0.6em;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  border-top: 2px solid var(--ink);
+  padding-top: 0.6em;
+}
+.poster-gen__day-label {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: clamp(0.55rem, 3cqi, 0.8rem);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.poster-gen__day-bill {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: clamp(0.6rem, 3.2cqi, 0.9rem);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SHOW DETAIL PAGE
+   ========================================================================== */
+.pw-detail {
+  background: var(--paper-1);
+}
+
+.show-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+@media (min-width: 860px) {
+  .show-detail {
+    grid-template-columns: minmax(0, 22rem) 1fr;
+    align-items: start;
+  }
+}
+
+.show-detail__poster {
+  position: relative;
+}
+.show-detail__img {
+  width: 100%;
+  box-shadow:
+    0 16px 30px -12px rgba(0, 0, 0, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: var(--paper-2);
+}
+.show-detail__stamp {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  border: 4px solid currentColor;
+  border-radius: 5px;
+  padding: 0.15em 0.7em;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  background: rgba(255, 255, 255, 0.35);
+}
+.show-detail__stamp[data-stamp="missed"] {
+  color: var(--ink-red);
+}
+.show-detail__stamp[data-stamp="cancelled"] {
+  color: var(--ink-black);
+}
+.show-detail__stamp[data-stamp="upcoming"] {
+  color: var(--ink-teal);
+}
+.show-detail__jrt {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 1.6rem;
+  color: var(--ink-red);
+}
+
+.poster-credit {
+  margin-top: 0.75rem;
+  font-family: var(--font-cond);
+  font-size: 0.72rem;
+  color: #6b6152;
+  line-height: 1.5;
+}
+
+.show-detail__back h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 0.98;
+}
+.show-detail__meta {
+  margin-top: 0.4rem;
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  color: #4a4236;
+}
+.stamp-inline {
+  display: inline-block;
+  margin: 0.6rem 0.5rem 0 0;
+  padding: 0.2em 0.6em;
+  border: 2px solid var(--ink-red);
+  border-radius: 3px;
+  color: var(--ink-red);
+  font-family: var(--font-cond);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  transform: rotate(-1.5deg);
+}
+
+.billing,
+.day-sheets,
+.tracklist,
+.ticket-stub {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink-black);
+}
+.billing__label,
+.day-sheets__label,
+.tracklist__label,
+.day-sheet__head {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: var(--ink-red);
+  margin-bottom: 0.6rem;
+}
+
+.billing__list,
+.day-sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.billing__item,
+.day-sheet__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-cond);
+  font-size: 0.95rem;
+}
+.billing__item--headliner .billing__artist,
+.day-sheet__item--headliner .day-sheet__artist {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.billing__role {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  color: #6b6152;
+}
+.billing__note,
+.day-sheet__status {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #6b6152;
+}
+.day-sheet__time,
+.day-sheet__stage {
+  font-size: 0.78rem;
+  color: #6b6152;
+}
+.day-sheet {
+  margin-bottom: 1.1rem;
+}
+.day-sheet:last-child {
+  margin-bottom: 0;
+}
+
+.seen {
+  display: inline-block;
+  width: 0.9em;
+  font-size: 0.7em;
+}
+.seen--yes {
+  color: var(--ink-teal);
+}
+.seen--no {
+  color: #b3ab99;
+}
+
+.tracklist__list {
+  counter-reset: track;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.tracklist__list li {
+  counter-increment: track;
+  font-family: var(--font-cond);
+  font-size: 0.98rem;
+  padding-left: 1.8em;
+  position: relative;
+}
+.tracklist__list li::before {
+  content: counter(track, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--ink-red);
+  font-weight: 800;
+}
+.tracklist__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.ticket-stub {
+  display: flex;
+  align-items: stretch;
+  background: var(--paper-2);
+  border: 1px dashed var(--ink-black);
+  max-width: 26rem;
+}
+.ticket-stub__main {
+  flex: 1;
+  padding: 0.9rem 1rem;
+}
+.ticket-stub__label {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ticket-stub__vendor {
+  font-size: 0.78rem;
+  color: #6b6152;
+  margin-top: 0.2rem;
+}
+.ticket-stub__perf {
+  width: 0;
+  border-left: 2px dotted rgba(33, 26, 19, 0.4);
+  margin: 0.5rem 0;
+}
+.ticket-stub__stub {
+  padding: 0.9rem 1rem;
+  text-align: right;
+}
+.ticket-stub__price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+.ticket-stub__date {
+  font-size: 0.75rem;
+  color: #6b6152;
+}
+
+.show-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  max-width: 68rem;
+  margin: 1rem auto 0;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+  border-top: 3px solid var(--ink-black);
+  font-family: var(--font-cond);
+}
+.show-nav__prev,
+.show-nav__next {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.show-nav__prev {
+  text-align: left;
+}
+.show-nav__next {
+  text-align: right;
+}
+.show-nav__prev span,
+.show-nav__next span {
+  display: block;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-top: 0.15rem;
+}
+.show-nav__wall {
+  align-self: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink-red);
+  white-space: nowrap;
+}
+.show-detail__backlink {
+  text-align: center;
+  padding: 0 0 3rem;
+  font-family: var(--font-cond);
+}
+.show-detail__backlink a {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   TOUR MAP
+   ========================================================================== */
+body.pw-map {
+  background: var(--paper-3);
+}
+.tour-map {
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+.tour-map__svg {
+  width: 100%;
+  height: auto;
+  max-width: 62rem;
+  display: block;
+  margin: 0 auto;
+}
+.tour-map__state {
+  fill: var(--paper-1);
+  stroke: var(--ink-black);
+  stroke-width: 1;
+}
+.tour-map__star {
+  fill: var(--ink-red);
+  stroke: var(--ink-black);
+  stroke-width: 0.75;
+}
+
+.itinerary {
+  max-width: 62rem;
+  margin: 2.5rem auto 3rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+.itinerary h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  border-bottom: 3px double var(--ink-black);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+.itinerary__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem 2rem;
+}
+.itinerary__city-name {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1rem;
+  color: var(--ink-red);
+  border-bottom: 1px solid var(--ink-black);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+.itinerary__venues {
+  font-family: var(--font-cond);
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.itinerary__count {
+  color: var(--ink-red);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   THE HITS
+   ========================================================================== */
+body.pw-hits {
+  background: var(--paper-2);
+}
+.jukebox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.jukebox__item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--paper-1);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.4);
+}
+.jukebox__disc {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    var(--ink-black) 0 2px,
+    #3a3128 2px 4px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink-black);
+}
+.jukebox__hole {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--paper-1);
+}
+.jukebox__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.jukebox__title {
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 0.98rem;
+  overflow-wrap: break-word;
+}
+.jukebox__artist {
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  color: #6b6152;
+}
+.jukebox__count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-red);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}

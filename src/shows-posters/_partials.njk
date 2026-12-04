@@ -1,0 +1,224 @@
+---
+permalink: false
+eleventyExcludeFromCollections: true
+---
+{#- Shared markup for "Version C: The Poster Wall" (src/shows-posters/**).
+    Every page in this section is a fully self-contained HTML document --
+    doctype through </html> -- since this directory can't touch the site's
+    shared _includes/ or eleventy.config.js. htmlOpen()/htmlClose() stand in
+    for a layout template. -#}
+
+{%- macro htmlOpen(title, description, bodyClass="") -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/shows-posters/posters.css">
+</head>
+<body class="pw {{ bodyClass }}">
+{%- endmacro -%}
+
+{%- macro htmlClose() -%}
+</body>
+</html>
+{%- endmacro -%}
+
+{%- macro topNav(active) -%}
+<nav class="pw-nav" aria-label="Poster wall sections">
+  <a class="pw-nav__brand" href="/shows-posters/">The Poster Wall</a>
+  <span class="pw-nav__links">
+    <a href="/shows-posters/"{% if active == "wall" %} aria-current="page"{% endif %}>Wall</a>
+    <a href="/shows-posters/tour-map/"{% if active == "map" %} aria-current="page"{% endif %}>Tour map</a>
+    <a href="/shows-posters/hits/"{% if active == "hits" %} aria-current="page"{% endif %}>The hits</a>
+  </span>
+</nav>
+{%- endmacro -%}
+
+{#- Display title: site festivals show their name + edition (headliner is
+    blank on those records); everything else shows the canonical
+    (alias-rolled) headliner. Plain text, safe for alt/title attributes. -#}
+{%- macro showTitle(show) -%}
+{%- if show.festival -%}{{ show.festival.name }}{% if show.festival.edition %} {{ show.festival.edition }}{% endif %}{%- else -%}{{ show.canonicalHeadliner }}{%- endif -%}
+{%- endmacro -%}
+
+{#- One "seen" dot for a lineup act: filled = seen, hollow = not seen,
+    nothing at all when seen is the string "unknown" -- unmarked, per the
+    counting rules (seen figures are a floor, "unknown" isn't a no). -#}
+{%- macro seenMark(seen) -%}
+{%- if seen == true %}<span class="seen seen--yes" aria-label="Seen">●</span>{% elif seen == false %}<span class="seen seen--no" aria-label="Not seen">○</span>{% endif -%}
+{%- endmacro -%}
+
+{#- The generated typographic poster: six CSS-only layouts (stacked,
+    numerals, marquee, diagonal, swiss -- picked by hash for ordinary
+    shows -- plus a bespoke "festival" layout for multi-day site
+    festivals) crossed with 8 palettes grouped by decade feel. detail=true
+    renders it larger for the show page. -#}
+{%- macro generatedPoster(show, detail=false) -%}
+{%- set tmpl = posterTemplate(show) -%}
+{%- set pal = posterPalette(show) -%}
+{%- set title = showTitle(show) -%}
+{%- set support = billingLine(show.openers) -%}
+{%- set stamp = stampLabel(show.status) -%}
+{%- set flourish = posterFlourish(show) -%}
+{%- set doors = timeFmt(show.event_time) -%}
+{%- set dp = dateParts(show.event_date) -%}
+<div class="poster-gen tmpl-{{ tmpl }} p-{{ pal }}{% if detail %} poster-gen--detail{% endif %}" data-status="{{ show.status }}">
+{%- if tmpl == "festival" %}
+  <div class="poster-gen__body poster-gen__body--festival">
+    <p class="poster-gen__eyebrow">{{ show.cityLabel }}{% if show.festival.edition %} · {{ show.festival.edition }} EDITION{% endif %}</p>
+    <h2 class="poster-gen__headliner poster-gen__headliner--festival">{{ show.festival.name }}</h2>
+    <p class="poster-gen__venue">{{ show.venue.name }}</p>
+    <div class="poster-gen__days">
+      {%- for day in show.festival.days %}
+      <div class="poster-gen__day">
+        <p class="poster-gen__day-label">DAY {{ day.day }} · {{ dateFmtShort(day.date) }}</p>
+        <p class="poster-gen__day-bill">{{ festivalDayBill(show, day.day) }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+{%- else %}
+  <div class="poster-gen__wedge" aria-hidden="true"></div>
+  <p class="poster-gen__ticker" aria-hidden="true">{% for i in range(0, 6) %}★ {{ flourish }} {% endfor %}</p>
+  <div class="poster-gen__numblock" aria-hidden="true">
+    <span class="poster-gen__num-day">{{ dp.day }}</span>
+    <span class="poster-gen__num-month">{{ dp.monthShort }}</span>
+    <span class="poster-gen__num-year">{{ dp.year }}</span>
+  </div>
+  <div class="poster-gen__body">
+    <p class="poster-gen__eyebrow">{{ flourish }}{% if doors %} · DOORS {{ doors }}{% endif %}</p>
+    <h2 class="poster-gen__headliner">{{ title }}</h2>
+    {% if support %}<p class="poster-gen__support">{{ support }}</p>{% endif %}
+    <div class="poster-gen__meta">
+      <p class="poster-gen__venue">{{ show.venue.name }}</p>
+      <p class="poster-gen__city">{{ show.cityLabel }}</p>
+      <p class="poster-gen__date">{{ dateFmtShort(show.event_date) }}</p>
+    </div>
+  </div>
+{%- endif %}
+{%- if stamp %}<div class="poster-gen__stamp" data-stamp="{{ show.status }}">{{ stamp }}</div>{% endif %}
+{%- if show.jrt_attended %}<span class="poster-gen__jrt" title="With my daughter">♥</span>{% endif %}
+</div>
+{%- endmacro -%}
+
+{#- One wall tile: a real poster photo when the show has one, otherwise the
+    generated typographic poster. Framed consistently either way, with a
+    hash-picked pin corner and, for non-attended shows, a stamp. -#}
+{%- macro wallItem(show) -%}
+{%- set title = showTitle(show) -%}
+{%- set stamp = stampLabel(show.status) -%}
+{%- set corner = posterPinCorner(show) -%}
+<li class="wall-item" data-decade="{{ decadeLabel(show.year) }}" data-year="{{ show.year }}" data-status="{{ show.status }}" data-city="{{ show.citySlugValue }}" data-real="{{ "1" if show.poster else "0" }}" data-jrt="{{ "1" if show.jrt_attended else "0" }}">
+  <a class="wall-item__link" href="/shows-posters/show/{{ show.concert_id }}/" aria-label="{{ title }}, {{ show.venue.name }}, {{ dateFmtShort(show.event_date) }}">
+    {%- if show.poster %}
+    <span class="frame frame--photo{% if show.poster.quality == "low" %} frame--small{% endif %}">
+      <img eleventy:ignore class="frame__img" src="{{ show.poster.webPath }}" width="{{ show.poster.width }}" height="{{ show.poster.height }}" loading="lazy" decoding="async" alt="Poster for {{ title }} at {{ show.venue.name }}, {{ show.year }}">
+      <span class="frame__pin frame__pin--{{ corner }}" aria-hidden="true"></span>
+      {%- if stamp %}<span class="frame__stamp" data-stamp="{{ show.status }}">{{ stamp }}</span>{% endif %}
+      {%- if show.jrt_attended %}<span class="frame__jrt" title="With my daughter">♥</span>{% endif %}
+    </span>
+    <span class="wall-item__caption"><strong>{{ title }}</strong> — {{ show.venue.name }}, {{ show.cityLabel }} · {{ dateFmtShort(show.event_date) }}</span>
+    {%- else %}
+    <span class="frame frame--gen">
+      {{ generatedPoster(show) }}
+      <span class="frame__pin frame__pin--{{ corner }}" aria-hidden="true"></span>
+    </span>
+    {%- endif %}
+  </a>
+</li>
+{%- endmacro -%}
+
+{#- "Back of the poster" detail-page fragments. -#}
+
+{%- macro lineupList(show) -%}
+<div class="billing">
+  <p class="billing__label">Billing</p>
+  <ul class="billing__list">
+    {%- for act in show.lineup %}
+    <li class="billing__item billing__item--{{ act.role }}">
+      {{ seenMark(act.seen) }}
+      <span class="billing__artist">{{ act.artist }}</span>
+      <span class="billing__role">{{ humanize(act.role) }}</span>
+      {%- if act.set_status %}<span class="billing__note">{{ act.set_status }}{% if act.set_note %} — {{ act.set_note }}{% endif %}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endmacro -%}
+
+{%- macro festivalDaySheets(show) -%}
+{%- if show.festival %}
+<div class="day-sheets">
+  <p class="day-sheets__label">Day sheets</p>
+  {%- for day in show.festival.days %}
+  <div class="day-sheet">
+    <p class="day-sheet__head">Day {{ day.day }} · {{ dateFmtShort(day.date) }}{% if day.status != "attended" %} · {{ day.status | capitalize }}{% endif %}</p>
+    <ul class="day-sheet__list">
+      {%- for act in festivalDayActs(show, day.day) %}
+      <li class="day-sheet__item{% if act.role == "headliner" or act.role == "co-headliner" %} day-sheet__item--headliner{% endif %}">
+        {{ seenMark(act.seen) }}
+        <span class="day-sheet__artist">{{ act.artist }}</span>
+        {%- if act.set_time %}<span class="day-sheet__time">{{ act.set_time }}</span>{% endif %}
+        {%- if act.stage %}<span class="day-sheet__stage">{{ act.stage }}</span>{% endif %}
+        {%- if act.set_status %}<span class="day-sheet__status">{{ act.set_status }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</div>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro setlistTracks(show) -%}
+{%- if show.hasSetlist %}
+<div class="tracklist">
+  <p class="tracklist__label">Setlist</p>
+  <ol class="tracklist__list">
+    {%- for song in show.setlist %}<li>{{ song }}</li>{% endfor %}
+  </ol>
+  {%- if show.setlistfm_url %}<a class="tracklist__link" href="{{ show.setlistfm_url }}">View on setlist.fm →</a>{% endif %}
+</div>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro ticketStub(show) -%}
+{%- if show.tickets and show.tickets.total_cost != null %}
+<div class="ticket-stub">
+  <div class="ticket-stub__main">
+    <p class="ticket-stub__label">Admit {{ show.tickets.num_tickets }}</p>
+    {%- if show.tickets.vendors and show.tickets.vendors.length %}<p class="ticket-stub__vendor">{{ show.tickets.vendors | join(", ") }}</p>{% endif %}
+  </div>
+  <div class="ticket-stub__perf" aria-hidden="true"></div>
+  <div class="ticket-stub__stub">
+    <p class="ticket-stub__price">{{ moneyFmt(show.tickets.total_cost) }}</p>
+    <p class="ticket-stub__date">{{ dateFmtShort(show.event_date) }}</p>
+  </div>
+</div>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro posterCredit(show) -%}
+{%- if show.poster %}
+<p class="poster-credit">
+  {%- if show.poster.attribution -%}
+  {{ show.poster.attribution }}
+  {%- else -%}
+  Poster{% if show.poster.poster_artist %} by {{ show.poster.poster_artist }}{% endif %}{% if show.poster.source_site %}, via {{ show.poster.source_site }}{% endif %}.
+  {%- endif %}
+</p>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro prevNextNav(prevShow, nextShow) -%}
+<nav class="show-nav" aria-label="Adjacent shows">
+  {%- if prevShow %}<a class="show-nav__prev" href="/shows-posters/show/{{ prevShow.concert_id }}/">← {{ dateFmtShort(prevShow.event_date) }}<br><span>{{ showTitle(prevShow) }}</span></a>{% else %}<span class="show-nav__spacer"></span>{% endif %}
+  <a class="show-nav__wall" href="/shows-posters/">Back to the wall</a>
+  {%- if nextShow %}<a class="show-nav__next" href="/shows-posters/show/{{ nextShow.concert_id }}/">{{ dateFmtShort(nextShow.event_date) }} →<br><span>{{ showTitle(nextShow) }}</span></a>{% else %}<span class="show-nav__spacer"></span>{% endif %}
+</nav>
+{%- endmacro -%}
