@@ -1,0 +1,81 @@
+---
+pagination:
+  data: shows.artists
+  size: 1
+  alias: artist
+permalink: "/shows/artists/{{ artist.slug }}/index.html"
+eleventyComputed:
+  title: "{{ artist.name }}"
+  description: "{{ artist.name }}: {{ artist.seenCount }} shows seen, with dates, venues and songs heard live."
+---
+{%- from "../_partials.njk" import stylesheet, subnav, showTitle with context -%}
+{{ stylesheet() }}
+
+{#- Nunjucks's selectattr only tests truthiness of an attribute, not equality
+    against a value, so filtering by artist name needs a plain loop. -#}
+{%- set songsHeard = [] -%}
+{%- for song in shows.songs -%}
+  {%- if song.artist == artist.name -%}{%- set _ = songsHeard.push(song) -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="shows">
+  {{ subnav("artists") }}
+
+  <header class="shows-detail__header">
+    <h1 class="shows-detail__title">{{ artist.name }}</h1>
+    <p class="shows-detail__meta">
+      {{ pluralize(artist.seenCount, "show") }} seen
+      {%- if artist.info and artist.info.origin %} &middot; {{ artist.info.origin }}{% endif -%}
+      {%- if artist.info and artist.info.formed_year %} &middot; formed {{ artist.info.formed_year }}{% endif -%}
+    </p>
+    {% if artist.info %}
+      <p class="shows-artist-links">
+        {% if artist.info.website %}<a href="{{ artist.info.website }}">Official site</a>{% endif %}
+        {% for key, url in artist.info.links %}<a href="{{ url }}">{{ key | capitalize }}</a>{% endfor %}
+      </p>
+      {% if artist.info.note %}<p class="shows-note">{{ artist.info.note }}</p>{% endif %}
+    {% endif %}
+  </header>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">Appearances</h2>
+    <ul class="shows-list">
+      {% for ap in artist.appearances %}
+        <li class="shows-row">
+          <a class="shows-row__link" href="/shows/{{ ap.concert.concert_id }}/">
+            <span class="shows-row__date">{{ dateFmtShort(ap.concert.event_date) }}</span>
+            <span class="shows-row__body">
+              <span class="shows-row__title">{{ showTitle(ap.concert) }}</span>
+              <span class="shows-row__venue">{{ ap.concert.venue.name }}, {{ ap.concert.cityLabel }}</span>
+              <span class="shows-row__tags">
+                <span class="shows-marker">{{ ap.role }}</span>
+                {%- if ap.asBilled != artist.name %}<span class="shows-marker">as {{ ap.asBilled }}</span>{% endif -%}
+                {%- if ap.seen == false %}<span class="shows-marker">not seen</span>{% endif -%}
+                {%- if ap.concert.status != "attended" %}<span class="shows-badge shows-badge--{{ ap.concert.status }}">{{ ap.concert.status | capitalize }}</span>{% endif -%}
+              </span>
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if songsHeard | length %}
+    <section class="shows-section">
+      <h2 class="shows-section__title">Songs heard</h2>
+      <table class="shows-songs-table">
+        <thead>
+          <tr><th class="shows-num">Times</th><th>Song</th></tr>
+        </thead>
+        <tbody>
+          {% for song in songsHeard | sort(true, false, "count") %}
+            <tr>
+              <td class="shows-num">{{ song.count }}</td>
+              <td>{{ song.title }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+</div>

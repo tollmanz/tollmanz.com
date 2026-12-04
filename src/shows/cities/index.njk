@@ -1,0 +1,45 @@
+---
+title: Cities
+permalink: /shows/cities/
+description: Every city Zack Tollman has seen a show in, ranked by shows attended.
+---
+{%- from "../_partials.njk" import stylesheet, subnav with context -%}
+{{ stylesheet() }}
+
+{%- set attended = shows.cities | selectattr("attendedCount", "greaterthan", 0) | list -%}
+{%- set neverAttended = shows.cities | rejectattr("attendedCount", "greaterthan", 0) | list -%}
+
+<div class="shows">
+  {{ subnav("cities") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Cities</h1>
+    <p class="shows-hero__lede">
+      {{ shows.profile.distinct_cities }} cities attended, topped by {{ shows.profile.top_cities[0][0] }} at {{ shows.profile.top_cities[0][1] }} shows.
+    </p>
+  </header>
+
+  <section class="shows-section">
+    <ul class="shows-entity-list">
+      {% for city in attended %}
+        <li>
+          <a href="/shows/cities/{{ city.slug }}/">
+            <span class="shows-entity-list__name">{{ city.label }}</span>
+            <span class="shows-entity-list__meta">{{ pluralize(city.venueCount, "venue") }} &middot; {{ pluralize(city.attendedCount, "show") }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if neverAttended.length %}
+    <section class="shows-section">
+      <h2 class="shows-section__title">Booked, not attended</h2>
+      <ul class="shows-az">
+        {% for city in neverAttended | sort(false, false, "label") %}
+          <li><a href="/shows/cities/{{ city.slug }}/">{{ city.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>

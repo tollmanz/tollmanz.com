@@ -1,0 +1,36 @@
+---
+title: With my daughter
+permalink: /shows/with-my-daughter/
+description: Shows my daughter was at, including her first.
+---
+{%- from "../_partials.njk" import stylesheet, subnav, showTitle, statusBadge with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("jrt") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">With my daughter</h1>
+    <p class="shows-jrt-intro">
+      {{ pluralize(shows.jrtShows.length, "show") }} my daughter has been to, first one included.
+    </p>
+  </header>
+
+  <ul class="shows-list">
+    {% for c in shows.jrtShows %}
+      <li class="shows-row{% if c.jrt_first_show %} shows-jrt-first{% endif %}">
+        <a class="shows-row__link" href="/shows/{{ c.concert_id }}/">
+          <span class="shows-row__date">{{ dateFmtShort(c.event_date) }}</span>
+          <span class="shows-row__body">
+            <span class="shows-row__title">{{ showTitle(c) }}</span>
+            <span class="shows-row__venue">{{ c.venue.name }}, {{ c.cityLabel }}</span>
+            <span class="shows-row__tags">
+              {% if c.jrt_first_show %}<span class="shows-marker">Her first show</span>{% endif %}
+              {{ statusBadge(c.status) }}
+            </span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
