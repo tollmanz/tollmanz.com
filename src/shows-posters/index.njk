@@ -1,0 +1,113 @@
+---
+permalink: /shows-posters/
+---
+{%- from "./_partials.njk" import htmlOpen, htmlClose, topNav, wallItem with context -%}
+{{ htmlOpen("The Poster Wall — 26 years of shows", "All " ~ shows.concerts.length ~ " shows, 2000-2027, as gig posters: " ~ posterStats.real ~ " real prints, " ~ posterStats.generated ~ " generated on the spot. Newest first.", "pw-wall") }}
+{{ topNav("wall") }}
+<header class="pw-hero">
+  <h1>The Poster Wall</h1>
+  <p>{{ shows.profile.count }} shows attended, {{ posterStats.total }} on the wall. {{ posterStats.real }} real prints, {{ posterStats.generated }} typeset from scratch. Newest first.</p>
+</header>
+
+<div class="wall-filters" hidden>
+  <div class="wall-filters__row" data-filter-group="decade">
+    <button type="button" data-filter-value="all" aria-pressed="true">All decades</button>
+    <button type="button" data-filter-value="2000s" aria-pressed="false">2000s</button>
+    <button type="button" data-filter-value="2010s" aria-pressed="false">2010s</button>
+    <button type="button" data-filter-value="2020s" aria-pressed="false">2020s</button>
+  </div>
+  <div class="wall-filters__row" data-filter-group="status">
+    <button type="button" data-filter-value="all" aria-pressed="true">All shows</button>
+    <button type="button" data-filter-value="attended" aria-pressed="false">Attended</button>
+    <button type="button" data-filter-value="missed" aria-pressed="false">Missed</button>
+    <button type="button" data-filter-value="cancelled" aria-pressed="false">Cancelled</button>
+    <button type="button" data-filter-value="upcoming" aria-pressed="false">Upcoming</button>
+  </div>
+  <div class="wall-filters__row">
+    <label>City
+      <select data-filter-select="city">
+        <option value="all">All cities</option>
+        {%- for city in shows.cities %}
+        <option value="{{ city.slug }}">{{ city.label }} ({{ city.attendedCount }})</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <label>Year
+      <select data-filter-select="year">
+        <option value="all">All years</option>
+        {%- for y in shows.years %}
+        <option value="{{ y.year }}">{{ y.year }}</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <button type="button" data-filter-toggle="real" aria-pressed="false">Real posters only</button>
+    <button type="button" data-filter-toggle="jrt" aria-pressed="false">With my daughter</button>
+  </div>
+  <p class="wall-filters__count" aria-live="polite"></p>
+</div>
+
+<ul class="wall">
+  {%- for show in shows.concerts %}
+  {{ wallItem(show) }}
+  {%- endfor %}
+</ul>
+
+<script>
+(function () {
+  var bar = document.querySelector(".wall-filters");
+  if (!bar) return;
+  bar.hidden = false;
+
+  var items = Array.prototype.slice.call(document.querySelectorAll(".wall-item"));
+  var state = { decade: "all", status: "all", city: "all", year: "all", real: false, jrt: false };
+
+  function apply() {
+    var visible = 0;
+    items.forEach(function (item) {
+      var ok = true;
+      if (state.decade !== "all" && item.dataset.decade !== state.decade) ok = false;
+      if (state.status !== "all" && item.dataset.status !== state.status) ok = false;
+      if (state.city !== "all" && item.dataset.city !== state.city) ok = false;
+      if (state.year !== "all" && item.dataset.year !== state.year) ok = false;
+      if (state.real && item.dataset.real !== "1") ok = false;
+      if (state.jrt && item.dataset.jrt !== "1") ok = false;
+      item.hidden = !ok;
+      if (ok) visible += 1;
+    });
+    var count = bar.querySelector(".wall-filters__count");
+    if (count) count.textContent = visible + " of " + items.length + " shows shown";
+  }
+
+  bar.querySelectorAll("[data-filter-group]").forEach(function (group) {
+    group.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter-value]");
+      if (!btn) return;
+      var key = group.getAttribute("data-filter-group");
+      state[key] = btn.getAttribute("data-filter-value");
+      Array.prototype.forEach.call(group.querySelectorAll("[data-filter-value]"), function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      apply();
+    });
+  });
+
+  bar.querySelectorAll("[data-filter-select]").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      state[sel.getAttribute("data-filter-select")] = sel.value;
+      apply();
+    });
+  });
+
+  bar.querySelectorAll("[data-filter-toggle]").forEach(function (tog) {
+    tog.addEventListener("click", function () {
+      var key = tog.getAttribute("data-filter-toggle");
+      state[key] = !state[key];
+      tog.setAttribute("aria-pressed", String(state[key]));
+      apply();
+    });
+  });
+
+  apply();
+})();
+</script>
+{{ htmlClose() }}

@@ -50,6 +50,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/media/pdf");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
 
+  // Concert poster images for the show archive prototypes, served from the
+  // handoff package copy. Templates reference them with the eleventy:ignore
+  // attribute so the image transform plugin leaves them alone.
+  eleventyConfig.addPassthroughCopy({
+    "data/handoff/posters": "shows-assets/posters",
+  });
+
   // RUM bundle, built by `npm run build:js` into build/js when RUM is enabled.
   // Only copy it when present, so the default (RUM_MODE=off) build stays clean.
   if (fs.existsSync("build/js")) {

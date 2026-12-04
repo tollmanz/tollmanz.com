@@ -1,0 +1,58 @@
+---
+title: Shows
+permalink: /shows/
+description: Every concert, festival and comedy show Zack Tollman has bought a ticket to since 2000, attended or not.
+---
+{%- from "./_partials.njk" import stylesheet, subnav, concertRow with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("index") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Shows</h1>
+    <p class="shows-hero__lede">
+      A concert-going archive: {{ shows.profile.count }} shows attended across {{ shows.years.length }} years, plus every missed, cancelled and upcoming ticket bought along the way. {{ shows.profile.record_count }} records in total, from {{ shows.meta.date_range[0].slice(0, 4) }} to {{ shows.meta.date_range[1].slice(0, 4) }}.
+    </p>
+    <dl class="shows-stats">
+      <div class="shows-stat">
+        <dt>Shows attended</dt>
+        <dd>{{ shows.profile.count }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Artists seen</dt>
+        <dd>{{ shows.profile.distinct_artists }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Venues</dt>
+        <dd>{{ shows.profile.distinct_venues }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Cities</dt>
+        <dd>{{ shows.profile.distinct_cities }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Sets seen</dt>
+        <dd>{{ shows.profile.sets_seen }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Total spend</dt>
+        <dd>{{ moneyFmt(shows.profile.total_spend_usd) }}</dd>
+      </div>
+    </dl>
+    <p class="shows-note">
+      {{ shows.profile.missed_count }} missed, {{ shows.profile.cancelled_count }} cancelled, {{ shows.profile.upcoming_count }} upcoming. {{ shows.profile.unresolved.acts_seen_unknown }} lineup acts remain unverified as seen or not, so the seen-based figures above are a floor, not a ceiling.
+    </p>
+  </header>
+
+  {% for group in shows.years %}
+    <section class="shows-year-group">
+      <h2 class="shows-year">{{ group.year }}<span class="shows-year__count">{{ pluralize(group.attendedCount, "show") }} attended{% if group.concerts.length > group.attendedCount %} &middot; {{ group.concerts.length - group.attendedCount }} more on the books{% endif %}</span></h2>
+      <ul class="shows-list">
+        {% for c in group.concerts %}
+          {{ concertRow(c) }}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

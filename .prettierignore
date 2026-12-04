@@ -57,3 +57,6 @@ pnpm-lock.yaml
 # Temporary files
 *.tmp
 *.temp
+
+# Handoff data package (pristine copy of the exported dataset; never reformatted)
+data/handoff/

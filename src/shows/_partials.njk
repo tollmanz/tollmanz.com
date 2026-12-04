@@ -1,0 +1,64 @@
+---
+permalink: false
+eleventyExcludeFromCollections: true
+---
+{#- Shared markup for the show archive (src/shows/**). A <link> in page
+    content stands in for a <head> include, since head.njk is off limits to
+    this build; every page imports stylesheet() and prints it first. -#}
+
+{%- macro stylesheet() -%}
+<link rel="stylesheet" href="/css/shows.css">
+{%- endmacro -%}
+
+{%- macro subnav(active) -%}
+<nav class="shows-subnav" aria-label="Show archive sections">
+  <a href="/shows/"{% if active == "index" %} aria-current="page"{% endif %}>All shows</a>
+  <a href="/shows/artists/"{% if active == "artists" %} aria-current="page"{% endif %}>Artists</a>
+  <a href="/shows/venues/"{% if active == "venues" %} aria-current="page"{% endif %}>Venues</a>
+  <a href="/shows/cities/"{% if active == "cities" %} aria-current="page"{% endif %}>Cities</a>
+  <a href="/shows/map/"{% if active == "map" %} aria-current="page"{% endif %}>Map</a>
+  <a href="/shows/posters/"{% if active == "posters" %} aria-current="page"{% endif %}>Posters</a>
+  <a href="/shows/songs/"{% if active == "songs" %} aria-current="page"{% endif %}>Songs</a>
+  <a href="/shows/with-my-daughter/"{% if active == "jrt" %} aria-current="page"{% endif %}>With my daughter</a>
+</nav>
+{%- endmacro -%}
+
+{#- Display title for a concert row: a site festival shows its name and
+    edition (headliner is blank on those records); everything else shows the
+    canonical (alias-rolled) headliner. Plain text, safe for alt attributes. -#}
+{%- macro showTitle(c) -%}
+{%- if c.festival -%}{{ c.festival.name }}{% if c.festival.edition %} {{ c.festival.edition }}{% endif %}{%- else -%}{{ c.canonicalHeadliner }}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro statusBadge(status) -%}
+{%- if status != "attended" -%}<span class="shows-badge shows-badge--{{ status }}">{{ status | capitalize }}</span>{%- endif -%}
+{%- endmacro -%}
+
+{%- macro markers(c) -%}
+{%- if c.hasSetlist %}<span class="shows-marker" title="Setlist recovered">Setlist</span>{% endif -%}
+{%- if c.poster %}<span class="shows-marker" title="Poster on file">Poster</span>{% endif -%}
+{%- endmacro -%}
+
+{#- One row in a chronological show list. hideVenue/hideCity drop the parts
+    already implied by the page (a venue page doesn't repeat its own name). -#}
+{%- macro concertRow(c, hideVenue=false, hideCity=false) -%}
+<li class="shows-row">
+  <a class="shows-row__link" href="/shows/{{ c.concert_id }}/">
+    <span class="shows-row__date">{{ dateFmtShort(c.event_date) }}</span>
+    <span class="shows-row__body">
+      <span class="shows-row__title">{{ showTitle(c) }}</span>
+      {%- if not hideVenue %}<span class="shows-row__venue">{{ c.venue.name }}{% if not hideCity %}, {{ c.cityLabel }}{% endif %}</span>{% endif -%}
+      {%- set badge = statusBadge(c.status) -%}
+      {%- set marks = markers(c) -%}
+      {%- if badge or marks %}<span class="shows-row__tags">{{ badge }}{{ marks }}</span>{% endif -%}
+    </span>
+  </a>
+</li>
+{%- endmacro -%}
+
+{#- Poster <img>. eleventy:ignore keeps the eleventy-img transform plugin
+    from touching a passthrough-copied file; width/height come straight from
+    the poster record so the browser reserves layout space with no JS. -#}
+{%- macro posterImg(c, cssClass) -%}
+<img class="{{ cssClass }}" eleventy:ignore src="{{ c.poster.webPath }}" width="{{ c.poster.width }}" height="{{ c.poster.height }}" loading="lazy" decoding="async" alt="Poster for {{ showTitle(c) }} at {{ c.venue.name }}, {{ c.year }}">
+{%- endmacro -%}

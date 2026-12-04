@@ -1,0 +1,609 @@
+---
+eleventyComputed:
+  permalink: "/css/shows.css"
+---
+
+/* Show archive ("Version A: The Archive"). Loaded by src/shows/** pages via a
+   <link> in the page content itself, since src/_includes/head.njk is off
+   limits to this build. Token-driven off the palette in src/css/main.css:
+   no new colors, only new component classes under a shows- prefix. */
+
+/* Status accents. Muted, text-based; not the only signal (the badge text
+   itself always says the status), just a quiet color cue. */
+.shows-badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.shows-badge--missed {
+  color: light-dark(#b45309, #fcd34d);
+}
+.shows-badge--cancelled {
+  color: light-dark(#be123c, #fda4af);
+}
+.shows-badge--upcoming {
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.shows-marker {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+/* Sub-nav, present on every section page. */
+.shows-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.shows-subnav a {
+  color: var(--color-text-muted);
+}
+
+.shows-subnav a:hover {
+  color: var(--color-link);
+}
+
+.shows-subnav a[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-link);
+}
+
+/* Hero / headline stats, shared shape with .speaking-stats. */
+.shows-hero {
+  margin-bottom: 36px;
+}
+
+.shows-hero__title {
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.shows-hero__lede {
+  color: var(--color-text-muted);
+  max-width: 42em;
+  margin-bottom: 22px;
+}
+
+.shows-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin: 0 0 30px;
+}
+
+.shows-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  line-height: 1.1;
+}
+
+.shows-stat dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.shows-stat dd {
+  margin: 0;
+  font-family: "Coustard", Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 800px) {
+  .shows-hero__title {
+    font-size: 34px;
+  }
+}
+
+/* Year-grouped index. */
+.shows-year-group + .shows-year-group {
+  margin-top: 30px;
+}
+
+.shows-year {
+  font-family: "Coustard", Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+  margin: 0 0 10px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shows-year__count {
+  font-size: 14px;
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 300;
+  margin-left: 6px;
+}
+
+/* Chronological list, reused for the index, venue/city detail, jrt page. */
+.shows-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule-top);
+}
+
+.shows-row {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .shows-row:hover {
+    background-color: color-mix(in srgb, var(--color-link) 6%, transparent);
+  }
+}
+
+.shows-row__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0 20px;
+  align-items: baseline;
+  padding: 10px 0;
+  color: var(--color-text);
+}
+
+.shows-row__date {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.shows-row__body {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.shows-row__title {
+  font-family: "Coustard", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.3;
+  flex: 0 0 100%;
+}
+
+.shows-row:hover .shows-row__title {
+  color: var(--color-link);
+}
+
+.shows-row__venue {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.shows-row__tags {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media screen and (max-width: 600px) {
+  .shows-row__link {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 12px 0;
+  }
+}
+
+/* Concert detail page. */
+.shows-detail__header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.shows-detail__eyebrow {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 0 0 8px;
+}
+
+.shows-detail__title {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+@media screen and (max-width: 800px) {
+  .shows-detail__title {
+    font-size: 30px;
+  }
+}
+
+.shows-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.shows-detail__meta a {
+  color: var(--color-text);
+}
+
+.shows-section {
+  margin-bottom: 30px;
+}
+
+.shows-section__title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shows-note {
+  padding-left: 14px;
+  border-left: 3px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+/* Festival day groups. */
+.shows-day {
+  margin-bottom: 20px;
+}
+
+.shows-day__title {
+  font-family: "Coustard", Georgia, serif;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.shows-day__title small {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Lineup lists (plain concerts and per-day festival bills). */
+.shows-lineup {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.shows-lineup li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.shows-lineup li:last-child {
+  border-bottom: 0;
+}
+
+.shows-lineup__role {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-right: 8px;
+}
+
+.shows-lineup__note {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.shows-lineup li.is-not-seen {
+  color: var(--color-text-muted);
+}
+
+/* Poster figure on the concert detail page. */
+.shows-poster {
+  margin: 0 0 10px;
+  max-width: 420px;
+}
+
+.shows-poster img {
+  display: block;
+  border: 1px solid var(--color-border);
+}
+
+.shows-poster figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.shows-setlist {
+  padding-left: 22px;
+  font-size: 15.5px;
+}
+
+.shows-setlist li {
+  margin-bottom: 4px;
+}
+
+.shows-provenance {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.shows-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.shows-prevnext a {
+  color: var(--color-text);
+}
+
+.shows-prevnext__dir {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.shows-prevnext__next {
+  text-align: right;
+}
+
+/* Artist / venue / city index tables. */
+.shows-entity-list {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  border-top: 1px solid var(--color-rule-top);
+}
+
+.shows-entity-list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shows-entity-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  color: var(--color-text);
+}
+
+.shows-entity-list a:hover {
+  color: var(--color-link);
+}
+
+.shows-entity-list__name {
+  font-family: "Coustard", Georgia, serif;
+  font-size: 16px;
+}
+
+.shows-entity-list__meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.shows-az {
+  columns: 2;
+  column-gap: 30px;
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .shows-az {
+    columns: 1;
+  }
+}
+
+.shows-az li {
+  break-inside: avoid;
+  padding: 3px 0;
+  font-size: 14.5px;
+}
+
+.shows-az a {
+  color: var(--color-text);
+}
+
+/* Artist detail page. */
+.shows-artist-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.shows-songs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.shows-songs-table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--color-rule-top);
+}
+
+.shows-songs-table td {
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.shows-songs-table td.shows-num {
+  font-family: "Ubuntu Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  width: 2.5em;
+}
+
+@media screen and (max-width: 600px) {
+  .shows-songs-table {
+    font-size: 13.5px;
+  }
+}
+
+/* Poster gallery. */
+.shows-poster-note {
+  color: var(--color-text-muted);
+  margin-bottom: 26px;
+}
+
+.shows-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shows-poster-grid li {
+  min-width: 0;
+}
+
+.shows-poster-grid a {
+  display: block;
+  color: var(--color-text);
+}
+
+.shows-poster-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  margin-bottom: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.shows-poster-grid a:hover img {
+  border-color: var(--color-link);
+}
+
+.shows-poster-grid__caption {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.shows-poster-grid__year {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* Map. */
+.shows-map {
+  width: 100%;
+  height: auto;
+  margin-bottom: 26px;
+}
+
+.shows-map__state {
+  fill: color-mix(in srgb, var(--color-text) 8%, transparent);
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.shows-map__point circle {
+  fill: var(--color-link);
+  fill-opacity: 0.75;
+  stroke: var(--color-bg);
+  stroke-width: 1;
+  transition: fill-opacity 0.15s ease;
+}
+
+.shows-map__point:hover circle,
+.shows-map__point:focus circle {
+  fill-opacity: 1;
+}
+
+.shows-map__point:focus {
+  outline: none;
+}
+
+.shows-map-list {
+  columns: 2;
+  column-gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .shows-map-list {
+    columns: 1;
+  }
+}
+
+.shows-map-list li {
+  break-inside: avoid;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 14.5px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shows-map-list a {
+  color: var(--color-text);
+}
+
+.shows-map-list__count {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* With my daughter. */
+.shows-jrt-intro {
+  max-width: 42em;
+  margin-bottom: 30px;
+}
+
+.shows-jrt-first {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 14px;
+}

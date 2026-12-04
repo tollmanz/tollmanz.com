@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Show Archive / Explorer</title>
+    <meta
+      name="description"
+      content="A data-dense, filterable explorer for 26 years of concert attendance: {{ shows.meta.record_count }} shows, 2000–2027."
+    />
+    <meta name="robots" content="noindex" />
+    {% include "./_style.njk" %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to shows list</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9679;</span>
+          <h1>Show Archive <span class="brand-sub">/ explorer</span></h1>
+        </div>
+
+        <div class="stats tabular" id="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-value" id="statShows">{{ initialStats.shows }}</span>
+            <span class="stat-label">shows</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statSpend">{{ initialStats.spendDisplay }}</span>
+            <span class="stat-label">spent</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statVenues">{{ initialStats.venues }}</span>
+            <span class="stat-label">venues</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statCities">{{ initialStats.cities }}</span>
+            <span class="stat-label">cities</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statArtists">{{ initialStats.artists }}</span>
+            <span class="stat-label">artists</span>
+          </div>
+          <div class="stats-note">counts reflect the current filter · spend excludes cancelled shows</div>
+        </div>
+
+        <button
+          type="button"
+          class="filter-toggle"
+          id="filterToggle"
+          aria-expanded="false"
+          aria-controls="filterRail"
+        >
+          Filters <span class="badge-count" id="filterCount" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="chips" id="chips" hidden></div>
+    </header>
+
+    <div class="rail-scrim" id="railScrim" hidden></div>
+
+    <div class="layout">
+      <aside class="rail" id="filterRail" aria-label="Filters">
+        <div class="rail-head">
+          <h2>Filters</h2>
+          <button type="button" class="btn-text" id="clearFilters">Clear all</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Search</span>
+          <input
+            type="search"
+            id="fSearch"
+            placeholder="headliner, artist, venue, city, song&hellip;"
+            autocomplete="off"
+          />
+        </label>
+
+        <fieldset class="field" id="fStatus">
+          <legend class="field-label">Status</legend>
+          <label class="check"><input type="checkbox" value="attended" checked /> Attended</label>
+          <label class="check"><input type="checkbox" value="missed" checked /> Missed</label>
+          <label class="check"><input type="checkbox" value="cancelled" checked /> Cancelled</label>
+          <label class="check"><input type="checkbox" value="upcoming" checked /> Upcoming</label>
+        </fieldset>
+
+        <div class="rail-divider"></div>
+
+        <div class="field field-row">
+          <span class="field-label">Year range</span>
+          <label class="sr-only" for="fYearMin">Year from</label>
+          <select id="fYearMin">
+            {% for y in range(yearMin, yearMax + 1) %}
+            <option value="{{ y }}">{{ y }}</option>
+            {% endfor %}
+          </select>
+          <label class="sr-only" for="fYearMax">Year to</label>
+          <select id="fYearMax">
+            {% for y in range(yearMin, yearMax + 1) %}
+            <option value="{{ y }}" {% if y == yearMax %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="rail-divider"></div>
+
+        <label class="field">
+          <span class="field-label">Event type</span>
+          <select id="fType">
+            <option value="">All</option>
+            <option value="concert">Concert</option>
+            <option value="festival">Festival</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">City</span>
+          <select id="fCity">
+            <option value="">All</option>
+            {% for c in cityOptions %}
+            <option value="{{ c.slug }}">{{ c.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Venue</span>
+          <input type="text" id="fVenue" list="venueList" placeholder="Any venue" autocomplete="off" />
+          <datalist id="venueList">
+            {% for v in venueOptions %}
+            <option value="{{ v.name }}" data-slug="{{ v.slug }}"></option>
+            {% endfor %}
+          </datalist>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Artist</span>
+          <input type="text" id="fArtist" list="artistList" placeholder="Any artist" autocomplete="off" />
+          <datalist id="artistList">
+            {% for a in artistOptions %}
+            <option value="{{ a.name }}"></option>
+            {% endfor %}
+          </datalist>
+        </label>
+
+        <div class="rail-divider"></div>
+
+        <label class="check"><input type="checkbox" id="fJrt" /> With my daughter</label>
+        <label class="check"><input type="checkbox" id="fSetlist" /> Has setlist</label>
+        <label class="check"><input type="checkbox" id="fPoster" /> Has poster</label>
+      </aside>
+
+      <main class="main" id="main">
+        <nav class="tabs" role="tablist" aria-label="View">
+          <button type="button" class="tab active" role="tab" data-view="list" aria-selected="true">List</button>
+          <button type="button" class="tab" role="tab" data-view="timeline" aria-selected="false">Timeline</button>
+          <button type="button" class="tab" role="tab" data-view="map" aria-selected="false">Map</button>
+          <button type="button" class="tab" role="tab" data-view="charts" aria-selected="false">Charts</button>
+          <button type="button" class="tab" role="tab" data-view="songs" aria-selected="false">Songs</button>
+        </nav>
+
+        <section class="view" data-view-panel="list" id="view-list">
+          <div class="list-head">
+            <button type="button" class="sort-btn" id="sortDate" aria-pressed="true" data-sort="date">
+              Date <span class="sort-arrow">&#9660;</span>
+            </button>
+            <button type="button" class="sort-btn" id="sortCost" aria-pressed="false" data-sort="cost">
+              Cost
+            </button>
+            <span class="list-count tabular" id="listCount">{{ rows.length }} shown</span>
+          </div>
+          <div class="rows" id="rows">
+            {% for r in rows %}
+            <a class="row" href="{{ r.url }}" data-id="{{ r.id }}">
+              <span class="row-date tabular">{{ r.date }}</span>
+              <span class="row-main">
+                <span class="row-headliner">{{ r.name }}</span>
+                <span class="row-venue">{{ r.venue }} &middot; {{ r.city }}</span>
+              </span>
+              <span class="row-badges">
+                <span class="badge badge-status is-{{ r.status }}">{{ r.status }}</span>
+                {% if r.hasSetlist %}<span class="badge badge-tag" title="setlist available">SL</span>{% endif %}
+                {% if r.hasPoster %}<span class="badge badge-tag" title="poster on file">PO</span>{% endif %}
+                {% if r.jrt %}<span class="badge badge-tag" title="with my daughter" aria-label="with my daughter">JRT</span>{% endif %}
+              </span>
+              <span class="row-cost tabular">{{ r.costDisplay }}</span>
+            </a>
+            {% endfor %}
+          </div>
+          <p class="empty" id="listEmpty" hidden>No shows match these filters.</p>
+        </section>
+
+        <section class="view" data-view-panel="timeline" id="view-timeline" hidden>
+          <div class="timeline" id="timeline"></div>
+          <p class="empty" id="timelineEmpty" hidden>No shows match these filters.</p>
+        </section>
+
+        <section class="view" data-view-panel="map" id="view-map" hidden>
+          <div class="map-view">
+            <div class="map-wrap">
+              <svg id="mapSvg" viewBox="0 0 {{ shows.map.width }} {{ shows.map.height }}" role="img" aria-label="Map of US venues">
+                <g class="states">
+                  {% for state in shows.map.states %}
+                  <path class="state" d="{{ state.d }}"></path>
+                  {% endfor %}
+                </g>
+                <g id="mapPoints"></g>
+              </svg>
+            </div>
+            <div class="map-side">
+              <h3>Top venues (filtered)</h3>
+              <div id="mapTopVenues"></div>
+            </div>
+          </div>
+          <p class="empty" id="mapEmpty" hidden>No shows match these filters.</p>
+        </section>
+
+        <section class="view" data-view-panel="charts" id="view-charts" hidden>
+          <div class="charts-grid" id="chartsGrid"></div>
+          <p class="empty" id="chartsEmpty" hidden>No shows match these filters.</p>
+        </section>
+
+        <section class="view" data-view-panel="songs" id="view-songs" hidden>
+          <div class="songs-strip" id="songsStrip"></div>
+          <label class="sr-only" for="songSearch">Search songs</label>
+          <input type="search" id="songSearch" placeholder="search songs or artists&hellip;" autocomplete="off" />
+          <div class="songs-list" id="songsList"></div>
+          <p class="empty" id="songsEmpty" hidden>No songs match these filters.</p>
+        </section>
+      </main>
+    </div>
+
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+    <script src="/shows-explorer/app.js" defer></script>
+  </body>
+</html>

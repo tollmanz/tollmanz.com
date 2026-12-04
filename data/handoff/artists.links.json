@@ -1,0 +1,3269 @@
+{
+ "meta": {
+  "description": "Canonical links for every headlining act in the concert archive.",
+  "generated_by": "tools/build_posters.py",
+  "artist_count": 114,
+  "note": "Links were checked to resolve and to belong to the named act. Absent keys mean not found or not verifiable, never guessed."
+ },
+ "artists": [
+  {
+   "name": "Aldous Harding",
+   "sort_name": "Harding, Aldous",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Lyttelton, New Zealand",
+   "formed_year": 2014,
+   "website": "https://aldousharding.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aldous_Harding",
+    "bandcamp": "https://aldousharding.bandcamp.com",
+    "instagram": "https://www.instagram.com/aldousharding"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "Real name Hannah Sian Topp; performs as Aldous Harding. Solo career formally begins with 2014 self-titled debut on Flying Nun/4AD (formed_year reflects that, not her teenage recording debut with her mother).",
+   "concert_ids": [
+    "aldous-harding-2019-09-24-the"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Andrew Bird",
+   "sort_name": "Bird, Andrew",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 1996,
+   "website": "https://www.andrewbird.net",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Andrew_Bird",
+    "bandcamp": "https://andrewbird.bandcamp.com",
+    "instagram": "https://www.instagram.com/andrewbirdmusic",
+    "youtube": "https://www.youtube.com/channel/UC2NgiwU_-fa2TV95KG3jFLg",
+    "spotify": "https://open.spotify.com/artist/4uSftVc3FPWe6RJuMZNEe9",
+    "discogs": "https://www.discogs.com/artist/277114",
+    "musicbrainz": "https://musicbrainz.org/artist/081b133e-ce74-42ba-92c1-c18234acb532",
+    "allmusic": "https://www.allmusic.com/artist/mn0000026193"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "youtube",
+    "spotify",
+    "discogs",
+    "musicbrainz"
+   ],
+   "note": "Violinist and songwriter. formed_year is the start of Andrew Bird's Bowl of Fire; he has recorded under his own name since 2003. Social links were read off andrewbird.net rather than guessed from the name.",
+   "concert_ids": [
+    "andrew-bird-2008-07-22-bing-crosby-theater"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Anna von Hausswolff",
+   "sort_name": "Hausswolff, Anna von",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Gothenburg, Sweden",
+   "formed_year": null,
+   "website": "https://www.annavonhausswolff.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Anna_von_Hausswolff",
+    "bandcamp": "https://annavonhausswolff.bandcamp.com",
+    "instagram": "https://www.instagram.com/annavonhausswolff/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "bandcamp"
+   ],
+   "note": "",
+   "concert_ids": [
+    "anna-von-hausswolff-2027-01-15-thalia-hall"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Arcade Fire",
+   "sort_name": "Arcade Fire",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Montreal, Quebec, Canada",
+   "formed_year": 2001,
+   "website": "https://www.arcadefire.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Arcade_Fire",
+    "instagram": "https://www.instagram.com/arcadefire/",
+    "x": "https://twitter.com/arcadefire",
+    "facebook": "https://www.facebook.com/arcadefire",
+    "youtube": "https://www.youtube.com/user/ArcadeFireSonovox",
+    "spotify": "https://open.spotify.com/artist/3kjuyTCjPG1WMFCiyc5IuB"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Social links (x, facebook, youtube, spotify) confirmed by grepping the official arcadefire.com homepage source rather than opening each platform individually.",
+   "concert_ids": [
+    "arcade-fire-2007-05-27-arlene"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Art Brut",
+   "sort_name": "Art Brut",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "London, England, UK",
+   "formed_year": 2003,
+   "website": "https://www.artbrut.org.uk",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Art_Brut_(band)",
+    "instagram": "https://www.instagram.com/artbrutbandofficial/",
+    "x": "https://twitter.com/art_brut_",
+    "spotify": "https://open.spotify.com/artist/1gxXzfykdtDuod56hPkYyr",
+    "songkick": "https://www.songkick.com/artists/344319-art-brut"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "spotify",
+    "songkick"
+   ],
+   "note": "Facebook link on the official site (en-gb.facebook.com/ArtBrutOfficial) could not be confirmed reachable (curl 400, typical of Facebook bot-blocking); omitted rather than guessed.",
+   "concert_ids": [
+    "art-brut-2026-04-15-subterranean"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Aziz Ansari",
+   "sort_name": "Ansari, Aziz",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Columbia, SC, USA",
+   "formed_year": null,
+   "website": "https://www.azizansari.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Aziz_Ansari",
+    "instagram": "https://www.instagram.com/azizansari/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Stand-up comedian, actor, writer/director (Parks and Recreation, Master of None). Born 1983. No formed_year applies; active 2004-present per Wikipedia.",
+   "concert_ids": [
+    "aziz-ansari-2014-03-26-keller-auditorium",
+    "aziz-ansari-2025-03-06-the"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Beck",
+   "sort_name": "Beck",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Los Angeles, CA, USA",
+   "formed_year": 1988,
+   "website": "https://www.beck.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Beck",
+    "instagram": "https://www.instagram.com/beck"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Real name Beck Hansen. Instagram bio confirms current release promotion, verified badge present.",
+   "concert_ids": [
+    "beck-2014-08-21-edgefield-amphitheater"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Beirut",
+   "sort_name": "Beirut",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Santa Fe, NM, USA",
+   "formed_year": 2006,
+   "website": "https://www.beirutband.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Beirut_(band)",
+    "instagram": "https://www.instagram.com/beirutband",
+    "facebook": "https://www.facebook.com/beirutmusic",
+    "youtube": "https://www.youtube.com/channel/UCEZfJck6FSa2W3-01J2_fhw",
+    "musicbrainz": "https://musicbrainz.org/artist/0af78501-5647-4c18-9a0d-66ac8789e13b",
+    "allmusic": "https://www.allmusic.com/artist/beirut-mn0000984877"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "youtube"
+   ],
+   "note": "Zach Condon's project. beirutband.com redirects to /asol/home, the current album's landing page, which is why the bare domain does not resolve to a conventional home page.",
+   "concert_ids": [
+    "beirut-2008-05-25-crystal-ballroom",
+    "beirut-2012-09-07-pioneer-courthouse-square"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ben Folds",
+   "sort_name": "Folds, Ben",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Winston-Salem, NC, USA",
+   "formed_year": null,
+   "website": "https://www.benfolds.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ben_Folds",
+    "instagram": "https://www.instagram.com/actualbenfolds/",
+    "facebook": "https://www.facebook.com/BenFolds",
+    "youtube": "https://www.youtube.com/benfoldsTV",
+    "spotify": "https://open.spotify.com/artist/55tif8708yyDQlSjh3Trdu"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "youtube",
+    "spotify"
+   ],
+   "note": "The plain instagram.com/benfolds handle is a fan-run appreciation account ('Not a fan page! Just an appreciation...'), not him. Real handle, @actualbenfolds, is linked from the footer of his own site.",
+   "concert_ids": [
+    "ben-folds-2003-04-08-memorial-chapel"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Bon Iver",
+   "sort_name": "Bon Iver",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Eau Claire, WI, USA",
+   "formed_year": 2006,
+   "website": "https://boniver.org/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bon_Iver",
+    "instagram": "https://www.instagram.com/boniver/",
+    "facebook": "https://www.facebook.com/boniverwi",
+    "discogs": "https://www.discogs.com/artist/1042739"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Began as Justin Vernon's solo project, now a full band. Facebook/Instagram handles confirmed by grepping the official boniver.org homepage source.",
+   "concert_ids": [
+    "bon-iver-2011-09-24-edgefield-amphitheater",
+    "bon-iver-2016-10-23-hollywood-bowl",
+    "bon-iver-2020-10-08-fox-cities-pac"
+   ],
+   "show_count": 3,
+   "posters_collected": 2
+  },
+  {
+   "name": "Bonnie \"Prince\" Billy",
+   "sort_name": "Bonnie \"Prince\" Billy",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Louisville, KY, USA",
+   "formed_year": 1993,
+   "website": "https://bonnieprincebilly.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bonnie_%22Prince%22_Billy",
+    "bandcamp": "https://bonnieprincebilly.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp"
+   ],
+   "note": "Real name Will Oldham (Joseph Will Oldham); performed as Palace variants 1993-1997 before adopting this name in 1998. The official site's footer social links resolve to a Shopify template placeholder, not real accounts, so they were not used. An instagram.com/bonnieprincebilly account exists but has only 28 followers and no bio -- not confirmed as official, so omitted. Drag City artist page (dragcity.com/artists/bonnie-prince-billy) also confirms the official site.",
+   "concert_ids": [
+    "bonnie-prince-billy-2025-09-08-space"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Bonny \"Prince\" Billy & Jon Langford",
+   "sort_name": "Billy, Bonny \"Prince\" & Langford, Jon",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bonnie_%22Prince%22_Billy"
+   },
+   "verified": [
+    "wikipedia"
+   ],
+   "note": "Co-bill of two solo artists, not a duo act; no joint website exists. (1) Bonnie 'Prince' Billy, real name Will Oldham, b. 1970, Louisville KY, alt-country/folk singer-songwriter active 1993-present, official site https://bonnieprincebilly.com (its footer social links are Shopify placeholders, not real accounts), Drag City artist page https://www.dragcity.com/artists/bonnie-prince-billy. (2) Jon Langford, b. 1957, Newport, Wales, based Chicago, founding member of The Mekons (1977-present) and the Waco Brothers; official site https://jonlangford.de -- note jonlangford.com is an unrelated squatted/parked domain for sale, do not use it.",
+   "concert_ids": [
+    "bonny-prince-billy-jon-langford-2022-11-05-fitzgeralds"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Bright Eyes",
+   "sort_name": "Bright Eyes",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Omaha, NE, USA",
+   "formed_year": 1995,
+   "website": "https://www.thisisbrighteyes.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Bright_Eyes_(band)",
+    "instagram": "https://www.instagram.com/brighteyesofficial",
+    "facebook": "https://www.facebook.com/BrightEyes",
+    "youtube": "https://www.youtube.com/channel/UCTuFY_OJRPTiBAGr5jiLNEg",
+    "spotify": "https://open.spotify.com/artist/5o206eFLx38glA2bb4zqIU",
+    "musicbrainz": "https://musicbrainz.org/artist/78f797e3-4913-4026-aad0-1cd858bd735b",
+    "allmusic": "https://www.allmusic.com/artist/bright-eyes-mn0000620056"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "youtube",
+    "spotify",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "Conor Oberst's band with Mike Mogis and Nate Walcott, plus a rotating Omaha cast. Wikipedia gives years_active as 1995-2011 and 2020-present, so disbanded_year stays null: the hiatus ended with the Dead Oceans signing in 2020. The instagram, facebook, youtube and spotify links were read off thisisbrighteyes.com itself. facebook.com returns HTTP 400 to curl, a known dead end in the poster playbook rather than a bad link, so facebook is the one link not in verified.",
+   "concert_ids": [
+    "bright-eyes-2004-02-21-the-vic-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Cage the Elephant",
+   "sort_name": "Cage the Elephant",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Bowling Green, KY, USA",
+   "formed_year": 2006,
+   "website": "https://cagetheelephant.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Cage_the_Elephant",
+    "instagram": "https://www.instagram.com/cagetheelephant"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "",
+   "concert_ids": [
+    "cage-the-elephant-2016-06-18-edgefield-amphitheater",
+    "cage-the-elephant-2016-06-23-bill-graham-civic-auditorium"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Chicago Philharmonic",
+   "sort_name": "Chicago Philharmonic",
+   "kind": "ensemble",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 1989,
+   "website": "https://chicagophilharmonic.org",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Chicago_Philharmonic",
+    "instagram": "https://www.instagram.com/chicagophilharmonic",
+    "x": "https://x.com/chicagophil",
+    "facebook": "https://www.facebook.com/chicagophilharmonic",
+    "youtube": "https://www.youtube.com/channel/UC6SlXywD8OV6BC057XHnjDQ"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube"
+   ],
+   "note": "Orchestral collective founded by members of the Lyric Opera orchestra. Not a touring rock act; billed here for a scored-film or concert performance.",
+   "concert_ids": [
+    "chicago-philharmonic-edward-scissorhands-2026-10-24-unknown-venue"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Coldplay",
+   "sort_name": "Coldplay",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "London, England, UK",
+   "formed_year": 1997,
+   "website": "https://www.coldplay.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Coldplay",
+    "instagram": "https://www.instagram.com/coldplay/",
+    "x": "https://x.com/coldplay",
+    "facebook": "https://www.facebook.com/coldplay",
+    "youtube": "https://www.youtube.com/coldplay"
+   },
+   "verified": [
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube"
+   ],
+   "note": "coldplay.com returns a 403 (Akamai bot-block) to both curl and automated fetch, so the site itself could not be directly verified; the domain is confirmed as official via Wikipedia's infobox.",
+   "concert_ids": [
+    "coldplay-2003-03-12-eaglesballroom",
+    "coldplay-2005-08-13-alpinevalley"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Conan O'Brien",
+   "sort_name": "O'Brien, Conan",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Brookline, MA, USA",
+   "formed_year": null,
+   "website": "https://teamcoco.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Conan_O%27Brien",
+    "instagram": "https://www.instagram.com/teamcoco",
+    "x": "https://twitter.com/teamcoco",
+    "facebook": "https://www.facebook.com/teamcoco",
+    "youtube": "https://www.youtube.com/teamcoco"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Born 1963. Comedian/talk-show host, not a musical act. teamcoco.com is his production company's official site, confirmed live with a 2026 copyright footer; his socials are run under the @teamcoco brand rather than his personal name.",
+   "concert_ids": [
+    "conan-obrien-2010-04-16-inb-performing-arts-center"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Courtney Marie Andrews",
+   "sort_name": "Andrews, Courtney Marie",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Phoenix, AZ, USA",
+   "formed_year": 2007,
+   "website": "https://www.courtneymarieandrews.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Courtney_Marie_Andrews",
+    "bandcamp": "https://courtneymarieandrews.bandcamp.com",
+    "instagram": "https://www.instagram.com/courtneymarieandrews",
+    "spotify": "https://open.spotify.com/artist/1EI0B66miJj5Fl408B7E9H"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "spotify"
+   ],
+   "note": "",
+   "concert_ids": [
+    "courtney-marie-andrews-2021-09-29-oldtownschool",
+    "courtney-marie-andrews-2026-04-16-empty-bottle"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Danny Elfman",
+   "sort_name": "Elfman, Danny",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Los Angeles, CA, USA",
+   "formed_year": null,
+   "website": "https://www.dannyelfman.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Danny_Elfman",
+    "instagram": "https://www.instagram.com/dannyelfman/",
+    "facebook": "https://www.facebook.com/dannyelfman/",
+    "x": "https://twitter.com/dannyelfman",
+    "youtube": "https://www.youtube.com/channel/UCjhIy2xUURhJvN0S7s_ztuw",
+    "spotify": "https://open.spotify.com/artist/5qBZETtyzfYnXOobDXbmcD"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x",
+    "youtube",
+    "spotify"
+   ],
+   "note": "Composer; born 1953. Frontman of Oingo Boingo before transitioning to film/concert composition in 1985; both roles are covered by this one entry. A separate instagram.com/danny_elfman account exists but its bio explicitly says 'This is a fan page for Danny Elfman' -- not used.",
+   "concert_ids": [
+    "danny-elfman-2026-09-07-aragon-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "David Cross",
+   "sort_name": "Cross, David",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Roswell, GA, USA",
+   "formed_year": null,
+   "website": "https://davidcross.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/David_Cross"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Comedian/actor (Mr. Show, Arrested Development). No social links confirmed on davidcross.com's fetched content; davidcrossonline.com (an alternate domain guess) failed to resolve, so it was not used.",
+   "concert_ids": [
+    "david-cross-2023-04-07-thalia-hall"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Explosions in the Sky",
+   "sort_name": "Explosions in the Sky",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Austin, TX, USA",
+   "formed_year": 1999,
+   "website": "https://www.explosionsinthesky.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Explosions_in_the_Sky",
+    "bandcamp": "https://explosionsinthesky.bandcamp.com",
+    "instagram": "https://www.instagram.com/explosionsinthesky",
+    "x": "https://twitter.com/eits",
+    "facebook": "https://www.facebook.com/ExplosionsInTheSkyMusic",
+    "musicbrainz": "https://musicbrainz.org/artist/4236acde-2ce2-441c-a3d4-38d55f1b5474",
+    "allmusic": "https://www.allmusic.com/artist/p510449"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Members met in Midland, TX; the band formed in Austin. Instrumental, so several listings file them without a frontperson.",
+   "concert_ids": [
+    "explosions-in-the-sky-2011-09-10-doug-fir-lounge-kexp",
+    "explosions-in-the-sky-2011-09-10-pioneer-courthouse-square",
+    "explosions-in-the-sky-2016-05-07-fox-theater-oakland",
+    "explosions-in-the-sky-2016-08-29-the-mountain-winery",
+    "explosions-in-the-sky-2023-09-25-the-salt-shed",
+    "explosions-in-the-sky-2025-04-04-turner-hall-ballroom"
+   ],
+   "show_count": 6,
+   "posters_collected": 2
+  },
+  {
+   "name": "Father John Misty",
+   "sort_name": "Father John Misty",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Rockville, MD, USA",
+   "formed_year": null,
+   "website": "https://www.fatherjohnmisty.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Father_John_Misty",
+    "instagram": "https://www.instagram.com/fatherjohnmisty",
+    "x": "https://x.com/fatherjohnmisty",
+    "facebook": "https://www.facebook.com/fatherjohnmisty",
+    "youtube": "https://www.youtube.com/channel/UCg-DUEQVyEN38Lh7f5v_sWg",
+    "bandcamp": "https://fatherjohnmisty.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube",
+    "bandcamp"
+   ],
+   "note": "Stage name of Josh Tillman.",
+   "concert_ids": [
+    "father-john-misty-2016-04-02-fox-theater-oakland",
+    "father-john-misty-2017-09-20-auditorium-theatre",
+    "father-john-misty-2022-09-29-the-chicago-theatre",
+    "father-john-misty-2025-07-17-the-salt-shed"
+   ],
+   "show_count": 4,
+   "posters_collected": 1
+  },
+  {
+   "name": "Feist",
+   "sort_name": "Feist",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Calgary, Alberta, Canada",
+   "formed_year": null,
+   "website": "https://www.listentofeist.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Feist_(musician)",
+    "instagram": "https://www.instagram.com/feistmusic/",
+    "x": "https://twitter.com/feistmusic",
+    "facebook": "https://www.facebook.com/feist/",
+    "youtube": "https://www.youtube.com/channel/UCmZIr7Mf7kek8tFQOddI5DA",
+    "spotify": "https://open.spotify.com/artist/6CWTBjOJK75cTE8Xv8u1kj"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Leslie Feist, born 1976. listentofeist.com is the site Wikipedia lists as her official URL, though it currently renders as a promo page for the Multitudes album/store rather than a general artist hub; social handles were confirmed by grepping that page's source.",
+   "concert_ids": [
+    "feist-2017-05-09-the-fillmore"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Fleet Foxes",
+   "sort_name": "Fleet Foxes",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Seattle, WA, USA",
+   "formed_year": 2006,
+   "website": "https://www.fleetfoxes.co",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fleet_Foxes",
+    "musicbrainz": "https://musicbrainz.org/artist/fa97dd36-1b82-43d7-a6e4-2adeafd59cef",
+    "allmusic": "https://www.allmusic.com/artist/fleet-foxes-mn0000765717"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "Added 2026-08-07 when the 2011-07-24 Edgefield show entered the archive. No social links are recorded because fleetfoxes.co carries none: the bare domain is a 915-byte stub that meta-refreshes to /tour, and that page's only facebook.com URLs are tracking pixels. Handles were not guessed from search results, per the rule that links come off the artist's own site. Wikipedia gives years_active as 2006-2013 and 2016-present, so disbanded_year stays null. MusicBrainz id is a score-100 match typed Group, United States.",
+   "concert_ids": [
+    "fleet-foxes-2011-07-24-edgefield"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Flying Fruitcake",
+   "sort_name": "Flying Fruitcake",
+   "kind": "other",
+   "active": false,
+   "disbanded_year": null,
+   "origin": "Portland, OR, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {},
+   "verified": [
+    "wikipedia-absence-checked"
+   ],
+   "note": "Not a band. A comedy/aerial-arts variety show (improv comedy interleaved with trapeze and aerial silk acts) at Curious Comedy Theater in Portland, OR, performed by Curious Comedy improvisers alongside aerialist Laura Mattison. Only documentation found is a Time Out Portland listing dated December 19, 2015 (timeout.com/portland/things-to-do/flying-fruitcake) and an old Facebook event page; it does not appear in Curious Comedy Theater's current show listing (curiouscomedy.org), so it looks like a one-off or lapsed seasonal show rather than an ongoing production. No official standalone website, formation date, or current status could be verified -- treat this record as thin and best-effort.",
+   "concert_ids": [
+    "flying-fruitcake-2011-12-10-curiouscomedy"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Fortune Feimster",
+   "sort_name": "Feimster, Fortune",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Charlotte, NC, USA",
+   "formed_year": null,
+   "website": "https://www.fortunefeimster.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fortune_Feimster",
+    "instagram": "https://www.instagram.com/fortunefeimster/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Stand-up comedian, actress, writer. Born 1980.",
+   "concert_ids": [
+    "fortune-feimster-2021-12-18-the",
+    "fortune-feimster-2025-11-08-the-chicago-theatre"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Fucked Up",
+   "sort_name": "Fucked Up",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Toronto, ON, Canada",
+   "formed_year": 2001,
+   "website": "https://www.fuckedup.cc",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Fucked_Up",
+    "bandcamp": "https://fuckedup.bandcamp.com",
+    "instagram": "https://www.instagram.com/fuckedup/",
+    "youtube": "https://www.youtube.com/@fuckedup"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "instagram.com/fuckedupmusic is NOT the band -- that handle belongs to an unrelated fan account (\"my 'scary' music\" bio). The real official account is instagram.com/fuckedup (verified badge, linktr.ee/fuckedupad). Twitter/X link (twitter.com/fuckedup, from the site) returned server errors on fetch and could not be verified, so it was omitted.",
+   "concert_ids": [
+    "fucked-up-2012-09-07-dantes",
+    "fucked-up-2014-08-16-neumos"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Future Islands",
+   "sort_name": "Future Islands",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Baltimore, MD, USA",
+   "formed_year": 2006,
+   "website": "https://future-islands.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Future_Islands",
+    "bandcamp": "https://futureislands.bandcamp.com",
+    "instagram": "https://www.instagram.com/futureislands",
+    "x": "https://twitter.com/futureislands",
+    "musicbrainz": "https://musicbrainz.org/artist/74963434-dcb6-4b14-98cc-99873b06db66"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x"
+   ],
+   "note": "The official domain is the hyphenated future-islands.com. futureislands.com also resolves but is not the canonical one Wikipedia and the label cite. Formed in Greenville, NC and relocated to Baltimore.",
+   "concert_ids": [
+    "future-islands-2023-05-21-the-salt-shed",
+    "future-islands-2024-06-28-auditorium-theatre"
+   ],
+   "show_count": 2,
+   "posters_collected": 1
+  },
+  {
+   "name": "Godspeed You! Black Emperor",
+   "sort_name": "Godspeed You! Black Emperor",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Montreal, Quebec, Canada",
+   "formed_year": 1994,
+   "website": "https://www.brainwashed.com/godspeed/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Godspeed_You!_Black_Emperor",
+    "bandcamp": "https://godspeedyoublackemperor.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp"
+   ],
+   "note": "On hiatus 2003-2010, reunited 2010, currently active; recording home is Constellation Records (cstrecords.com). The band avoids conventional promotion/social media; the official site listed in Wikipedia's infobox is a deliberately minimalist single page, consistent with their public image, not a typical band site.",
+   "concert_ids": [
+    "godspeed-you-black-emperor-2024-11-08-the-salt-shed",
+    "godspeed-you-black-emperor-dry-cleaning-2025-09-27-bohemian-national-cemetery"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Haley Heynderickx",
+   "sort_name": "Heynderickx, Haley",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Portland, OR, USA",
+   "formed_year": null,
+   "website": "https://heynderickx.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Haley_Heynderickx",
+    "instagram": "https://www.instagram.com/hhhendrix/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Wikipedia's listed URL www.haley-heynderickx.com redirects to heynderickx.com, the real live site. www.haleyheynderickx.com (no hyphen) is NOT hers -- it's a squatted home-improvement blog, do not use. Instagram handle @hhhendrix confirmed via bio text and label reposts, not a pattern guess.",
+   "concert_ids": [
+    "haley-heynderickx-2018-07-12-martyrs",
+    "haley-heynderickx-2024-11-10-thalia-hall"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Hamilton Leithauser",
+   "sort_name": "Leithauser, Hamilton",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Washington, D.C., USA",
+   "formed_year": 2014,
+   "website": "https://www.hamiltonleithauser.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Hamilton_Leithauser",
+    "instagram": "https://www.instagram.com/hamiltonleithauser/",
+    "x": "https://x.com/HLeithauser"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "Formed_year reflects the start of his solo career (2014); he was previously lead singer of The Walkmen (active since 1996 with earlier band The Recoys). Facebook link found on official site (facebook.com/jameshamiltonleithauser) returned curl 400, typical of Facebook bot-blocking; omitted rather than guessed as verified.",
+   "concert_ids": [
+    "hamilton-leithauser-2025-02-28-oldtownschool"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Hot Seat: NYE Edition",
+   "sort_name": "Hot Seat: NYE Edition",
+   "kind": "other",
+   "active": null,
+   "disbanded_year": null,
+   "origin": "",
+   "formed_year": null,
+   "website": "",
+   "links": {},
+   "verified": [],
+   "note": "This reads as a locally billed event/theme-night name (a New Year's Eve edition of a recurring 'Hot Seat' show, likely comedy/game-show/variety format) rather than a band or individual performer. No search results or pages could be found and verified that identify the producer, venue, or performers behind it. Left unresolved rather than fabricating a link or attribution.",
+   "concert_ids": [
+    "hot-seat-nye-edition-2019-12-31-jason"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Hot Seat: Steamy Valentines Edition",
+   "sort_name": "Hot Seat: Steamy Valentines Edition",
+   "kind": "other",
+   "active": null,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {},
+   "verified": [],
+   "note": "Not a musical act. This is a recurring live improv/talk-show format staged in the Jason Chin Harold Cabaret room at the iO Theater in Chicago (per concerts.posters.json entry hot-seat-steamy-valentines-edition-2020-02-14-jason); the Valentine's-themed episode attended 2020-02-14. iO Theater's own site (ioimprov.com) returned 403 to automated fetches and no dedicated page, podcast feed, or social account for the 'Hot Seat' show itself could be located and confirmed, so no links are recorded rather than guessing at the venue's general socials.",
+   "concert_ids": [
+    "hot-seat-steamy-valentines-edition-2020-02-14-jason"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Idles",
+   "sort_name": "Idles",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Bristol, England, UK",
+   "formed_year": 2009,
+   "website": "https://www.idlesband.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Idles",
+    "bandcamp": "https://idlesband.bandcamp.com",
+    "instagram": "https://www.instagram.com/idlesband",
+    "x": "https://twitter.com/idlesband",
+    "youtube": "https://www.youtube.com/channel/UCVm7tYTZONPLVujGX0rAJdw",
+    "spotify": "https://open.spotify.com/artist/75mafsNqNE1WSEVxIKuY5C",
+    "soundcloud": "https://soundcloud.com/idles",
+    "discogs": "https://www.discogs.com/artist/2890530",
+    "musicbrainz": "https://musicbrainz.org/artist/be465d4f-c28d-4ba1-94ab-ebaada7db8af",
+    "allmusic": "https://www.allmusic.com/artist/mn0003550832"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x",
+    "youtube",
+    "spotify",
+    "soundcloud",
+    "discogs"
+   ],
+   "note": "Styled IDLES in all caps by the band. The archive stores the billing as written.",
+   "concert_ids": [
+    "idles-2024-09-27-forest-hills-stadium"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "iLiKETRAiNS",
+   "sort_name": "I Like Trains",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Leeds, England, UK",
+   "formed_year": 2004,
+   "website": "https://iliketrains.co.uk",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/ILiKETRAiNS",
+    "instagram": "https://www.instagram.com/iliketrainsmusic",
+    "x": "https://x.com/iliketrains",
+    "facebook": "https://www.facebook.com/iliketrainsmusic"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Stylized as iLiKETRAiNS. Their 2026-dated site copyright and 'Kompromat' release listed as current confirm the band is active, not defunct.",
+   "concert_ids": [
+    "iliketrains-2007-10-14-middle-east"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Iliza Shlesinger",
+   "sort_name": "Shlesinger, Iliza",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "",
+   "formed_year": null,
+   "website": "https://www.iliza.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Iliza_Shlesinger",
+    "instagram": "https://www.instagram.com/ilizas/",
+    "x": "https://x.com/iliza",
+    "facebook": "https://www.facebook.com/IlizaShlesinger",
+    "youtube": "https://www.youtube.com/@ilizascomedy"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube"
+   ],
+   "note": "Wikipedia infobox lists ilizashlesinger.com as the official site, but that domain no longer resolves; her current live site is iliza.com, sourced directly from her own listed social links.",
+   "concert_ids": [
+    "iliza-shlesinger-2015-09-18-cobbs-comedy-club",
+    "iliza-shlesinger-2021-11-05-the-chicago-theatre"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "James Blake",
+   "sort_name": "Blake, James",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "London, England, UK",
+   "formed_year": null,
+   "website": "https://jamesblakemusic.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/James_Blake_(musician)",
+    "instagram": "https://www.instagram.com/jamesblake/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Born 1988. Instagram account has a verification badge and 848K followers; bio links to linktr.ee/jamesblake. His official site is a JS-heavy Squarespace-style page with management/booking contacts but no crawlable social links in the raw HTML.",
+   "concert_ids": [
+    "james-blake-2013-04-24-wonder-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Jeff Tweedy",
+   "sort_name": "Tweedy, Jeff",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Belleville, IL, USA",
+   "formed_year": 1984,
+   "website": "https://jefftweedy.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jeff_Tweedy",
+    "instagram": "https://www.instagram.com/jefftweedy/",
+    "x": "https://twitter.com/jefftweedy"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "Primarily known as frontman of Wilco (official band site wilcoworld.net, verified reachable and confirmed as Wilco's site) but this billing is for his solo work; used his personal site as the primary website. Facebook link on his site (facebook.com/JeffTweedyHQ) returned curl 400 (Facebook bot-blocking); omitted.",
+   "concert_ids": [
+    "jeff-tweedy-2017-09-16-foellingergreathall",
+    "jeff-tweedy-2018-09-20-capitol-theater",
+    "jeff-tweedy-2021-06-04-drive-inn-seatgeek-stadium",
+    "jeff-tweedy-2023-12-14-unity-temple",
+    "jeff-tweedy-2025-11-01-the-salt-shed",
+    "jeff-tweedy-2026-09-23-fitzgeralds-outdoors",
+    "jeff-tweedy-2026-09-24-fitzgeralds-nightclub",
+    "jeff-tweedy-2026-09-25-fitzgeralds-nightclub"
+   ],
+   "show_count": 8,
+   "posters_collected": 4
+  },
+  {
+   "name": "Jeff Tweedy Book Tour",
+   "sort_name": "Tweedy, Jeff (Book Tour)",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Belleville, IL, USA",
+   "formed_year": null,
+   "website": "https://jefftweedy.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Jeff_Tweedy",
+    "instagram": "https://www.instagram.com/jefftweedy/",
+    "facebook": "https://www.facebook.com/JeffTweedyHQ/",
+    "x": "https://twitter.com/jefftweedy"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x"
+   ],
+   "note": "Billing is for a book-tour event (an author appearance, not a standard concert) by Wilco frontman Jeff Tweedy, b. 1967. Wikipedia lists his books How to Write One Song (2020) and World Within a Song (2023) but does not specify which tour this billing corresponds to. Social links pulled directly from the footer of jefftweedy.com.",
+   "concert_ids": [
+    "jeff-tweedy-book-tour-2023-11-05-athenaeum-center-for-thought-and-culture"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Joanna Newsom",
+   "sort_name": "Newsom, Joanna",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Grass Valley, CA, USA",
+   "formed_year": 2002,
+   "website": "https://www.joannanewsom.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Joanna_Newsom"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "instagram.com/joannanewsom is explicitly a fan-run account per its own bio (\"not affiliated with Joanna Newsom\"), so it is omitted rather than misattributed. Drag City artist page (dragcity.com/artists/joanna-newsom) is her label's page.",
+   "concert_ids": [
+    "joanna-newsom-2010-08-06-aladdin",
+    "joanna-newsom-2016-03-27-fox-theater-oakland",
+    "joanna-newsom-2019-10-08-thalia",
+    "joanna-newsom-2019-10-09-thalia",
+    "joanna-newsom-2024-05-18-masonic-lodge-hollywood-forever"
+   ],
+   "show_count": 5,
+   "posters_collected": 1
+  },
+  {
+   "name": "John Mulaney",
+   "sort_name": "Mulaney, John",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": null,
+   "website": "https://www.johnmulaney.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/John_Mulaney",
+    "instagram": "https://www.instagram.com/johnmulaney",
+    "x": "https://twitter.com/mulaney",
+    "facebook": "https://www.facebook.com/JohnMulaneyOfficial",
+    "musicbrainz": "https://musicbrainz.org/artist/c2159cf3-40a5-4215-a30b-a952ac3f8aca"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Stand-up comedian, so this billing carries act_type comedy in the archive rather than counting as a music act. The X handle is @mulaney, not @johnmulaney.",
+   "concert_ids": [
+    "john-mulaney-2026-07-11-wrigley-field"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Josh Ritter",
+   "sort_name": "Ritter, Josh",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Moscow, ID, USA",
+   "formed_year": null,
+   "website": "https://joshritter.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Josh_Ritter",
+    "instagram": "https://www.instagram.com/joshritter/",
+    "x": "https://x.com/joshritter",
+    "facebook": "https://www.facebook.com/joshrittermusic/",
+    "youtube": "https://www.youtube.com/joshritter",
+    "spotify": "https://open.spotify.com/artist/6igfLpd8s6DBBAuwebRUuo",
+    "apple_music": "https://music.apple.com/us/artist/josh-ritter/5117840"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Performs and records with his backing group, the Royal City Band.",
+   "concert_ids": [
+    "josh-ritter-2009-07-18-eastcitypark",
+    "josh-ritter-2014-01-25-aladdintheater",
+    "josh-ritter-2014-08-01-oregon-zoo",
+    "josh-ritter-2020-03-20-fourth",
+    "josh-ritter-2021-10-02-oldtownschool",
+    "josh-ritter-2023-05-12-thalia-hall",
+    "josh-ritter-2024-12-13-cahn-auditorium"
+   ],
+   "show_count": 7,
+   "posters_collected": 0
+  },
+  {
+   "name": "Josh Ritter & the Royal City Band",
+   "sort_name": "Ritter, Josh & the Royal City Band",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Moscow, ID, USA",
+   "formed_year": null,
+   "website": "https://joshritter.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Josh_Ritter",
+    "instagram": "https://www.instagram.com/joshritter/",
+    "x": "https://twitter.com/joshritter",
+    "facebook": "https://www.facebook.com/joshrittermusic/",
+    "youtube": "https://www.youtube.com/joshritter",
+    "spotify": "https://open.spotify.com/artist/6igfLpd8s6DBBAuwebRUuo",
+    "discogs": "https://www.discogs.com/artist/Josh+Ritter"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Born 1976. The Royal City Band is Ritter's backing band, formally named in 2010; it has no separate official presence apart from Ritter's own site and socials, which is what's linked here.",
+   "concert_ids": [
+    "josh-ritter-2013-03-21-crystal-ballroom",
+    "josh-ritter-2014-07-30-woodlandparkzoo",
+    "josh-ritter-2016-01-21-the-fillmore",
+    "josh-ritter-2017-11-09-the-vic-theatre",
+    "josh-ritter-2024-02-07-the-vic-theatre"
+   ],
+   "show_count": 5,
+   "posters_collected": 1
+  },
+  {
+   "name": "Julia Jacklin",
+   "sort_name": "Jacklin, Julia",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Blue Mountains, NSW, Australia",
+   "formed_year": 2013,
+   "website": "https://juliajacklin.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Julia_Jacklin",
+    "instagram": "https://www.instagram.com/juliajacklin",
+    "spotify": "https://open.spotify.com/artist/12fRkVfO2fUsz1QHgDAG3g"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "spotify"
+   ],
+   "note": "Facebook link on her site (facebook.com/juliajacklin) returned curl 400 (Facebook bot-blocking); omitted rather than guessed as verified.",
+   "concert_ids": [
+    "julia-jacklin-2019-11-15-oldtownschool",
+    "julia-jacklin-2022-09-23-thalia",
+    "julia-jacklin-2026-11-14-riviera-theatre"
+   ],
+   "show_count": 3,
+   "posters_collected": 1
+  },
+  {
+   "name": "Julie Byrne",
+   "sort_name": "Byrne, Julie",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Buffalo, NY, USA",
+   "formed_year": null,
+   "website": "https://juliemariebyrne.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Julie_Byrne",
+    "instagram": "https://www.instagram.com/juliemariebyrne/",
+    "bandcamp": "https://juliembyrne.bandcamp.com",
+    "songkick": "http://www.songkick.com/artists/5466818"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "bandcamp",
+    "songkick"
+   ],
+   "note": "Singer-songwriter, b. 1990, Buffalo NY; now Chicago-based per her Bandcamp profile. Active 2012-present. Links extracted directly from her official site's footer.",
+   "concert_ids": [
+    "julie-byrne-2024-09-28-pioneer-works"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Kathy Griffin",
+   "sort_name": "Griffin, Kathy",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Oak Park, IL, USA",
+   "formed_year": null,
+   "website": "https://kathygriffin.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kathy_Griffin",
+    "instagram": "https://www.instagram.com/kathygriffin"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "kathygriffin.net also resolves (200) but the canonical site per Wikipedia is kathygriffin.com; used that one.",
+   "concert_ids": [
+    "kathy-griffin-2018-06-28-the-chicago-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Kevin Hart",
+   "sort_name": "Hart, Kevin",
+   "kind": "comedian",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Philadelphia, PA, USA",
+   "formed_year": null,
+   "website": "https://kevinhartnation.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Kevin_Hart",
+    "x": "https://x.com/KevinHart4real",
+    "discogs": "https://www.discogs.com/artist/1585198",
+    "musicbrainz": "https://musicbrainz.org/artist/45c44cc4-71c7-4c6f-aae3-3a59036f8d49"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "x",
+    "discogs",
+    "musicbrainz"
+   ],
+   "note": "Stand-up comedian. kevinhartnation.com resolves but is JavaScript-rendered, so no social links could be read off it directly; the X handle came from Wikipedia. Instagram was not recorded because no authoritative page confirmed a handle.",
+   "concert_ids": [
+    "kevin-hart-2025-01-03-the"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Lake Street Dive",
+   "sort_name": "Lake Street Dive",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Boston, MA, USA",
+   "formed_year": 2004,
+   "website": "https://lakestreetdive.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lake_Street_Dive",
+    "instagram": "https://www.instagram.com/lakestreetdive",
+    "x": "https://x.com/lakestreetdive",
+    "facebook": "https://www.facebook.com/lakestreetdive"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "Founded at the New England Conservatory of Music, now based in Brooklyn. facebook.com/lakestreetdive redirected to a login wall when fetched (common anti-scraper behavior) rather than a viewable page, so its content wasn't independently confirmed beyond being listed on the band's own site.",
+   "concert_ids": [
+    "lake-street-dive-2014-03-12-wonder-ballroom",
+    "lake-street-dive-2018-05-15-thalia-hall",
+    "lake-street-dive-2019-06-13-ravinia",
+    "lake-street-dive-2022-08-13-the"
+   ],
+   "show_count": 4,
+   "posters_collected": 3
+  },
+  {
+   "name": "Laura Stevenson",
+   "sort_name": "Stevenson, Laura",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Long Island, NY, USA",
+   "formed_year": null,
+   "website": "https://www.laurastevenson.net/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Laura_Stevenson",
+    "instagram": "https://www.instagram.com/laurastevenson",
+    "facebook": "https://www.facebook.com/LauraStevensonMusic/",
+    "youtube": "https://www.youtube.com/@LauraStevensonOfficial",
+    "spotify": "https://open.spotify.com/artist/1lVadNivMiSkc2N6irhWdg",
+    "bandcamp": "https://laurastevenson.bandcamp.com/"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Born 1984. Social handles sourced directly from the official site's own linked buttons.",
+   "concert_ids": [
+    "laura-stevenson-2025-10-02-schubas"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Letterkenny Live",
+   "sort_name": "Letterkenny Live",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Canada",
+   "formed_year": 2018,
+   "website": "https://www.letterkenny.tv/pages/letterkenny-live",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Letterkenny_(TV_series)"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Not a band. A touring live stage show featuring the cast of the Canadian TV comedy Letterkenny performing original sketches, produced by New Metric Media. First 26-city tour announced October 2017 for a February 2018 launch; subsequent sold-out tours ran in 2020 and 2022, with another tour referenced as running in 2027 on the official page. No band-style social accounts (instagram/x/facebook) specific to the tour were found and confirmed; the official page's social links point to the Shoresy spinoff show instead, so none were recorded.",
+   "concert_ids": [
+    "letterkenny-live-2022-02-19-the-chicago-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Lifehouse",
+   "sort_name": "Lifehouse",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": null,
+   "origin": "Los Angeles, CA, USA",
+   "formed_year": 2000,
+   "website": "https://lifehousemusic.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lifehouse_(band)",
+    "facebook": "https://www.facebook.com/lifehouse",
+    "x": "https://twitter.com/lifehouse",
+    "instagram": "https://www.instagram.com/lifehouse/",
+    "youtube": "https://www.youtube.com/user/LifehouseVEVO",
+    "spotify": "https://open.spotify.com/artist/5PokPZn11xzZXyXSfnvIM3",
+    "apple_music": "https://itunes.apple.com/us/artist/lifehouse/3447393"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "facebook",
+    "x",
+    "instagram",
+    "youtube",
+    "spotify",
+    "apple_music"
+   ],
+   "note": "Started in 1995 as 'Blyss', renamed Lifehouse in 2000. Not disbanded but on hiatus since 2021 per Wikipedia, so active is set false rather than disbanded_year. Social links extracted directly from the official site's footer.",
+   "concert_ids": [
+    "lifehouse-2003-03-27-the-rave"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Local H",
+   "sort_name": "Local H",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Zion, IL, USA",
+   "formed_year": 1990,
+   "website": "https://www.localh.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Local_H",
+    "facebook": "https://www.facebook.com/LocalH/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "facebook"
+   ],
+   "note": "Chicago-based since 1992, originally formed in Zion, IL. Site content fetched did not surface a linked Instagram; instagram.com/localhband and instagram.com/localh returned pages with no readable identifying text on fetch, so neither was confirmed and both are omitted.",
+   "concert_ids": [
+    "local-h-2012-09-28-dantes"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Lord Huron",
+   "sort_name": "Lord Huron",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Los Angeles, CA, USA",
+   "formed_year": 2010,
+   "website": "https://www.lordhuron.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lord_Huron",
+    "bandcamp": "https://lordhuron.bandcamp.com",
+    "instagram": "https://www.instagram.com/lordhuron",
+    "x": "https://twitter.com/LordHuron",
+    "facebook": "https://www.facebook.com/lordhuron",
+    "youtube": "https://www.youtube.com/channel/UC48UiYdP4S_QuKZXSBcwawg",
+    "spotify": "https://open.spotify.com/artist/6ltzsmQQbmdoHHbLZ4ZN25",
+    "musicbrainz": "https://musicbrainz.org/artist/51c76d97-0635-433c-b26d-66beb81657f8",
+    "allmusic": "https://www.allmusic.com/artist/lord-huron-mn0002571333"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube",
+    "spotify"
+   ],
+   "note": "Named for Lake Huron. Founded by Ben Schneider in Los Angeles after moving from Michigan.",
+   "concert_ids": [
+    "lord-huron-2026-12-08-the-chicago-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Margo Price",
+   "sort_name": "Price, Margo",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Aledo, IL, USA (based Nashville, TN)",
+   "formed_year": 2013,
+   "website": "https://margoprice.net",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Margo_Price",
+    "instagram": "https://www.instagram.com/missmargoprice/",
+    "x": "https://twitter.com/missmargoprice"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "",
+   "concert_ids": [
+    "margo-price-2022-10-23-oldtownschool",
+    "margo-price-2026-07-12-fitzgeralds-nightclub"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Max Richter",
+   "sort_name": "Richter, Max",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Hamelin, Germany",
+   "formed_year": null,
+   "website": "https://maxrichtermusic.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Max_Richter",
+    "instagram": "https://www.instagram.com/maxrichtermusic/",
+    "facebook": "https://www.facebook.com/MaxRichterMusic/",
+    "x": "https://twitter.com/maxrichtermusic",
+    "spotify": "https://open.spotify.com/artist/2VZNmg4vCnew4Pavo8zDdW"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x",
+    "spotify"
+   ],
+   "note": "German-born British composer/pianist, b. 1966 in Hamelin, West Germany; based in the UK for his career. Active 1994-present. Site's 'YouTube' footer link actually points to TikTok, so youtube omitted rather than guessed.",
+   "concert_ids": [
+    "max-richter-2019-10-19-harristheater",
+    "max-richter-2025-05-06-orchestra-hall-symphony-center"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "mclusky",
+   "sort_name": "mclusky",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Cardiff, Wales, UK",
+   "formed_year": 1996,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mclusky",
+    "bandcamp": "https://mcluskymclusky.bandcamp.com/"
+   },
+   "verified": [
+    "wikipedia",
+    "bandcamp"
+   ],
+   "note": "Split in 2005, reunited in 2014, and released a new EP (2023) and album via Ipecac Recordings (2025) -- an active going concern again, not a legacy act. Their own bandcamp bio literally says 'mclusky were a band between 1999 and 2005 and now they are a band again.' No current official website found; Wikipedia's external links only offer the defunct Too Pure label page and archived press. An Instagram at instagram.com/mclusky_band exists but rendered no identifying content for WebFetch to confirm, so it was left out rather than guessed at.",
+   "concert_ids": [
+    "mclusky-2026-04-04-metro"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Menomena",
+   "sort_name": "Menomena",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Portland, OR, USA",
+   "formed_year": 2000,
+   "website": "https://menomena.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Menomena"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "On hiatus 2014-2023, active again since with founding member Brent Knopf's 2024 return and a new EP. instagram.com/menomena resolves but shows only ~55 followers with no visible bio -- too weak a signal to confirm as official, so omitted rather than guessed. menomena.bandcamp.com redirects to the official site rather than hosting its own storefront.",
+   "concert_ids": [
+    "menomena-2010-09-11-crystal-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "MJ Lenderman & The Wind",
+   "sort_name": "Lenderman, MJ",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Asheville, NC, USA",
+   "formed_year": null,
+   "website": "https://www.mjlenderman.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/MJ_Lenderman",
+    "instagram": "https://www.instagram.com/mjlenderman",
+    "x": "https://x.com/markjlenderman",
+    "facebook": "https://www.facebook.com/mjlenderman",
+    "youtube": "https://www.youtube.com/@mjlendermanofficial",
+    "bandcamp": "https://mjlenderman.bandcamp.com",
+    "spotify": "https://open.spotify.com/artist/4tK6Z8fK7Sc9133byjPGIT"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "bandcamp"
+   ],
+   "note": "'The Wind' is his touring backing band. Also a member of Wednesday. His X/Twitter handle is @markjlenderman, not @mjlenderman.",
+   "concert_ids": [
+    "mj-lenderman-the-wind-2025-06-18-the"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "MONO",
+   "sort_name": "MONO",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Tokyo, Japan",
+   "formed_year": 1999,
+   "website": "https://www.monoofjapan.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Mono_(Japanese_band)",
+    "instagram": "https://www.instagram.com/monoofjapan",
+    "x": "https://www.twitter.com/monoofjapan",
+    "facebook": "https://www.facebook.com/monoofjapan",
+    "youtube": "https://www.youtube.com/monoofjapan",
+    "spotify": "https://open.spotify.com/artist/53LVoipNTQ4lvUSJ61XKU3",
+    "bandcamp": "https://monoofjapan.bandcamp.com/"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Japanese instrumental post-rock band. Not to be confused with the common word \"mono\" -- all links here come from the official monoofjapan.com site itself, not pattern-guessed handles.",
+   "concert_ids": [
+    "mono-2012-10-03-mississippistudios",
+    "mono-2014-05-05-doug-fir-lounge",
+    "mono-2024-12-10-thalia-hall"
+   ],
+   "show_count": 3,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ms. Lauryn Hill",
+   "sort_name": "Hill, Lauryn",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "South Orange, NJ, USA",
+   "formed_year": 1998,
+   "website": "https://mslaurynhill.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lauryn_Hill",
+    "instagram": "https://www.instagram.com/mslaurynhill",
+    "facebook": "https://www.facebook.com/mslaurynhill"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook"
+   ],
+   "note": "Billed as Ms. Lauryn Hill for solo work, which is the name used on both archive records (Crystal Ballroom 2014, Pitchfork 2018 day 3) and on the Emek poster. formed_year is the 1998 solo debut The Miseducation of Lauryn Hill, not her earlier run with the Fugees. instagram and facebook were read off the official site's own link markup; mslaurynhill.bandcamp.com is an unclaimed subdomain serving a Bandcamp signup page and is deliberately not recorded.",
+   "concert_ids": [
+    "ms-lauryn-hill-2014-07-06-crystal-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Muse",
+   "sort_name": "Muse",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Teignmouth, Devon, England, UK",
+   "formed_year": 1994,
+   "website": "https://www.muse.mu",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Muse_(band)",
+    "discogs": "https://www.discogs.com/artist/1003",
+    "musicbrainz": "https://musicbrainz.org/artist/9c9f1380-2516-4fc9-a3e6-f9f61941d090",
+    "allmusic": "https://www.allmusic.com/artist/p142116"
+   },
+   "verified": [
+    "wikipedia",
+    "discogs",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "muse.mu is the long-standing official domain but returns 403 to non-browser clients, so it is recorded unverified. No social handles are listed because none could be confirmed from a page that actually loaded.",
+   "concert_ids": [
+    "muse-2004-11-14-eaglesclub",
+    "muse-2006-07-27-aragon-ballroom"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "My Brightest Diamond",
+   "sort_name": "My Brightest Diamond",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "New York, NY, USA",
+   "formed_year": 2006,
+   "website": "https://www.mybrightestdiamond.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/My_Brightest_Diamond",
+    "instagram": "https://www.instagram.com/mybrightestdiamond",
+    "x": "https://x.com/mybrightestdmnd",
+    "facebook": "https://www.facebook.com/mybrightestdiamond",
+    "bandcamp": "https://mybrightestdiamond.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "bandcamp"
+   ],
+   "note": "Recording/performing name of singer-songwriter Shara Nova (also known professionally as Shara Worden).",
+   "concert_ids": [
+    "my-brightest-diamond-2014-12-10-greatamericanmusichall"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Neko Case",
+   "sort_name": "Case, Neko",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Tacoma, WA, USA",
+   "formed_year": null,
+   "website": "https://nekocase.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Neko_Case",
+    "instagram": "https://www.instagram.com/nekocaseofficial",
+    "facebook": "https://www.facebook.com/nekocase/",
+    "spotify": "https://open.spotify.com/artist/4Cedjq5BQL3MhapRvDpFED",
+    "discogs": "https://www.discogs.com/artist/474211",
+    "musicbrainz": "https://musicbrainz.org/artist/e13d2935-8c42-4c0a-96d7-654062acf106",
+    "allmusic": "https://www.allmusic.com/artist/mn0000381371"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Born 1970. Also a member of the New Pornographers. Social handles sourced directly from the official site's own linked buttons.",
+   "concert_ids": [
+    "neko-case-2014-05-22-aladdin-theater"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Nick Cave",
+   "sort_name": "Cave, Nick",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Warracknabeal, Victoria, Australia",
+   "formed_year": 1973,
+   "website": "https://www.nickcave.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nick_Cave",
+    "instagram": "https://www.instagram.com/nickcaveofficial"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Billed individually but performs as frontman of Nick Cave and the Bad Seeds (since 1984); billing name kept exactly as given. Facebook (facebook.com/nickcaveandthebadseeds) and YouTube (youtube.com/nickcavetv) links appear on the official site but were not independently confirmed reachable, so omitted.",
+   "concert_ids": [
+    "nick-cave-2023-09-29-auditoriumtheatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Nick Cave & The Bad Seeds",
+   "sort_name": "Cave, Nick & The Bad Seeds",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Melbourne, Australia",
+   "formed_year": 1983,
+   "website": "https://www.nickcave.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nick_Cave_and_the_Bad_Seeds",
+    "instagram": "https://instagram.com/nickcaveofficial",
+    "facebook": "https://www.facebook.com/nickcaveandthebadseeds",
+    "youtube": "https://www.youtube.com/nickcavetv"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "youtube"
+   ],
+   "note": "Formed in Melbourne, Australia in 1983; long since UK/Europe-based. Social links pulled directly from nickcave.com's own header/footer navigation, not guessed -- a bare instagram.com/nickcave account also exists but has no bio/verification and was not used.",
+   "concert_ids": [
+    "nick-cave-the-bad-seeds-2025-04-29-the"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Nick Cave & Warren Ellis",
+   "sort_name": "Cave, Nick & Warren Ellis",
+   "kind": "ensemble",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Melbourne, Australia (Cave); Ballarat, Australia (Ellis)",
+   "formed_year": 2021,
+   "website": "https://www.nickcave.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nick_Cave"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Billed duo distinct from Nick Cave & the Bad Seeds: Cave and longtime Bad Seeds collaborator Warren Ellis toured together as a duo starting with the Carnage album (Europe autumn 2021, US spring 2022), later documented on the live album 'Australian Carnage.' formed_year marks that duo billing, not either musician's individual career start. nickcave.com's listed socials (facebook.com/nickcaveandthebadseeds, instagram.com/nickcaveofficial) are for the full Bad Seeds entity rather than the Cave/Ellis duo specifically, so they were left out to avoid misattributing them to this billing.",
+   "concert_ids": [
+    "nick-cave-and-warren-ellis-2022-03-20-auditoriumtheatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Nicky Croon & The Swing'n Richards",
+   "sort_name": "Nicky Croon & The Swing'n Richards",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": null,
+   "origin": "Portland, OR, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {},
+   "verified": [],
+   "note": "No web presence found. A local Portland act billed at Mississippi Studios; the show in the archive was cancelled. Searches returned only the venue's own accounts, which are deliberately not recorded here because they belong to the venue and not to the band.",
+   "concert_ids": [
+    "nicky-croon-and-the-swingn-richards-2014-02-07-mississippistudios"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Nine Inch Nails",
+   "sort_name": "Nine Inch Nails",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Cleveland, OH, USA",
+   "formed_year": 1988,
+   "website": "https://www.nin.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Nine_Inch_Nails",
+    "instagram": "https://www.instagram.com/nineinchnails",
+    "facebook": "https://www.facebook.com/ninofficial",
+    "youtube": "https://www.youtube.com/channel/UC4a5d57ZAWl999-YXw0C1Vg",
+    "spotify": "https://open.spotify.com/artist/0X380XXQSNBYuleKzav5UO",
+    "musicbrainz": "https://musicbrainz.org/artist/b7ffd2af-418f-4be2-bdd1-22f8b48613da",
+    "allmusic": "https://www.allmusic.com/artist/mn0000351733"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "youtube",
+    "spotify",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "Trent Reznor's project rather than a fixed lineup: he is the only constant member and the touring band is assembled per tour, with Atticus Ross a full member since 2016. Recorded as kind 'band' because that is how it is billed. Every link except facebook was taken from the MusicBrainz url-rels for b7ffd2af-418f-4be2-bdd1-22f8b48613da and then fetched: the official homepage, instagram, spotify and allmusic all return 200. The allmusic id is mn0000351733, not the mn0000188447 that a guess would produce. The youtube link is the band channel; NineInchNailsVEVO (UCeQAnhVwklc7uo0cpMGqBiA) is the separate label channel. facebook.com returns HTTP 400 to curl, a known dead end in the poster playbook rather than a bad link, so facebook is the one link not in verified.",
+   "concert_ids": [
+    "nine-inch-nails-2013-11-18-moda-center"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "No Doubt",
+   "sort_name": "No Doubt",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Anaheim, CA, USA",
+   "formed_year": 1986,
+   "website": "https://www.nodoubt.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/No_Doubt",
+    "instagram": "https://www.instagram.com/nodoubt/",
+    "x": "https://x.com/nodoubt",
+    "facebook": "https://www.facebook.com/nodoubt",
+    "youtube": "https://www.youtube.com/nodoubt",
+    "spotify": "https://open.spotify.com/artist/0cQbJU1aAzvbEmTuljWLlF"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Multiple hiatuses (2004-2008, 2015-2024); reunited again in 2024 (Coachella) and remain active, with a Las Vegas Sphere residency dated for 2026.",
+   "concert_ids": [
+    "no-doubt-2000-07-23-sullivanarena"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Norah Jones",
+   "sort_name": "Jones, Norah",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "New York, NY, USA",
+   "formed_year": 2002,
+   "website": "https://norahjones.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Norah_Jones",
+    "instagram": "https://www.instagram.com/norahjones",
+    "facebook": "https://www.facebook.com/norahjones",
+    "youtube": "https://www.youtube.com/user/norahjonesVEVO",
+    "tiktok": "https://www.tiktok.com/@norahjonestiktok",
+    "bandcamp": "https://norahjones.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok",
+    "bandcamp"
+   ],
+   "note": "formed_year is the 2002 Blue Note debut Come Away With Me. instagram, facebook, youtube and tiktok were read off norahjones.com's own link markup rather than guessed from handles; facebook.com/norahjones returns HTTP 400 to a bare curl, which is Facebook's bot handling and not a dead link, since the artist's own site links it. bandcamp is not linked from the official site but norahjones.bandcamp.com serves her actual releases (title 'Renegade | Norah Jones'), so it is verified by content.",
+   "concert_ids": [
+    "norah-jones-2012-08-17-mcmenamins-edgefield-amphitheater"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Oasis",
+   "sort_name": "Oasis",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Manchester, England, UK",
+   "formed_year": 1991,
+   "website": "https://oasisinet.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Oasis_(band)",
+    "instagram": "https://www.instagram.com/oasis/",
+    "x": "https://twitter.com/oasis",
+    "facebook": "https://www.facebook.com/OasisOfficial",
+    "youtube": "https://www.youtube.com/channel/UCUDVBtnOQi4c7E8jebpjc9Q"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook"
+   ],
+   "note": "Split in 2009, reformed in 2024 for a reunion tour (Cardiff Jul 2025 to Sao Paulo Nov 2025). instagram.com/oasis is verified/official (5.2M followers). facebook.com/oasis is NOT them -- it's an unrelated personal account; the real page is facebook.com/OasisOfficial, confirmed via the band's own site.",
+   "concert_ids": [
+    "oasis-2025-08-28-soldier-field"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Pearl Jam",
+   "sort_name": "Pearl Jam",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Seattle, WA, USA",
+   "formed_year": 1990,
+   "website": "https://pearljam.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pearl_Jam",
+    "instagram": "https://www.instagram.com/pearljam",
+    "facebook": "https://www.facebook.com/PearlJam",
+    "youtube": "https://www.youtube.com/channel/UClQT6Vnsm6BUm0I5kR26EkQ",
+    "spotify": "https://open.spotify.com/artist/1w5Kfo2jwwIPruYS2UWh56",
+    "musicbrainz": "https://musicbrainz.org/artist/83b9cbe7-9857-49e2-ab8e-b57b01038103",
+    "allmusic": "https://www.allmusic.com/artist/mn0000037730"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "youtube",
+    "spotify",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "Links taken from the MusicBrainz url-rels for 83b9cbe7-9857-49e2-ab8e-b57b01038103 and then fetched; homepage, wikipedia, instagram, spotify, musicbrainz and allmusic all return 200. The youtube link is the band channel; PearljamVEVO (UCqSQvq0K7rtRL8hX175LkMA) is the separate label channel. facebook.com returns HTTP 400 to curl, a known dead end in the poster playbook rather than a bad link, so facebook is the one link not in verified.",
+   "concert_ids": [
+    "pearl-jam-2013-11-29-moda-center"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Pedro the Lion",
+   "sort_name": "Pedro the Lion",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Seattle, WA, USA",
+   "formed_year": 1995,
+   "website": "https://pedrothelion.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Pedro_the_Lion",
+    "instagram": "https://www.instagram.com/pedrothelion/",
+    "bandcamp": "https://pedrothelion.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "bandcamp"
+   ],
+   "note": "Effectively David Bazan's project. Dissolved in 2006 when Bazan went solo; reformed and resumed touring/recording under the Pedro the Lion name in late 2017 and has been active since.",
+   "concert_ids": [
+    "pedro-the-lion-2024-06-24-thalia-hall"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Perfume Genius",
+   "sort_name": "Perfume Genius",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Seattle, WA, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Perfume_Genius",
+    "instagram": "https://www.instagram.com/perfumegenius/",
+    "bandcamp": "https://perfumegenius.bandcamp.com"
+   },
+   "verified": [
+    "wikipedia",
+    "instagram",
+    "bandcamp"
+   ],
+   "note": "Stage name of Mike Hadreas (b. 1981, Des Moines IA; grew up near Seattle; Bandcamp lists him as Los Angeles-based now). Active 2008-present. perfumegenius.com is a squatted domain that redirects to a fragrance website (Fragrantica) -- not used; perfumegenius.net does not resolve at all; no verifiable independent official website was found, only Matador Records as past label (their site has no current dedicated artist page).",
+   "concert_ids": [
+    "perfume-genius-2022-03-29-thalia",
+    "perfume-genius-2025-06-17-the-vic-theatre"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Phosphorescent",
+   "sort_name": "Phosphorescent",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Huntsville, AL, USA (based in Nashville, TN)",
+   "formed_year": 2001,
+   "website": "https://www.phosphorescentmusic.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Phosphorescent_(band)",
+    "instagram": "https://www.instagram.com/phosphorescentmusic"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Solo recording project of Matthew Houck; billed as a band name but a one-person project (with a touring backing band).",
+   "concert_ids": [
+    "phosphorescent-2013-04-08-doug-fir-lounge"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Plains",
+   "sort_name": "Plains",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": null,
+   "origin": "USA",
+   "formed_year": 2021,
+   "website": "https://plains.bandcamp.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Plains_(band)",
+    "bandcamp": "https://plains.bandcamp.com",
+    "instagram": "https://www.instagram.com/plainstheband",
+    "youtube": "https://www.youtube.com/channel/UCYLxS921ApH0QXspxRIrLlg",
+    "spotify": "https://open.spotify.com/artist/1vxqrtPBBQWCuoAcJqVCph"
+   },
+   "verified": [
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "youtube",
+    "spotify"
+   ],
+   "note": "Duo of Katie Crutchfield (Waxahatchee) and Jess Williamson, formed as a one-album project around I Walked With You A Ways (2022). No standalone official site; the Anti- label page and Bandcamp serve that role. active is false in the sense that it is a completed project, not a disbanded band.",
+   "concert_ids": [
+    "plains-2022-11-17-the-vic-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Portugal. The Man",
+   "sort_name": "Portugal. The Man",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Wasilla, AK, USA",
+   "formed_year": 2004,
+   "website": "https://portugaltheman.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Portugal._The_Man",
+    "instagram": "https://www.instagram.com/portugaltheman/",
+    "x": "https://x.com/portugaltheman",
+    "facebook": "https://www.facebook.com/portugaltheman",
+    "soundcloud": "https://soundcloud.com/portugaltheman"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Now based in Portland, OR. Wikipedia's infobox lists a misspelled domain, 'portugalttheman.com' (double t), which does not resolve; the verified live domain is portugaltheman.com, confirmed as matching the band's own linked social accounts.",
+   "concert_ids": [
+    "portugal-the-man-2011-04-29-roseland",
+    "portugal-the-man-2011-08-15-crystal-ballroom",
+    "portugal-the-man-2011-12-09-crystal-ballroom",
+    "portugal-the-man-2013-07-18-crystalballroom",
+    "portugal-the-man-2013-12-03-doug-fir-lounge",
+    "portugal-the-man-2014-08-11-edgefield",
+    "portugal-the-man-2025-11-22-saltshed",
+    "portugal-the-man-2027-01-13-metro"
+   ],
+   "show_count": 8,
+   "posters_collected": 3
+  },
+  {
+   "name": "Protomartyr",
+   "sort_name": "Protomartyr",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Detroit, MI, USA",
+   "formed_year": 2010,
+   "website": "https://www.protomartyrband.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Protomartyr_(band)",
+    "instagram": "https://www.instagram.com/protomartyrband",
+    "facebook": "https://www.facebook.com/protomartyr",
+    "youtube": "https://www.youtube.com/protomartyr",
+    "soundcloud": "https://soundcloud.com/protomartyr"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Social handles sourced directly from the official protomartyrband.com site's own linked buttons.",
+   "concert_ids": [
+    "protomartyr-2021-11-09-the",
+    "protomartyr-2024-06-21-empty-bottle",
+    "protomartyr-2025-12-15-thalia-hall",
+    "protomartyr-2026-11-19-metro"
+   ],
+   "show_count": 4,
+   "posters_collected": 1
+  },
+  {
+   "name": "Rachael & Vilray",
+   "sort_name": "Rachael & Vilray",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "New York, NY, USA",
+   "formed_year": null,
+   "website": "https://rachaelandvilray.com",
+   "links": {
+    "instagram": "https://www.instagram.com/vilray",
+    "bandcamp": "https://vilray.bandcamp.com",
+    "spotify": "https://open.spotify.com/artist/26cwiXP1MK0Ch1o7dvORO7",
+    "apple_music": "https://music.apple.com/us/artist/rachael-vilray/1473409155"
+   },
+   "verified": [
+    "website",
+    "instagram",
+    "bandcamp",
+    "spotify",
+    "apple_music"
+   ],
+   "note": "Vocal/guitar duo of Rachael Price (Lake Street Dive) and songwriter-guitarist Vilray (Vilray Blair Bunetta), recording jazz-adjacent original songs in a 1930s/40s style; released West of Broadway on Concord Jazz. No dedicated Wikipedia page found for the duo (only for Rachael Price individually); links above are Vilray's own site/socials plus the duo's own site, which links back from his page as 'R & V'. Instagram/x/facebook handles specific to the duo (vs. Vilray solo) were not separately confirmed, so omitted; the ones listed are Vilray's own verified accounts.",
+   "concert_ids": [
+    "rachael-vilray-2024-02-14-thalia-hall"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Radiohead",
+   "sort_name": "Radiohead",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Abingdon, Oxfordshire, England, UK",
+   "formed_year": 1985,
+   "website": "https://www.radiohead.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Radiohead",
+    "instagram": "https://www.instagram.com/radiohead/"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Toured again in 2025 following a 2017-2021 hiatus. The official site's linked sub-pages (W.A.S.T.E. HQ, Dead Air Space, Kid A Mnesia, Radiohead Public Library) carry no direct social links, so only the verified Instagram (4.7M followers, verified badge) is included; other platforms omitted rather than guessed.",
+   "concert_ids": [
+    "radiohead-2001-08-20-hollywoodbowl",
+    "radiohead-2003-08-23-alpinevalley",
+    "radiohead-2008-08-19-thunderbirdstadium"
+   ],
+   "show_count": 3,
+   "posters_collected": 2
+  },
+  {
+   "name": "Ratboys",
+   "sort_name": "Ratboys",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 2010,
+   "website": "https://www.ratboysband.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ratboys",
+    "bandcamp": "https://ratboys.bandcamp.com",
+    "instagram": "https://www.instagram.com/ratboysband"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "Founders Julia Steiner and Dave Sagan met at Notre Dame (South Bend, IN) in 2010, relocated to Sagan's hometown of Chicago in 2015.",
+   "concert_ids": [
+    "ratboys-2026-12-19-the-salt-shed-the-fairgrounds"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ryan Adams",
+   "sort_name": "Adams, Ryan",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Jacksonville, NC, USA",
+   "formed_year": 1994,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ryan_Adams",
+    "x": "https://twitter.com/TheRyanAdams",
+    "musicbrainz": "https://musicbrainz.org/artist/c80f38a6-9980-485d-997c-5c1a9cbd0d64",
+    "allmusic": "https://www.allmusic.com/artist/ryan-adams-mn0000808336"
+   },
+   "verified": [
+    "wikipedia",
+    "x",
+    "musicbrainz",
+    "allmusic"
+   ],
+   "note": "ryanadams.com does not resolve; it timed out rather than returning an error, so website is recorded empty rather than pointing at a dead domain. formed_year reflects the start of Whiskeytown; his solo career begins in 2000.",
+   "concert_ids": [
+    "ryan-adams-2017-06-02-greek-theatre-berkeley"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ryan Davis & The Roadhouse Band",
+   "sort_name": "Davis, Ryan & the Roadhouse Band",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Louisville, KY, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ryan_Davis_%26_the_Roadhouse_Band",
+    "bandcamp": "https://sophomorelounge.bandcamp.com/album/ryan-davis-the-roadhouse-band-dancing-on-the-edge",
+    "musicbrainz": "https://musicbrainz.org/artist/b7731181-a30d-474a-9e3c-9cf234fc262d"
+   },
+   "verified": [
+    "wikipedia",
+    "bandcamp",
+    "musicbrainz"
+   ],
+   "note": "Ryan Davis is now based in Jeffersonville, IN. No independent artist website was found; the Bandcamp link points to a release page on his own label, Sophomore Lounge (the same album is also mirrored on European/other-territory label Bandcamp pages, e.g. toughloverecords and evernever-records, but Sophomore Lounge is the primary/home label). Davis was formerly of State Champion, which ended in 2018, and co-founded the Cropped Out festival. Several instagram.com handle guesses were checked and rejected as not belonging to him (one resolved to an unrelated University of Alabama student's account).",
+   "concert_ids": [
+    "ryan-davis-and-the-roadhouse-band-2026-07-23-subterranean"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ryan Davis and the Roadhouse Band",
+   "sort_name": "Davis, Ryan and the Roadhouse Band",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Louisville, KY, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "bandcamp": "https://toughloverecords.bandcamp.com/album/ryan-davis-the-roadhouse-band-dancing-on-the-edge"
+   },
+   "verified": [
+    "bandcamp"
+   ],
+   "note": "Ryan Davis (ex-State Champion, runs Sophomore Lounge label and the Cropped Out festival) fronts this Americana-leaning backing band. No dedicated official website or verified social handle was found -- an Instagram account (@ryandavismusic) and a Bandcamp under his own name turned out to belong to different people named Ryan Davis, and were excluded. The linked bandcamp page is his 2024 album 'Dancing on the Edge' on Tough Love Records, confirmed as his by the label copy on the page itself.",
+   "concert_ids": [
+    "ryan-davis-2025-12-14-empty-bottle"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "S.G. Goodman",
+   "sort_name": "Goodman, S.G.",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Hickman, KY, USA",
+   "formed_year": 2020,
+   "website": "https://www.sggoodman.net",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/S.G._Goodman"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Formed_year reflects her 2020 solo debut album; born 1989, previously performed with the project The Savage Radley. Official site content that loaded was mostly a music-release call-to-action; social links could not be confirmed on the page as fetched, so none recorded.",
+   "concert_ids": [
+    "sg-goodman-2025-11-07-lincolnhall",
+    "s-g-goodman-2027-01-23-space-evanston-space"
+   ],
+   "show_count": 2,
+   "posters_collected": 0
+  },
+  {
+   "name": "Sallie Ford & the Sound Outside",
+   "sort_name": "Ford, Sallie & the Sound Outside",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": 2013,
+   "origin": "Portland, OR, USA",
+   "formed_year": 2007,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sallie_Ford",
+    "bandcamp": "https://sallieford.bandcamp.com",
+    "instagram": "https://www.instagram.com/sallieford/"
+   },
+   "verified": [
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "Band (Sallie Ford, Ford Tennis, Jeffrey Munger, Tyler Tornfelt) split after final shows in Dec 2013. sallieford.com is now registered to an unrelated graphic designer of the same name (a portfolio site with no music content) -- do not use. The Instagram @sallieford is Sallie Ford's current personal/musician account (Portland, OR) and does not reference the Sound Outside specifically, but is confirmed as her account.",
+   "concert_ids": [
+    "sallie-ford-2011-11-18-wonder-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Sharon Jones & the Dap-Kings",
+   "sort_name": "Jones, Sharon & the Dap-Kings",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": 2018,
+   "origin": "Brooklyn, NY, USA",
+   "formed_year": 1996,
+   "website": "https://sharonjonesandthedapkings.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sharon_Jones_%26_the_Dap-Kings"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Sharon Jones died November 18, 2016 (pancreatic cancer); the group continued performing with surviving members through 2018 before formally disbanding. Dapton Records (their label) also carries an active artist page at daptonerecords.com/artists/sharon-jones-the-dap-kings/.",
+   "concert_ids": [
+    "sharon-jones-2014-04-01-crystal-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Sharon Van Etten",
+   "sort_name": "Van Etten, Sharon",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Belleville, NJ, USA",
+   "formed_year": 2005,
+   "website": "https://www.sharonvanetten.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sharon_Van_Etten",
+    "bandcamp": "https://sharonvanetten.bandcamp.com",
+    "instagram": "https://www.instagram.com/sharonvanhalen",
+    "youtube": "https://www.youtube.com/channel/UCwEnzWBInTXSrXdZFRfrnBA",
+    "discogs": "https://www.discogs.com/artist/1611151",
+    "musicbrainz": "https://musicbrainz.org/artist/5a2e9cd3-010a-4aae-9f83-629253284202",
+    "allmusic": "https://www.allmusic.com/artist/mn0002132489"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "youtube",
+    "discogs"
+   ],
+   "note": "Her Instagram handle really is @sharonvanhalen, a pun rather than an error, and it was read off sharonvanetten.com. Recent releases are billed Sharon Van Etten & The Attachment Theory.",
+   "concert_ids": [
+    "sharon-van-etten-2014-07-02-doug-fir-lounge"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Shattering Glass",
+   "sort_name": "Shattering Glass",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Highland Park, IL, USA",
+   "formed_year": null,
+   "website": "https://www.madamezuzus.com",
+   "links": {},
+   "verified": [
+    "website"
+   ],
+   "note": "Not a band: this is Billy Corgan's own recurring acoustic-evening concert series at Madame ZuZu's, his teahouse/venue in Highland Park, IL. The 2025-08-31 date on this event list was billed as 'An Acoustic Evening Celebrating 25 Years of Machina.' No dedicated wikipedia page, social accounts, or website exists for the series itself; the site listed is the venue's.",
+   "concert_ids": [
+    "shattering-glass-2025-08-31-madame-zuzus"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Sigur Rós",
+   "sort_name": "Sigur Rós",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Reykjavik, Iceland",
+   "formed_year": 1994,
+   "website": "https://sigurros.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Sigur_R%C3%B3s",
+    "discogs": "https://www.discogs.com/artist/Sigur+R%C3%B3s"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Current official site funnels all socials (Instagram, Facebook, YouTube, Spotify, Bandcamp) through lnk.to short links rather than direct platform URLs, so those were not recorded individually to avoid pointing at a redirector that could change destination.",
+   "concert_ids": [
+    "sigur-ros-2003-03-23-odeon",
+    "sigur-ros-2006-05-10-riverside-theater",
+    "sigur-ros-2008-10-05-benaroya-hall",
+    "sigur-ros-2012-08-09-edgefield-amphitheater",
+    "sigur-ros-2013-05-26-les-schwab-amphitheater",
+    "sigur-ros-2016-09-24-hollywood-bowl",
+    "sigur-ros-2017-04-15-waltdisneyconcerthall",
+    "sigur-ros-2022-06-04-auditoriumtheatre",
+    "sigur-ros-2024-09-21-auditorium-theatre"
+   ],
+   "show_count": 9,
+   "posters_collected": 3
+  },
+  {
+   "name": "St. Vincent",
+   "sort_name": "St. Vincent",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Dallas, TX, USA (born Tulsa, OK)",
+   "formed_year": 2003,
+   "website": "https://ilovestvincent.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/St._Vincent_(musician)",
+    "instagram": "https://www.instagram.com/st_vincent",
+    "x": "https://x.com/st_vincent"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "Real name Anne Erin Clark. Began solo career in 2003 after leaving the touring bands of The Polyphonic Spree and Sufjan Stevens.",
+   "concert_ids": [
+    "st-vincent-2014-03-24-crystal-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Stella Donnelly",
+   "sort_name": "Donnelly, Stella",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Perth, WA, Australia",
+   "formed_year": null,
+   "website": "https://stelladonnelly.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Stella_Donnelly",
+    "instagram": "https://www.instagram.com/stelladonnelly",
+    "facebook": "https://www.facebook.com/stellamusicband/",
+    "x": "https://twitter.com/stelladonnelly",
+    "youtube": "https://www.youtube.com/channel/UC-zarOGIlfLqxsRc21Aj-gw",
+    "spotify": "https://open.spotify.com/artist/2mHjhKyKCLh6MZELuCe1Es",
+    "apple_music": "https://music.apple.com/us/artist/stella-donnelly/1218829871"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x",
+    "youtube",
+    "spotify",
+    "apple_music"
+   ],
+   "note": "Welsh-Australian singer-songwriter, b. 1992; spent childhood in Morriston, Wales before family relocated to Perth, WA. Active 2016-present. Links extracted directly from her official site's footer.",
+   "concert_ids": [
+    "stella-donnelly-2019-03-29-schubas"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Stuck",
+   "sort_name": "Stuck",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "bandcamp": "https://stuckchi.bandcamp.com",
+    "instagram": "https://www.instagram.com/stuck.chi"
+   },
+   "verified": [
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "Chicago post-punk band on Born Yesterday Records / Exploding in Sound (albums include Change Is Bad, Freak Frequency, Optimizer). Confirmed as the correct billing via the West Fest Chicago concert record (concerts.posters.json, stuck-2026-07-18-west-fest-chicago) matching city and punk-adjacent openers. No band-specific website found; instagram.com/stuckchi (without the dot) is a different, unconfirmed account -- the real handle, per the Bandcamp page's own linked socials, is instagram.com/stuck.chi.",
+   "concert_ids": [
+    "stuck-2026-07-18-west-fest-chicago"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Temple of the Dog",
+   "sort_name": "Temple of the Dog",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": 2016,
+   "origin": "Seattle, WA, USA",
+   "formed_year": 1990,
+   "website": "https://templeofthedog.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Temple_of_the_Dog",
+    "instagram": "https://www.instagram.com/templeofthedog"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "One-off Seattle supergroup formed by Chris Cornell as a tribute to Andrew Wood of Mother Love Bone, with members who went on to Soundgarden and Pearl Jam. Single self-titled album, 1991. The band reunited only once, for the 25th Anniversary Tour of November 2016, which is the tour this archive's show belongs to; disbanded_year reflects that final run. Cornell died in 2017, so no further activity is possible.",
+   "concert_ids": [
+    "temple-of-the-dog-2016-11-12-bill-graham-civic-auditorium"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "The Avett Brothers",
+   "sort_name": "Avett Brothers, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Concord, NC, USA",
+   "formed_year": 2000,
+   "website": "https://www.theavettbrothers.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Avett_Brothers",
+    "instagram": "https://www.instagram.com/theavettbrothers",
+    "facebook": "https://www.facebook.com/theavettbrothers",
+    "youtube": "https://www.youtube.com/user/theavettbrothers",
+    "spotify": "https://open.spotify.com/artist/196lKsA13K3keVXMDFK66q",
+    "discogs": "https://www.discogs.com/artist/824244",
+    "musicbrainz": "https://musicbrainz.org/artist/0a176d0a-ef46-4e7f-b018-9f4d65614668",
+    "allmusic": "https://www.allmusic.com/artist/mn0000755152"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "youtube",
+    "spotify",
+    "discogs"
+   ],
+   "note": "Brothers Scott and Seth Avett with Bob Crawford.",
+   "concert_ids": [
+    "the-avett-brothers-2010-07-20-bing-crosby-theater"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "The Beach Boys",
+   "sort_name": "Beach Boys, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Hawthorne, CA, USA",
+   "formed_year": 1961,
+   "website": "https://www.thebeachboys.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Beach_Boys",
+    "instagram": "https://www.instagram.com/thebeachboys",
+    "x": "https://x.com/TheBeachBoys",
+    "facebook": "https://www.facebook.com/thebeachboys",
+    "spotify": "https://open.spotify.com/artist/3oDbviiivRWhXwIE8hxkVV"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook"
+   ],
+   "note": "Currently touring under Mike Love's leadership; founding members Brian, Dennis, and Carl Wilson are respectively still living/deceased per Wikipedia (Dennis d. 1983, Carl d. 1998, Brian still active as of this research).",
+   "concert_ids": [
+    "the-beach-boys-2021-08-21-ravinia"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "The Black Keys",
+   "sort_name": "Black Keys, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Akron, OH, USA",
+   "formed_year": 2001,
+   "website": "https://theblackkeys.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Black_Keys",
+    "instagram": "https://www.instagram.com/theblackkeys/",
+    "x": "https://twitter.com/theblackkeys",
+    "facebook": "https://www.facebook.com/TheBlackKeys/",
+    "youtube": "https://www.youtube.com/user/theblackkeys"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Social handles sourced directly from the official theblackkeys.com site's own linked buttons.",
+   "concert_ids": [
+    "the-black-keys-2023-12-05-aragon-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "The Decemberists",
+   "sort_name": "Decemberists, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Portland, OR, USA",
+   "formed_year": 2000,
+   "website": "https://decemberists.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Decemberists",
+    "instagram": "https://instagram.com/thedecemberists",
+    "x": "https://x.com/thedecemberists"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "",
+   "concert_ids": [
+    "the-decemberists-2009-07-18-edgefield",
+    "the-decemberists-2010-09-11-pioneer-courthouse-square",
+    "the-decemberists-2011-05-29-les-schwab-amphitheater",
+    "the-decemberists-2014-05-30-crystal-ballroom",
+    "the-decemberists-2015-05-01-hearst-greek",
+    "the-decemberists-2015-12-31-the-masonic",
+    "the-decemberists-2018-04-10-the-chicago-theatre",
+    "the-decemberists-2024-05-21-the-salt-shed"
+   ],
+   "show_count": 8,
+   "posters_collected": 8
+  },
+  {
+   "name": "The National",
+   "sort_name": "National, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Cincinnati, OH, USA",
+   "formed_year": 1999,
+   "website": "https://www.americanmary.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_National_(band)",
+    "instagram": "https://www.instagram.com/thenational/",
+    "facebook": "https://www.facebook.com/thenationalofficial",
+    "x": "https://twitter.com/TheNational"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x"
+   ],
+   "note": "American rock band from Cincinnati, OH, formed in Brooklyn, NYC in 1999. Instagram confirmed via verified badge, 548K followers, and bio listing all five members by name -- a different guessed handle (instagram.com/thenationalband) was checked first and rejected (0 followers, clearly not the band).",
+   "concert_ids": [
+    "the-national-2010-09-12-pioneer-courthouse-square",
+    "the-national-2013-09-21-edgefield",
+    "the-national-2014-05-23-les-schwab-amphitheater",
+    "the-national-2016-07-29-greek-theatre-berkeley",
+    "the-national-2017-12-13-civic-opera-house",
+    "the-national-2023-05-21-auditorium-theatre",
+    "the-national-2024-09-24-united-center"
+   ],
+   "show_count": 7,
+   "posters_collected": 5
+  },
+  {
+   "name": "The Offspring",
+   "sort_name": "Offspring, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Garden Grove, CA, USA",
+   "formed_year": 1984,
+   "website": "https://www.offspring.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Offspring",
+    "instagram": "https://www.instagram.com/offspring"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Originally called Manic Subsidal before renaming in 1986. Instagram bio confirms verified account (3.1M followers, current album promo).",
+   "concert_ids": [
+    "the-offspring-2001-08-02-egan-center"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "The Presidents of the United States of America",
+   "sort_name": "Presidents of the United States of America, The",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": 2016,
+   "origin": "Seattle, WA, USA",
+   "formed_year": 1993,
+   "website": "https://presidentsoftheusa.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Presidents_of_the_United_States_of_America_(band)",
+    "musicbrainz": "https://musicbrainz.org/artist/7509421d-1074-442f-be8f-b526167afcb3"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "musicbrainz"
+   ],
+   "note": "Often abbreviated PUSA. Disbanded in 2016. No live social accounts recorded; the AllMusic link surfaced by search pointed at the unrelated band Subset and was discarded. This is the one archive record still at status unknown.",
+   "concert_ids": [
+    "the-presidents-of-the-united-states-of-america-2013-02-15-crystal-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "The Rock and Roll Playhouse",
+   "sort_name": "Rock and Roll Playhouse, The",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "",
+   "formed_year": null,
+   "website": "https://therockandrollplayhouse.com",
+   "links": {
+    "instagram": "https://www.instagram.com/therockandrollplayhouse/",
+    "x": "https://x.com/RRPHKIDS",
+    "facebook": "https://www.facebook.com/rockandrollplayhouse"
+   },
+   "verified": [
+    "website",
+    "instagram",
+    "x"
+   ],
+   "note": "A touring family/kids' concert series performing classic-rock catalog sets (Beatles, Grateful Dead, Bowie, Phish, etc.) with musician lineups that vary by date; not a conventional band, and has no Wikipedia page.",
+   "concert_ids": [
+    "the-rock-and-roll-playhouse-2024-01-21-thalia-hall",
+    "prince-for-kids-2024-04-07-thalia-hall",
+    "beatles-rock-and-roll-playhouse-2024-11-24-thalia-hall",
+    "fleetwood-mac-for-kids-2026-01-17-thalia-hall"
+   ],
+   "show_count": 4,
+   "posters_collected": 0
+  },
+  {
+   "name": "The Tallest Man on Earth",
+   "sort_name": "Tallest Man on Earth, The",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Leksand, Dalarna, Sweden",
+   "formed_year": null,
+   "website": "https://thetallestmanonearth.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Tallest_Man_on_Earth"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Kristian Matsson, born 1983. The official Squarespace site currently returns HTTP 401 and shows a password-gated 'Secure' page (page title confirms it's genuinely his site, just locked, possibly ahead of an announcement) so no working social links could be pulled from it. instagram.com/thetallestmanonearth is NOT him -- checked and it belongs to an unrelated private account (a 'Rick Reiff').",
+   "concert_ids": [
+    "the-tallest-man-on-earth-2010-09-10-doug-fir-lounge",
+    "the-tallest-man-on-earth-2010-09-10-doug-fir-lounge-kexp",
+    "the-tallest-man-on-earth-2012-09-08-crystal-ballroom",
+    "the-tallest-man-on-earth-2015-05-21-fox-theater-oakland",
+    "the-tallest-man-on-earth-2018-11-17-thalia-hall",
+    "the-tallest-man-on-earth-2022-03-15-oldtownschool",
+    "the-tallest-man-on-earth-2023-09-17-thalia-hall",
+    "the-tallest-man-on-earth-2025-04-15-thalia-hall",
+    "the-tallest-man-on-earth-2026-10-29-thalia-hall"
+   ],
+   "show_count": 9,
+   "posters_collected": 2
+  },
+  {
+   "name": "The War on Drugs",
+   "sort_name": "War on Drugs, The",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Philadelphia, PA, USA",
+   "formed_year": 2005,
+   "website": "https://www.thewarondrugs.net",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/The_War_on_Drugs_(band)"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Founded by Adam Granduciel and Kurt Vile after both relocated to Philadelphia. Official site's social links (footer/nav) could not be extracted from the fetched content; none recorded to avoid guessing handles.",
+   "concert_ids": [
+    "the-war-on-drugs-2022-02-11-the-chicago-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Tweedy",
+   "sort_name": "Tweedy",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 2014,
+   "website": "",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Tweedy_(band)"
+   },
+   "verified": [
+    "wikipedia"
+   ],
+   "note": "Father-son duo of Jeff Tweedy and Spencer Tweedy (drums), released one album, Sukierae (2014). No dedicated website or social accounts for the 'Tweedy' project could be found; promotion runs through Jeff Tweedy's own channels (jefftweedy.com) and Wilco's (wilcoworld.net). Distinct from the 'Jeff Tweedy Book Tour' billing and from Wilco, both separate entries in this chunk.",
+   "concert_ids": [
+    "tweedy-2015-03-17-the-fillmore"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Twisted Teens",
+   "sort_name": "Twisted Teens",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "New Orleans, LA, USA",
+   "formed_year": null,
+   "website": "",
+   "links": {
+    "bandcamp": "https://twistedteens.bandcamp.com",
+    "instagram": "https://www.instagram.com/twistedteensneworleans/",
+    "spotify": "https://open.spotify.com/artist/40Hgbyjt4LQmrZYecbXebv"
+   },
+   "verified": [
+    "bandcamp",
+    "instagram",
+    "spotify"
+   ],
+   "note": "New Orleans DIY punk band led by Caspian Hollywell (also of Chardonnay, CPNPC, Blackbird Raum), on Chain Smoking Records. Confirmed as the correct billing via the Sleeping Village, Chicago concert record (concerts.posters.json, twisted-teens-2026-07-17-sleeping-village). instagram.com/twistedteensband and instagram.com/twistedteens are different, unconfirmed accounts -- the real handle, per the band's own Chain Smoking Records artist page, is instagram.com/twistedteensneworleans.",
+   "concert_ids": [
+    "twisted-teens-2026-07-17-sleeping-village"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Volcano Choir",
+   "sort_name": "Volcano Choir",
+   "kind": "band",
+   "active": false,
+   "disbanded_year": null,
+   "origin": "Wisconsin, USA",
+   "formed_year": 2005,
+   "website": "https://volcanochoir.bandcamp.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Volcano_Choir",
+    "bandcamp": "https://volcanochoir.bandcamp.com",
+    "instagram": "https://www.instagram.com/volcanochoir",
+    "x": "https://twitter.com/volcanochoir",
+    "musicbrainz": "https://musicbrainz.org/artist/7d57bab8-3c1f-4c91-8dd2-dd51c89155a2"
+   },
+   "verified": [
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x"
+   ],
+   "note": "Collaboration between Justin Vernon (Bon Iver) and Collections of Colonies of Bees. Dormant since the Repave touring cycle ended; no formal breakup was announced, so disbanded_year is left null.",
+   "concert_ids": [
+    "volcano-choir-2014-01-23-wonder-ballroom"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
+  },
+  {
+   "name": "Waxahatchee",
+   "sort_name": "Waxahatchee",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Birmingham, AL, USA",
+   "formed_year": 2010,
+   "website": "https://waxahatchee.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Waxahatchee",
+    "instagram": "https://www.instagram.com/waxa_katie",
+    "x": "https://x.com/k_crutchfield",
+    "facebook": "https://www.facebook.com/waxahatchee",
+    "bandcamp": "https://waxahatchee.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x",
+    "facebook",
+    "bandcamp"
+   ],
+   "note": "Recording/performing name of singer-songwriter Katie Crutchfield, named for Waxahatchee Creek in Alabama where she grew up.",
+   "concert_ids": [
+    "waxahatchee-2024-03-22-empty-bottle",
+    "waxahatchee-2024-04-20-the-salt-shed",
+    "waxahatchee-and-mj-lenderman-2026-04-27-auditorium-theatre"
+   ],
+   "show_count": 3,
+   "posters_collected": 2
+  },
+  {
+   "name": "Weyes Blood",
+   "sort_name": "Weyes Blood",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Santa Monica, CA, USA",
+   "formed_year": null,
+   "website": "https://weyesblood.com/",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Weyes_Blood",
+    "instagram": "https://www.instagram.com/weyesblood/",
+    "bandcamp": "https://weyesblood.bandcamp.com/",
+    "discogs": "https://www.discogs.com/artist/3733968",
+    "musicbrainz": "https://musicbrainz.org/artist/469d6414-1f06-43de-80d5-17762d4a356a",
+    "allmusic": "https://www.allmusic.com/artist/mn0002687273"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram"
+   ],
+   "note": "Natalie Mering, born 1988. Instagram account has a verification badge (350K followers). Official site has no crawlable social links in its raw HTML; Instagram found and confirmed independently.",
+   "concert_ids": [
+    "weyes-blood-2019-05-22-lincolnhall",
+    "weyes-blood-2019-09-30-thalia-hall",
+    "weyes-blood-2023-03-11-riviera-theatre"
+   ],
+   "show_count": 3,
+   "posters_collected": 0
+  },
+  {
+   "name": "Whirled News Tonight",
+   "sort_name": "Whirled News Tonight",
+   "kind": "other",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 2003,
+   "website": "https://ioimprov.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Whirled_News_Tonight"
+   },
+   "verified": [
+    "website",
+    "wikipedia"
+   ],
+   "note": "Not a band; a long-running weekly improvised satire/news show at the iO Theater in Chicago (audience supplies real newspaper/magazine articles as scene prompts). Resumed regular Saturday performances after the theater's 2022 post-COVID reopening. Website recorded is iO Theater's own site (ioimprov.com), since no standalone site for the show was found and its old page at iochicago.net/s_whirled_news.php is a dead/archived URL. A Twitter/X account @whirlednewschi is cited by Wikipedia but could not be confirmed live (fetch attempts errored), so it was omitted rather than guessed.",
+   "concert_ids": [
+    "whirled-news-tonight-2023-02-11-io-theater"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Wilco",
+   "sort_name": "Wilco",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 1994,
+   "website": "https://www.wilcoworld.net",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Wilco",
+    "instagram": "https://www.instagram.com/wilco/",
+    "facebook": "https://www.facebook.com/wilcohq",
+    "x": "https://twitter.com/wilco",
+    "bandcamp": "https://wilcohq.bandcamp.com"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "facebook",
+    "x",
+    "bandcamp"
+   ],
+   "note": "Instagram confirmed directly (verified badge, 317K followers). Other links extracted from wilcoworld.net's own footer, which is maintained by their label dBpm Records.",
+   "concert_ids": [
+    "wilco-2005-05-04-the-vic-theatre",
+    "wilco-2008-08-21-inb-performing-arts-center",
+    "wilco-2012-02-08-arlene-schnitzer",
+    "wilco-2016-09-11-the-fillmore",
+    "wilco-2019-12-18-the-chicago-theatre",
+    "wilco-2021-08-28-jay-pritzker-pavilion",
+    "wilco-2022-04-24-auditoriumtheatre",
+    "wilco-2023-03-25-riviera-theatre",
+    "wilco-2024-06-15-the-salt-shed"
+   ],
+   "show_count": 9,
+   "posters_collected": 8
+  },
+  {
+   "name": "Yndi Halda",
+   "sort_name": "Yndi Halda",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Kent, England, UK",
+   "formed_year": 2001,
+   "website": "https://www.yndihalda.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Yndi_Halda",
+    "bandcamp": "https://yndihalda.bandcamp.com",
+    "instagram": "https://www.instagram.com/yndihalda"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "note": "Post-rock group formed by four schoolmates in Kent, England; went through a lengthy hiatus, returned to activity around 2016 with the album Under Summer.",
+   "concert_ids": [
+    "yndi-halda-2018-03-01-schubas"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Youth Lagoon",
+   "sort_name": "Youth Lagoon",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Boise, ID, USA",
+   "formed_year": 2010,
+   "website": "https://youthlagoon.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Youth_Lagoon",
+    "bandcamp": "https://youthlagoon.bandcamp.com",
+    "instagram": "https://www.instagram.com/youthlagoon",
+    "x": "https://twitter.com/trevorpowersss",
+    "musicbrainz": "https://musicbrainz.org/artist/4a18722d-5a98-41c8-9e86-814afbffc704"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x"
+   ],
+   "note": "Trevor Powers, who retired the Youth Lagoon name in 2016, recorded under his own name, then revived it in 2023. The X handle is his personal one, @trevorpowersss.",
+   "concert_ids": [
+    "youth-lagoon-2025-05-07-outset"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
+   "name": "Ólafur Arnalds",
+   "sort_name": "Arnalds, Ólafur",
+   "kind": "solo",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Mosfellsbær, Iceland",
+   "formed_year": 2007,
+   "website": "https://olafurarnalds.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/%C3%93lafur_Arnalds",
+    "instagram": "https://www.instagram.com/olafurarnalds/",
+    "x": "https://twitter.com/OlafurArnalds"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "instagram",
+    "x"
+   ],
+   "note": "Formed_year reflects his first solo album release (October 12, 2007); born November 3, 1986. Facebook (facebook.com/olafurarnalds) appears on his site but was not independently confirmed reachable, so omitted.",
+   "concert_ids": [
+    "olafur-arnalds-2013-09-28-mississippistudios"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+---
+pagination:
+  data: shows.cities
+  size: 1
+  alias: city
+permalink: "/shows/cities/{{ city.slug }}/index.html"
+eleventyComputed:
+  title: "{{ city.label }}"
+  description: "Shows in {{ city.label }}."
+---
+{%- from "../_partials.njk" import stylesheet, subnav, concertRow with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("cities") }}
+
+  <header class="shows-detail__header">
+    <h1 class="shows-detail__title">{{ city.label }}</h1>
+    <p class="shows-detail__meta">
+      {{ pluralize(city.venueCount, "venue") }} &middot; {{ pluralize(city.attendedCount, "show") }} attended
+    </p>
+  </header>
+
+  <ul class="shows-list">
+    {% for c in city.concerts %}
+      {{ concertRow(c, false, true) }}
+    {% endfor %}
+  </ul>
+</div>

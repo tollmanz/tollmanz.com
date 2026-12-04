@@ -1,0 +1,34 @@
+---
+title: Posters
+permalink: /shows/posters/
+description: The verified show posters on file, each matched to the specific date and venue.
+---
+{%- from "../_partials.njk" import stylesheet, subnav, showTitle, posterImg with context -%}
+{{ stylesheet() }}
+
+{%- set posterShows = shows.concerts | selectattr("poster") | list -%}
+
+<div class="shows">
+  {{ subnav("posters") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Posters</h1>
+    <p class="shows-hero__lede">
+      {{ posterShows.length }} of {{ shows.profile.record_count }} shows have a verified poster on file: printed for this specific date and venue, or a multi-date tour poster whose itinerary names it.
+    </p>
+  </header>
+
+  <ul class="shows-poster-grid">
+    {% for c in posterShows %}
+      <li>
+        <a href="/shows/{{ c.concert_id }}/">
+          {{ posterImg(c) }}
+          <span class="shows-poster-grid__caption">
+            {{ showTitle(c) }}
+            <span class="shows-poster-grid__year">{{ c.year }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

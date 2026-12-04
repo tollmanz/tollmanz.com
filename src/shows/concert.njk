@@ -1,0 +1,142 @@
+---
+pagination:
+  data: shows.concerts
+  size: 1
+  alias: concert
+permalink: "/shows/{{ concert.concert_id }}/index.html"
+eleventyComputed:
+  title: "{{ concert.canonicalHeadliner or concert.festival.name or 'Show' }} at {{ concert.venue.name }}"
+  description: "{{ concert.canonicalHeadliner or concert.festival.name }} at {{ concert.venue.name }}, {{ concert.cityLabel }}, {{ concert.event_date }}."
+---
+{%- from "./_partials.njk" import stylesheet, subnav, showTitle, statusBadge, posterImg with context -%}
+{{ stylesheet() }}
+
+{%- set c = concert -%}
+{#- shows.concerts sorts newest first, so pagination.page.previous (the prior
+    chunk) is the more recent show and .next is the older one. -#}
+{%- set newerItem = pagination.page.previous -%}
+{%- set olderItem = pagination.page.next -%}
+
+<div class="shows">
+  {{ subnav("index") }}
+
+  <article class="shows-detail">
+    <header class="shows-detail__header">
+      <p class="shows-detail__eyebrow">
+        {{ dateFmt(c.event_date) }}{% if c.event_time %} &middot; {{ timeFmt(c.event_time) }}{% endif %}
+        {{ statusBadge(c.status) }}
+      </p>
+      <h1 class="shows-detail__title">{{ showTitle(c) }}</h1>
+      <p class="shows-detail__meta">
+        <a href="/shows/venues/{{ c.venueSlugValue }}/">{{ c.venue.name }}</a>
+        &middot;
+        <a href="/shows/cities/{{ c.citySlugValue }}/">{{ c.cityLabel }}</a>
+        {%- if c.venue.capacity %} &middot; capacity {{ c.venue.capacity }}{% endif -%}
+      </p>
+      {% if c.festival_ref %}
+        <p class="shows-note">
+          Part of
+          {%- if c.festival_ref.name %} {{ c.festival_ref.name }}{% if c.festival_ref.edition %} {{ c.festival_ref.edition }}{% endif %}{% else %} {{ c.festival_ref }}{% endif -%}.
+        </p>
+      {% endif %}
+      {% if c.jrt_attended %}
+        <p class="shows-note">My daughter was at this one{% if c.jrt_first_show %}: her first show{% endif %}.</p>
+      {% endif %}
+    </header>
+
+    {% if c.blurb %}
+      <div class="shows-section">
+        <p>{{ c.blurb }}</p>
+      </div>
+    {% endif %}
+
+    {% if c.poster %}
+      <div class="shows-section">
+        <figure class="shows-poster">
+          {{ posterImg(c, "") }}
+          <figcaption>{{ c.poster.attribution or (c.poster.poster_artist + " &middot; " + c.poster.source_site) or c.poster.source_site }}</figcaption>
+        </figure>
+      </div>
+    {% endif %}
+
+    {% if c.festival %}
+      <div class="shows-section">
+        <h2 class="shows-section__title">Lineup, by day</h2>
+        {% for day in c.festival.days %}
+          <div class="shows-day">
+            <h3 class="shows-day__title">Day {{ day.day }} <small>{{ dateFmtShort(day.date) }}{% if day.status != c.status %} &middot; {{ day.status }}{% endif %}</small></h3>
+            <ul class="shows-lineup">
+              {% for act in c.lineup %}
+                {% if act.day == day.day %}
+                  <li{% if act.seen == false %} class="is-not-seen"{% endif %}>
+                    <span class="shows-lineup__role">{{ act.role }}</span>
+                    {%- set slug = artistSlugMap[act.artist] -%}
+                    {%- if slug %}<a href="/shows/artists/{{ slug }}/">{{ act.artist }}</a>{% else %}{{ act.artist }}{% endif -%}
+                    {%- if act.seen == false %} <span class="shows-marker">not seen</span>{% endif -%}
+                    {%- if act.set_time %} <span class="shows-lineup__note">{{ act.set_time }}{% if act.stage %} &middot; {{ act.stage }} stage{% endif %}</span>{% endif -%}
+                    {%- if act.set_status %}<span class="shows-lineup__note">Set {{ act.set_status }}{% if act.set_note %}: {{ act.set_note }}{% endif %}</span>{% endif -%}
+                    {%- if act.performing %}<span class="shows-lineup__note">Performing: {{ act.performing }}</span>{% endif -%}
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="shows-section">
+        <h2 class="shows-section__title">Lineup</h2>
+        <ul class="shows-lineup">
+          {% for act in c.lineup %}
+            <li{% if act.seen == false %} class="is-not-seen"{% endif %}>
+              <span class="shows-lineup__role">{{ act.role }}</span>
+              {%- set slug = artistSlugMap[act.artist] -%}
+              {%- if slug %}<a href="/shows/artists/{{ slug }}/">{{ act.artist }}</a>{% else %}{{ act.artist }}{% endif -%}
+              {%- if act.seen == false %} <span class="shows-marker">not seen</span>{% endif -%}
+              {%- if act.performing %}<span class="shows-lineup__note">Performing: {{ act.performing }}</span>{% endif -%}
+              {%- if act.set_status %}<span class="shows-lineup__note">Set {{ act.set_status }}{% if act.set_note %}: {{ act.set_note }}{% endif %}</span>{% endif -%}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if c.hasSetlist %}
+      <div class="shows-section">
+        <h2 class="shows-section__title">Setlist</h2>
+        <ol class="shows-setlist">
+          {% for song in c.setlist %}<li>{{ song }}</li>{% endfor %}
+        </ol>
+        {% if c.setlistfm_url %}<p class="shows-note"><a href="{{ c.setlistfm_url }}">View on setlist.fm</a></p>{% endif %}
+      </div>
+    {% elif c.setlistfm_url %}
+      <div class="shows-section">
+        <p class="shows-note">No recovered setlist. <a href="{{ c.setlistfm_url }}">Check setlist.fm</a>.</p>
+      </div>
+    {% endif %}
+
+    {% if c.tickets.total_cost != null %}
+      <div class="shows-section">
+        <h2 class="shows-section__title">Tickets</h2>
+        <p>{{ pluralize(c.tickets.num_tickets, "ticket") }} &middot; {{ moneyFmt(c.tickets.total_cost) }}{% if c.tickets.vendors.length %} &middot; {{ c.tickets.vendors | join(", ") }}{% endif %}</p>
+      </div>
+    {% endif %}
+
+    <p class="shows-provenance">
+      Source: {{ humanize(c.evidence.source) }} ({{ c.evidence.confidence }} confidence) &middot; date from {{ humanize(c.date_source) }}.
+    </p>
+
+    <nav class="shows-prevnext" aria-label="Neighboring shows">
+      <span>
+        {% if olderItem %}
+          <a href="/shows/{{ olderItem.concert_id }}/"><span class="shows-prevnext__dir">Earlier</span>{{ dateFmtShort(olderItem.event_date) }} &middot; {{ showTitle(olderItem) }}</a>
+        {% endif %}
+      </span>
+      <span class="shows-prevnext__next">
+        {% if newerItem %}
+          <a href="/shows/{{ newerItem.concert_id }}/"><span class="shows-prevnext__dir">Later</span>{{ dateFmtShort(newerItem.event_date) }} &middot; {{ showTitle(newerItem) }}</a>
+        {% endif %}
+      </span>
+    </nav>
+  </article>
+</div>

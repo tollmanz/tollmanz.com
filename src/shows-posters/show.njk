@@ -1,0 +1,32 @@
+---
+---
+{%- from "./_partials.njk" import htmlOpen, htmlClose, topNav, showTitle, generatedPoster, lineupList, festivalDaySheets, setlistTracks, ticketStub, posterCredit, prevNextNav with context -%}
+{%- set title = showTitle(show) -%}
+{{ htmlOpen(title ~ " — " ~ dateFmtShort(show.event_date), title ~ " at " ~ show.venue.name ~ ", " ~ show.cityLabel ~ ".", "pw-detail") }}
+{{ topNav("wall") }}
+<article class="show-detail">
+  <div class="show-detail__poster">
+    {%- if show.poster %}
+    <img eleventy:ignore class="show-detail__img" src="{{ show.poster.webPath }}" width="{{ show.poster.width }}" height="{{ show.poster.height }}" loading="lazy" decoding="async" alt="Poster for {{ title }} at {{ show.venue.name }}, {{ show.year }}">
+    {%- if stampLabel(show.status) %}<span class="show-detail__stamp" data-stamp="{{ show.status }}">{{ stampLabel(show.status) }}</span>{% endif %}
+    {%- if show.jrt_attended %}<span class="show-detail__jrt" title="With my daughter">♥</span>{% endif %}
+    {%- else %}
+    {{ generatedPoster(show, true) }}
+    {%- endif %}
+    {{ posterCredit(show) }}
+  </div>
+  <div class="show-detail__back">
+    <h1>{{ title }}</h1>
+    <p class="show-detail__meta">{{ dateFmt(show.event_date) }} · {{ show.venue.name }}, {{ show.cityLabel }}{% if show.venue.capacity %} · cap. {{ show.venue.capacity }}{% endif %}</p>
+    {%- if show.festival_ref %}<p class="stamp-inline">Part of {% if show.festival_ref.name %}{{ show.festival_ref.name }}{% if show.festival_ref.edition %} {{ show.festival_ref.edition }}{% endif %}{% else %}{{ show.festival_ref }}{% endif %}</p>{% endif %}
+    {%- if show.jrt_attended %}<p class="stamp-inline">With my daughter{% if show.jrt_first_show %} — her first show{% endif %}</p>{% endif %}
+
+    {{ lineupList(show) }}
+    {{ festivalDaySheets(show) }}
+    {{ setlistTracks(show) }}
+    {{ ticketStub(show) }}
+  </div>
+</article>
+{{ prevNextNav(prevShow, nextShow) }}
+<p class="show-detail__backlink"><a href="/shows-posters/">← Back to the wall</a></p>
+{{ htmlClose() }}
