@@ -1,0 +1,1232 @@
+---
+permalink: /shows-explorer/app.js
+eleventyExcludeFromCollections: true
+---
+{% raw %}
+// Show Archive Explorer — client behavior.
+//
+// Vanilla JS, no build step, no dependencies. Fetches /shows-explorer/data.json
+// once, then does all filtering/sorting/rendering in memory. Filter state
+// round-trips through location.hash so views are shareable/bookmarkable.
+// The server-rendered <div id="rows"> list is the no-JS baseline; this script
+// replaces its contents once data is ready.
+(function () {
+  "use strict";
+
+  var DATA_URL = "/shows-explorer/data.json";
+  var STATUSES = ["attended", "missed", "cancelled", "upcoming"];
+  var WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MONTH_NAMES = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+
+  var allConcerts = [];
+  var dataYearMin = 2000;
+  var dataYearMax = 2027;
+
+  var state = {
+    filters: {
+      status: new Set(STATUSES),
+      yearMin: dataYearMin,
+      yearMax: dataYearMax,
+      city: "",
+      venue: "",
+      artist: "",
+      type: "",
+      jrt: false,
+      setlist: false,
+      poster: false,
+      q: "",
+      song: null, // { artist, title }
+    },
+    view: "list",
+    sort: { key: "date", dir: "desc" },
+  };
+
+  var venueNameToSlug = {};
+
+  var el = {}; // populated in cacheEls()
+
+  document.addEventListener("DOMContentLoaded", boot);
+
+  function boot() {
+    cacheEls();
+    wireChrome();
+    fetch(DATA_URL)
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (json) {
+        allConcerts = json.concerts;
+        var years = allConcerts.map(function (c) {
+          return c.year;
+        });
+        dataYearMin = Math.min.apply(null, years);
+        dataYearMax = Math.max.apply(null, years);
+        state.filters.yearMin = dataYearMin;
+        state.filters.yearMax = dataYearMax;
+        buildYearOptions();
+        allConcerts.forEach(function (c) {
+          venueNameToSlug[c.venue.toLowerCase()] = c.venueSlug;
+        });
+        readHash();
+        syncControlsFromState();
+        wireDataControls();
+        renderAll();
+      })
+      .catch(function (err) {
+        console.error("shows-explorer: could not load data.json", err);
+        if (el.rows) {
+          el.rows.insertAdjacentHTML(
+            "afterbegin",
+            '<p class="empty">Live filtering is unavailable right now (data failed to load). The list below is unfiltered.</p>',
+          );
+        }
+      });
+    window.addEventListener("hashchange", function () {
+      readHash();
+      syncControlsFromState();
+      renderAll();
+    });
+  }
+
+  function cacheEls() {
+    [
+      "stats",
+      "statShows",
+      "statSpend",
+      "statVenues",
+      "statCities",
+      "statArtists",
+      "filterToggle",
+      "filterCount",
+      "railScrim",
+      "filterRail",
+      "clearFilters",
+      "chips",
+      "fSearch",
+      "fStatus",
+      "fYearMin",
+      "fYearMax",
+      "fType",
+      "fCity",
+      "fVenue",
+      "fArtist",
+      "fJrt",
+      "fSetlist",
+      "fPoster",
+      "sortDate",
+      "sortCost",
+      "listCount",
+      "rows",
+      "listEmpty",
+      "timeline",
+      "timelineEmpty",
+      "mapSvg",
+      "mapPoints",
+      "mapTopVenues",
+      "mapEmpty",
+      "chartsGrid",
+      "chartsEmpty",
+      "songsStrip",
+      "songSearch",
+      "songsList",
+      "songsEmpty",
+      "tooltip",
+    ].forEach(function (id) {
+      el[id] = document.getElementById(id);
+    });
+  }
+
+  // ---------- chrome: tabs, mobile rail, tooltip delegation ----------
+
+  function wireChrome() {
+    var tabs = document.querySelectorAll(".tab");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        state.view = tab.getAttribute("data-view");
+        document.querySelectorAll(".view").forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-view-panel") !== state.view;
+        });
+        writeHash();
+        renderActiveView();
+      });
+    });
+
+    if (el.filterToggle) {
+      el.filterToggle.addEventListener("click", function () {
+        var open = el.filterRail.classList.toggle("is-open");
+        el.filterToggle.setAttribute("aria-expanded", String(open));
+        el.railScrim.hidden = !open;
+      });
+    }
+    if (el.railScrim) {
+      el.railScrim.addEventListener("click", closeRail);
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeRail();
+    });
+
+    // Tooltip delegation: any element carrying data-tip shows a positioned
+    // tooltip on hover/focus, works for mouse, keyboard and (via click) touch.
+    document.addEventListener("mouseover", function (e) {
+      var t = e.target.closest("[data-tip]");
+      if (t) showTip(t);
+    });
+    document.addEventListener("mouseout", function (e) {
+      var t = e.target.closest("[data-tip]");
+      if (t) hideTip();
+    });
+    document.addEventListener("focusin", function (e) {
+      var t = e.target.closest("[data-tip]");
+      if (t) showTip(t);
+    });
+    document.addEventListener("focusout", function (e) {
+      var t = e.target.closest("[data-tip]");
+      if (t) hideTip();
+    });
+  }
+
+  function closeRail() {
+    if (!el.filterRail) return;
+    el.filterRail.classList.remove("is-open");
+    el.filterToggle.setAttribute("aria-expanded", "false");
+    el.railScrim.hidden = true;
+  }
+
+  function showTip(elm) {
+    var text = elm.getAttribute("data-tip");
+    if (!text || !el.tooltip) return;
+    el.tooltip.textContent = text;
+    el.tooltip.hidden = false;
+    var r = elm.getBoundingClientRect();
+    var top = r.top - el.tooltip.offsetHeight - 8;
+    if (top < 4) top = r.bottom + 8;
+    var left = r.left + r.width / 2 - el.tooltip.offsetWidth / 2;
+    left = Math.max(4, Math.min(left, window.innerWidth - el.tooltip.offsetWidth - 4));
+    el.tooltip.style.top = top + "px";
+    el.tooltip.style.left = left + "px";
+  }
+
+  function hideTip() {
+    if (el.tooltip) el.tooltip.hidden = true;
+  }
+
+  // ---------- filter option scaffolding ----------
+
+  function buildYearOptions() {
+    if (!el.fYearMin || !el.fYearMax) return;
+    var frag1 = document.createDocumentFragment();
+    var frag2 = document.createDocumentFragment();
+    for (var y = dataYearMin; y <= dataYearMax; y++) {
+      var o1 = document.createElement("option");
+      o1.value = String(y);
+      o1.textContent = String(y);
+      frag1.appendChild(o1);
+      var o2 = document.createElement("option");
+      o2.value = String(y);
+      o2.textContent = String(y);
+      frag2.appendChild(o2);
+    }
+    // Options already exist from server render; only rebuild if missing.
+    if (!el.fYearMin.options.length) el.fYearMin.appendChild(frag1);
+    if (!el.fYearMax.options.length) el.fYearMax.appendChild(frag2);
+  }
+
+  // ---------- control wiring ----------
+
+  function wireDataControls() {
+    if (el.fSearch)
+      el.fSearch.addEventListener("input", function () {
+        state.filters.q = el.fSearch.value;
+        afterFilterChange();
+      });
+
+    if (el.fStatus) {
+      el.fStatus.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var set = new Set();
+          el.fStatus.querySelectorAll('input[type="checkbox"]:checked').forEach(function (c) {
+            set.add(c.value);
+          });
+          state.filters.status = set;
+          afterFilterChange();
+        });
+      });
+    }
+
+    if (el.fYearMin)
+      el.fYearMin.addEventListener("change", function () {
+        state.filters.yearMin = Number(el.fYearMin.value);
+        if (state.filters.yearMin > state.filters.yearMax) {
+          state.filters.yearMax = state.filters.yearMin;
+          el.fYearMax.value = String(state.filters.yearMax);
+        }
+        afterFilterChange();
+      });
+    if (el.fYearMax)
+      el.fYearMax.addEventListener("change", function () {
+        state.filters.yearMax = Number(el.fYearMax.value);
+        if (state.filters.yearMax < state.filters.yearMin) {
+          state.filters.yearMin = state.filters.yearMax;
+          el.fYearMin.value = String(state.filters.yearMin);
+        }
+        afterFilterChange();
+      });
+
+    if (el.fType)
+      el.fType.addEventListener("change", function () {
+        state.filters.type = el.fType.value;
+        afterFilterChange();
+      });
+    if (el.fCity)
+      el.fCity.addEventListener("change", function () {
+        state.filters.city = el.fCity.value;
+        afterFilterChange();
+      });
+
+    if (el.fVenue)
+      el.fVenue.addEventListener("input", function () {
+        var typed = el.fVenue.value.trim();
+        if (!typed) {
+          state.filters.venue = "";
+        } else {
+          var slug = venueNameToSlug[typed.toLowerCase()];
+          state.filters.venue = slug || state.filters.venue;
+        }
+        afterFilterChange();
+      });
+
+    if (el.fArtist)
+      el.fArtist.addEventListener("input", function () {
+        state.filters.artist = el.fArtist.value.trim();
+        afterFilterChange();
+      });
+
+    if (el.fJrt)
+      el.fJrt.addEventListener("change", function () {
+        state.filters.jrt = el.fJrt.checked;
+        afterFilterChange();
+      });
+    if (el.fSetlist)
+      el.fSetlist.addEventListener("change", function () {
+        state.filters.setlist = el.fSetlist.checked;
+        afterFilterChange();
+      });
+    if (el.fPoster)
+      el.fPoster.addEventListener("change", function () {
+        state.filters.poster = el.fPoster.checked;
+        afterFilterChange();
+      });
+
+    if (el.clearFilters)
+      el.clearFilters.addEventListener("click", function () {
+        resetFilters();
+        afterFilterChange();
+      });
+
+    if (el.sortDate)
+      el.sortDate.addEventListener("click", function () {
+        setSort("date");
+      });
+    if (el.sortCost)
+      el.sortCost.addEventListener("click", function () {
+        setSort("cost");
+      });
+
+    if (el.songSearch)
+      el.songSearch.addEventListener("input", function () {
+        renderSongs();
+      });
+  }
+
+  function resetFilters() {
+    state.filters = {
+      status: new Set(STATUSES),
+      yearMin: dataYearMin,
+      yearMax: dataYearMax,
+      city: "",
+      venue: "",
+      artist: "",
+      type: "",
+      jrt: false,
+      setlist: false,
+      poster: false,
+      q: "",
+      song: null,
+    };
+    syncControlsFromState();
+  }
+
+  function setSort(key) {
+    if (state.sort.key === key) {
+      state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    } else {
+      state.sort.key = key;
+      state.sort.dir = "desc";
+    }
+    updateSortButtons();
+    writeHash();
+    if (state.view === "list") renderList(currentFiltered());
+  }
+
+  function updateSortButtons() {
+    [el.sortDate, el.sortCost].forEach(function (btn) {
+      if (!btn) return;
+      var active = btn.getAttribute("data-sort") === state.sort.key;
+      btn.setAttribute("aria-pressed", String(active));
+      var arrow = btn.querySelector(".sort-arrow");
+      if (active) {
+        if (!arrow) {
+          arrow = document.createElement("span");
+          arrow.className = "sort-arrow";
+          btn.appendChild(document.createTextNode(" "));
+          btn.appendChild(arrow);
+        }
+        arrow.textContent = state.sort.dir === "asc" ? "▲" : "▼";
+      } else if (arrow) {
+        arrow.remove();
+      }
+    });
+  }
+
+  function afterFilterChange() {
+    writeHash();
+    renderAll();
+  }
+
+  // ---------- hash (de)serialization ----------
+
+  function writeHash() {
+    var p = new URLSearchParams();
+    var f = state.filters;
+    if (f.status.size !== STATUSES.length) p.set("st", Array.from(f.status).join(","));
+    if (f.yearMin !== dataYearMin) p.set("y0", String(f.yearMin));
+    if (f.yearMax !== dataYearMax) p.set("y1", String(f.yearMax));
+    if (f.city) p.set("city", f.city);
+    if (f.venue) p.set("venue", f.venue);
+    if (f.artist) p.set("artist", f.artist);
+    if (f.type) p.set("type", f.type);
+    if (f.jrt) p.set("jrt", "1");
+    if (f.setlist) p.set("sl", "1");
+    if (f.poster) p.set("po", "1");
+    if (f.q) p.set("q", f.q);
+    if (f.song) p.set("song", f.song.artist + "␟" + f.song.title);
+    if (state.view !== "list") p.set("view", state.view);
+    if (state.sort.key !== "date" || state.sort.dir !== "desc") {
+      p.set("sort", state.sort.key + ":" + state.sort.dir);
+    }
+    var qs = p.toString();
+    var next = qs ? "#" + qs : "#";
+    if (location.hash !== next) history.replaceState(null, "", next || location.pathname);
+  }
+
+  function readHash() {
+    var raw = location.hash.replace(/^#/, "");
+    var p = new URLSearchParams(raw);
+    var status = p.get("st");
+    state.filters.status = status ? new Set(status.split(",")) : new Set(STATUSES);
+    state.filters.yearMin = p.has("y0") ? Number(p.get("y0")) : dataYearMin;
+    state.filters.yearMax = p.has("y1") ? Number(p.get("y1")) : dataYearMax;
+    state.filters.city = p.get("city") || "";
+    state.filters.venue = p.get("venue") || "";
+    state.filters.artist = p.get("artist") || "";
+    state.filters.type = p.get("type") || "";
+    state.filters.jrt = p.get("jrt") === "1";
+    state.filters.setlist = p.get("sl") === "1";
+    state.filters.poster = p.get("po") === "1";
+    state.filters.q = p.get("q") || "";
+    var song = p.get("song");
+    if (song && song.indexOf("␟") !== -1) {
+      var parts = song.split("␟");
+      state.filters.song = { artist: parts[0], title: parts[1] };
+    } else {
+      state.filters.song = null;
+    }
+    state.view = p.get("view") || "list";
+    var sort = p.get("sort");
+    if (sort && sort.indexOf(":") !== -1) {
+      var sp = sort.split(":");
+      state.sort.key = sp[0] === "cost" ? "cost" : "date";
+      state.sort.dir = sp[1] === "asc" ? "asc" : "desc";
+    } else {
+      state.sort.key = "date";
+      state.sort.dir = "desc";
+    }
+  }
+
+  function syncControlsFromState() {
+    var f = state.filters;
+    if (el.fStatus) {
+      el.fStatus.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.checked = f.status.has(cb.value);
+      });
+    }
+    if (el.fYearMin) el.fYearMin.value = String(f.yearMin);
+    if (el.fYearMax) el.fYearMax.value = String(f.yearMax);
+    if (el.fCity) el.fCity.value = f.city;
+    if (el.fType) el.fType.value = f.type;
+    if (el.fVenue) {
+      var venueName = "";
+      for (var name in venueNameToSlug) {
+        if (venueNameToSlug[name] === f.venue) {
+          venueName = name;
+          break;
+        }
+      }
+      el.fVenue.value = venueName
+        ? venueName.replace(/\b\w/g, function (m) {
+            return m.toUpperCase();
+          })
+        : "";
+    }
+    if (el.fArtist) el.fArtist.value = f.artist;
+    if (el.fJrt) el.fJrt.checked = f.jrt;
+    if (el.fSetlist) el.fSetlist.checked = f.setlist;
+    if (el.fPoster) el.fPoster.checked = f.poster;
+    if (el.fSearch) el.fSearch.value = f.q;
+
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      var active = tab.getAttribute("data-view") === state.view;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".view").forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-view-panel") !== state.view;
+    });
+    updateSortButtons();
+  }
+
+  // ---------- filtering ----------
+
+  function currentFiltered() {
+    var f = state.filters;
+    var q = f.q.trim().toLowerCase();
+    return allConcerts.filter(function (c) {
+      if (f.status.size && !f.status.has(c.status)) return false;
+      if (c.year < f.yearMin || c.year > f.yearMax) return false;
+      if (f.city && c.citySlug !== f.city) return false;
+      if (f.venue && c.venueSlug !== f.venue) return false;
+      if (f.artist) {
+        var artistLower = f.artist.toLowerCase();
+        var hit = c.acts.some(function (a) {
+          return a.toLowerCase() === artistLower;
+        });
+        if (!hit) return false;
+      }
+      if (f.type && c.type !== f.type) return false;
+      if (f.jrt && !c.jrt) return false;
+      if (f.setlist && !c.hasSetlist) return false;
+      if (f.poster && !c.hasPoster) return false;
+      if (f.song) {
+        if (
+          !c.hasSetlist ||
+          c.headliner !== f.song.artist ||
+          c.setlist.indexOf(f.song.title) === -1
+        ) {
+          return false;
+        }
+      }
+      if (q) {
+        var hay =
+          c.headliner +
+          " " +
+          c.acts.join(" ") +
+          " " +
+          c.venue +
+          " " +
+          c.city +
+          " " +
+          c.state +
+          " " +
+          (c.hasSetlist ? c.setlist.join(" ") : "");
+        if (hay.toLowerCase().indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function computeStats(filtered) {
+    var spend = 0;
+    var venues = new Set();
+    var cities = new Set();
+    var artists = new Set();
+    filtered.forEach(function (c) {
+      if (c.status !== "cancelled" && typeof c.cost === "number") spend += c.cost;
+      venues.add(c.venueSlug);
+      cities.add(c.citySlug);
+      c.acts.forEach(function (a) {
+        artists.add(a);
+      });
+    });
+    return {
+      shows: filtered.length,
+      spend: spend,
+      venues: venues.size,
+      cities: cities.size,
+      artists: artists.size,
+    };
+  }
+
+  function formatMoney(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return (
+      "$" +
+      n.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    );
+  }
+
+  // ---------- render orchestration ----------
+
+  function renderAll() {
+    var filtered = currentFiltered();
+    renderStats(filtered);
+    renderChips();
+    renderActiveView(filtered);
+  }
+
+  function renderActiveView(filtered) {
+    filtered = filtered || currentFiltered();
+    if (state.view === "list") renderList(filtered);
+    else if (state.view === "timeline") renderTimeline(filtered);
+    else if (state.view === "map") renderMap(filtered);
+    else if (state.view === "charts") renderCharts(filtered);
+    else if (state.view === "songs") renderSongs(filtered);
+  }
+
+  function renderStats(filtered) {
+    var s = computeStats(filtered);
+    if (el.statShows) el.statShows.textContent = String(s.shows);
+    if (el.statSpend) el.statSpend.textContent = formatMoney(Math.round(s.spend * 100) / 100);
+    if (el.statVenues) el.statVenues.textContent = String(s.venues);
+    if (el.statCities) el.statCities.textContent = String(s.cities);
+    if (el.statArtists) el.statArtists.textContent = String(s.artists);
+  }
+
+  function activeFilterCount() {
+    var f = state.filters;
+    var n = 0;
+    if (f.status.size !== STATUSES.length) n++;
+    if (f.yearMin !== dataYearMin || f.yearMax !== dataYearMax) n++;
+    if (f.city) n++;
+    if (f.venue) n++;
+    if (f.artist) n++;
+    if (f.type) n++;
+    if (f.jrt) n++;
+    if (f.setlist) n++;
+    if (f.poster) n++;
+    if (f.q) n++;
+    if (f.song) n++;
+    return n;
+  }
+
+  function renderChips() {
+    if (!el.chips) return;
+    var f = state.filters;
+    var chips = [];
+
+    if (f.status.size !== STATUSES.length) {
+      chips.push({
+        label: "Status: " + (Array.from(f.status).join(", ") || "none"),
+        clear: function () {
+          f.status = new Set(STATUSES);
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.yearMin !== dataYearMin || f.yearMax !== dataYearMax) {
+      chips.push({
+        label: "Years: " + f.yearMin + "–" + f.yearMax,
+        clear: function () {
+          f.yearMin = dataYearMin;
+          f.yearMax = dataYearMax;
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.type) {
+      chips.push({
+        label: "Type: " + f.type,
+        clear: function () {
+          f.type = "";
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.city) {
+      var cityLabel = f.city;
+      var match = allConcerts.find(function (c) {
+        return c.citySlug === f.city;
+      });
+      if (match) cityLabel = match.city + ", " + match.state;
+      chips.push({
+        label: "City: " + cityLabel,
+        clear: function () {
+          f.city = "";
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.venue) {
+      var venueLabel = f.venue;
+      var vmatch = allConcerts.find(function (c) {
+        return c.venueSlug === f.venue;
+      });
+      if (vmatch) venueLabel = vmatch.venue;
+      chips.push({
+        label: "Venue: " + venueLabel,
+        clear: function () {
+          f.venue = "";
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.artist) {
+      chips.push({
+        label: "Artist: " + f.artist,
+        clear: function () {
+          f.artist = "";
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.jrt) {
+      chips.push({
+        label: "With my daughter",
+        clear: function () {
+          f.jrt = false;
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.setlist) {
+      chips.push({
+        label: "Has setlist",
+        clear: function () {
+          f.setlist = false;
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.poster) {
+      chips.push({
+        label: "Has poster",
+        clear: function () {
+          f.poster = false;
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.q) {
+      chips.push({
+        label: 'Search: "' + f.q + '"',
+        clear: function () {
+          f.q = "";
+          syncControlsFromState();
+        },
+      });
+    }
+    if (f.song) {
+      chips.push({
+        label: "Song: " + f.song.title,
+        clear: function () {
+          f.song = null;
+          syncControlsFromState();
+        },
+      });
+    }
+
+    el.chips.innerHTML = "";
+    el.chips.hidden = chips.length === 0;
+    chips.forEach(function (chip) {
+      var span = document.createElement("span");
+      span.className = "chip";
+      var label = document.createElement("span");
+      label.textContent = chip.label;
+      span.appendChild(label);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Remove filter: " + chip.label);
+      btn.textContent = "×";
+      btn.addEventListener("click", function () {
+        chip.clear();
+        afterFilterChange();
+      });
+      span.appendChild(btn);
+      el.chips.appendChild(span);
+    });
+    if (chips.length) {
+      var clearAll = document.createElement("button");
+      clearAll.type = "button";
+      clearAll.className = "chip-clear";
+      clearAll.textContent = "Clear all";
+      clearAll.addEventListener("click", function () {
+        resetFilters();
+        afterFilterChange();
+      });
+      el.chips.appendChild(clearAll);
+    }
+
+    var count = activeFilterCount();
+    if (el.filterCount) {
+      el.filterCount.hidden = count === 0;
+      el.filterCount.textContent = String(count);
+    }
+  }
+
+  // ---------- List view ----------
+
+  function badgesHtml(c) {
+    var out = '<span class="badge badge-status is-' + c.status + '">' + c.status + "</span>";
+    if (c.hasSetlist) out += ' <span class="badge badge-tag" title="setlist available">SL</span>';
+    if (c.hasPoster) out += ' <span class="badge badge-tag" title="poster on file">PO</span>';
+    if (c.jrt)
+      out +=
+        ' <span class="badge badge-tag" title="with my daughter" aria-label="with my daughter">JRT</span>';
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch] || ch
+      );
+    });
+  }
+
+  function renderList(filtered) {
+    if (!el.rows) return;
+    var sorted = filtered.slice().sort(function (a, b) {
+      var dir = state.sort.dir === "asc" ? 1 : -1;
+      if (state.sort.key === "cost") {
+        var av = typeof a.cost === "number" ? a.cost : null;
+        var bv = typeof b.cost === "number" ? b.cost : null;
+        if (av === null && bv === null) return 0;
+        if (av === null) return 1; // nulls always last
+        if (bv === null) return -1;
+        return (av - bv) * dir;
+      }
+      return a.date < b.date ? -dir : a.date > b.date ? dir : 0;
+    });
+
+    var html = sorted
+      .map(function (c) {
+        return (
+          '<a class="row" href="/shows-explorer/show/' +
+          c.id +
+          '/" data-id="' +
+          c.id +
+          '">' +
+          '<span class="row-date tabular">' +
+          c.date +
+          "</span>" +
+          '<span class="row-main">' +
+          '<span class="row-headliner">' +
+          escapeHtml(c.headliner) +
+          "</span>" +
+          '<span class="row-venue">' +
+          escapeHtml(c.venue) +
+          " · " +
+          escapeHtml(c.city) +
+          ", " +
+          c.state +
+          "</span>" +
+          "</span>" +
+          '<span class="row-badges">' +
+          badgesHtml(c) +
+          "</span>" +
+          '<span class="row-cost tabular">' +
+          formatMoney(c.cost) +
+          "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+
+    el.rows.innerHTML = html;
+    if (el.listCount) el.listCount.textContent = sorted.length + " shown";
+    if (el.listEmpty) el.listEmpty.hidden = sorted.length !== 0;
+  }
+
+  // ---------- Timeline view ----------
+
+  function renderTimeline(filtered) {
+    if (!el.timeline) return;
+    if (el.timelineEmpty) el.timelineEmpty.hidden = filtered.length !== 0;
+    if (!filtered.length) {
+      el.timeline.innerHTML = "";
+      return;
+    }
+    var byYear = {};
+    filtered.forEach(function (c) {
+      (byYear[c.year] = byYear[c.year] || []).push(c);
+    });
+    var years = [];
+    for (var y = dataYearMax; y >= dataYearMin; y--) years.push(y);
+
+    var html = years
+      .map(function (year) {
+        var shows = byYear[year] || [];
+        var dots = shows
+          .map(function (c) {
+            var parts = c.date.split("-");
+            var month = Number(parts[1]);
+            var day = Number(parts[2]);
+            var pct = (((month - 1) * 31 + day) / 372) * 100;
+            var tip = c.headliner + " — " + c.date + " · " + c.venue + " (" + c.status + ")";
+            return (
+              '<button type="button" class="timeline-dot is-' +
+              c.status +
+              '" style="left:' +
+              pct.toFixed(2) +
+              '%" data-tip="' +
+              escapeHtml(tip) +
+              '" onclick="window.location.href=\'/shows-explorer/show/' +
+              c.id +
+              "/'\"></button>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="timeline-lane"><span class="timeline-year tabular">' +
+          year +
+          '</span><div class="timeline-track">' +
+          dots +
+          "</div></div>"
+        );
+      })
+      .join("");
+    el.timeline.innerHTML = html;
+  }
+
+  // ---------- Map view ----------
+
+  function renderMap(filtered) {
+    if (!el.mapPoints) return;
+    if (el.mapEmpty) el.mapEmpty.hidden = filtered.length !== 0;
+
+    var byVenue = {};
+    filtered.forEach(function (c) {
+      if (typeof c.x !== "number") return;
+      var key = c.venueSlug;
+      if (!byVenue[key]) {
+        byVenue[key] = { name: c.venue, x: c.x, y: c.y, count: 0 };
+      }
+      byVenue[key].count++;
+    });
+    var venues = Object.keys(byVenue).map(function (k) {
+      return byVenue[k];
+    });
+    var maxCount = venues.reduce(function (m, v) {
+      return Math.max(m, v.count);
+    }, 1);
+    var activeVenueSlug = state.filters.venue;
+
+    var svgNs = "http://www.w3.org/2000/svg";
+    el.mapPoints.innerHTML = "";
+    venues.forEach(function (v, i) {
+      var slug = Object.keys(byVenue)[i];
+      var r = 2.5 + (v.count / maxCount) * 9;
+      var circle = document.createElementNS(svgNs, "circle");
+      circle.setAttribute("cx", v.x);
+      circle.setAttribute("cy", v.y);
+      circle.setAttribute("r", r.toFixed(2));
+      circle.setAttribute(
+        "class",
+        "map-venue" + (slug === activeVenueSlug ? " is-active" : ""),
+      );
+      circle.setAttribute("tabindex", "0");
+      circle.setAttribute("role", "button");
+      circle.setAttribute(
+        "data-tip",
+        v.name + " — " + v.count + (v.count === 1 ? " show" : " shows"),
+      );
+      circle.addEventListener("click", function () {
+        state.filters.venue = state.filters.venue === slug ? "" : slug;
+        syncControlsFromState();
+        afterFilterChange();
+      });
+      circle.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          circle.dispatchEvent(new MouseEvent("click"));
+        }
+      });
+      el.mapPoints.appendChild(circle);
+    });
+
+    if (el.mapTopVenues) {
+      var top = venues
+        .slice()
+        .sort(function (a, b) {
+          return b.count - a.count;
+        })
+        .slice(0, 12);
+      el.mapTopVenues.innerHTML = top
+        .map(function (v, i) {
+          var slug = Object.keys(byVenue)[venues.indexOf(v)];
+          return (
+            '<div class="map-side-row"><button type="button" data-slug="' +
+            slug +
+            '">' +
+            escapeHtml(v.name) +
+            '</button><span class="map-side-count tabular">' +
+            v.count +
+            "</span></div>"
+          );
+        })
+        .join("");
+      el.mapTopVenues.querySelectorAll("button[data-slug]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var slug = btn.getAttribute("data-slug");
+          state.filters.venue = state.filters.venue === slug ? "" : slug;
+          syncControlsFromState();
+          afterFilterChange();
+        });
+      });
+    }
+  }
+
+  // ---------- Charts view ----------
+
+  function barChartCard(title, rows, valueFormatter) {
+    valueFormatter = valueFormatter || String;
+    var maxVal = rows.reduce(function (m, r) {
+      return Math.max(m, r.value);
+    }, 0) || 1;
+    var body = rows
+      .map(function (r) {
+        var pct = Math.max((r.value / maxVal) * 100, r.value > 0 ? 2 : 0);
+        return (
+          '<div class="chart-row"><span class="chart-row-label" title="' +
+          escapeHtml(r.label) +
+          '">' +
+          escapeHtml(r.label) +
+          '</span><span class="chart-bar-track"><span class="chart-bar-fill" style="width:' +
+          pct.toFixed(1) +
+          '%"></span></span><span class="chart-row-value tabular">' +
+          valueFormatter(r.value) +
+          "</span></div>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="chart-card" role="img" aria-label="' +
+      escapeHtml(title) +
+      '"><div class="chart-title">' +
+      escapeHtml(title) +
+      "</div>" +
+      body +
+      "</div>"
+    );
+  }
+
+  function renderCharts(filtered) {
+    if (!el.chartsGrid) return;
+    if (el.chartsEmpty) el.chartsEmpty.hidden = filtered.length !== 0;
+    if (!filtered.length) {
+      el.chartsGrid.innerHTML = "";
+      return;
+    }
+
+    // 1. Shows per year
+    var byYearCount = {};
+    filtered.forEach(function (c) {
+      byYearCount[c.year] = (byYearCount[c.year] || 0) + 1;
+    });
+    var years = Object.keys(byYearCount)
+      .map(Number)
+      .sort(function (a, b) {
+        return a - b;
+      });
+    var showsPerYear = years.map(function (y) {
+      return { label: String(y), value: byYearCount[y] };
+    });
+
+    // 2. Spend per year (excludes cancelled)
+    var byYearSpend = {};
+    filtered.forEach(function (c) {
+      if (c.status === "cancelled" || typeof c.cost !== "number") return;
+      byYearSpend[c.year] = (byYearSpend[c.year] || 0) + c.cost;
+    });
+    var spendPerYear = years
+      .filter(function (y) {
+        return byYearSpend[y];
+      })
+      .map(function (y) {
+        return { label: String(y), value: Math.round(byYearSpend[y] * 100) / 100 };
+      });
+
+    // 3. Top 10 artists
+    var artistCount = {};
+    filtered.forEach(function (c) {
+      c.acts.forEach(function (a) {
+        artistCount[a] = (artistCount[a] || 0) + 1;
+      });
+    });
+    var topArtists = Object.keys(artistCount)
+      .map(function (a) {
+        return { label: a, value: artistCount[a] };
+      })
+      .sort(function (a, b) {
+        return b.value - a.value;
+      })
+      .slice(0, 10);
+
+    // 4. Day-of-week distribution
+    var dowCount = [0, 0, 0, 0, 0, 0, 0];
+    filtered.forEach(function (c) {
+      var parts = c.date.split("-").map(Number);
+      var dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      dowCount[dt.getUTCDay()]++;
+    });
+    var dowRows = WEEKDAY_NAMES.map(function (name, i) {
+      return { label: name, value: dowCount[i] };
+    });
+
+    // 5. Venue capacity distribution
+    var buckets = [
+      { label: "<500", max: 500, value: 0 },
+      { label: "500–1000", max: 1000, value: 0 },
+      { label: "1000–2500", max: 2500, value: 0 },
+      { label: "2500–5000", max: 5000, value: 0 },
+      { label: "5000–10000", max: 10000, value: 0 },
+      { label: "10000+", max: Infinity, value: 0 },
+    ];
+    filtered.forEach(function (c) {
+      if (!c.capacity) return;
+      for (var i = 0; i < buckets.length; i++) {
+        if (c.capacity <= buckets[i].max) {
+          buckets[i].value++;
+          break;
+        }
+      }
+    });
+
+    el.chartsGrid.innerHTML =
+      barChartCard("Shows per year", showsPerYear) +
+      barChartCard("Spend per year", spendPerYear, formatMoney) +
+      barChartCard("Top 10 artists", topArtists) +
+      barChartCard("Shows by day of week", dowRows) +
+      barChartCard(
+        "Venue capacity distribution",
+        buckets.map(function (b) {
+          return { label: b.label, value: b.value };
+        }),
+      );
+  }
+
+  // ---------- Songs view ----------
+
+  function renderSongs(filtered) {
+    if (!el.songsList) return;
+    filtered = filtered || currentFiltered();
+    var withSetlists = filtered.filter(function (c) {
+      return c.hasSetlist;
+    });
+
+    var songs = {};
+    withSetlists.forEach(function (c) {
+      c.setlist.forEach(function (title) {
+        var key = c.headliner + "␟" + title;
+        if (!songs[key]) {
+          songs[key] = { title: title, artist: c.headliner, count: 0 };
+        }
+        songs[key].count++;
+      });
+    });
+    var list = Object.keys(songs)
+      .map(function (k) {
+        return songs[k];
+      })
+      .sort(function (a, b) {
+        return b.count - a.count || a.title.localeCompare(b.title);
+      });
+
+    if (el.songsStrip) {
+      var top = list.slice(0, 10);
+      el.songsStrip.innerHTML = top
+        .map(function (s) {
+          return (
+            '<button type="button" class="song-pill" data-artist="' +
+            escapeHtml(s.artist) +
+            '" data-title="' +
+            escapeHtml(s.title) +
+            '"><span class="song-pill-count tabular">' +
+            s.count +
+            '×</span><span class="song-pill-title">' +
+            escapeHtml(s.title) +
+            '</span><span class="song-pill-artist">' +
+            escapeHtml(s.artist) +
+            "</span></button>"
+          );
+        })
+        .join("");
+    }
+
+    var q = (el.songSearch && el.songSearch.value.trim().toLowerCase()) || "";
+    var visible = q
+      ? list.filter(function (s) {
+          return (
+            s.title.toLowerCase().indexOf(q) !== -1 || s.artist.toLowerCase().indexOf(q) !== -1
+          );
+        })
+      : list;
+
+    el.songsList.innerHTML = visible
+      .map(function (s) {
+        return (
+          '<button type="button" class="song-row" data-artist="' +
+          escapeHtml(s.artist) +
+          '" data-title="' +
+          escapeHtml(s.title) +
+          '"><span class="song-row-count tabular">' +
+          s.count +
+          "×</span><span><span class=\"song-row-title\">" +
+          escapeHtml(s.title) +
+          '</span><br><span class="song-row-artist">' +
+          escapeHtml(s.artist) +
+          "</span></span><span></span></button>"
+        );
+      })
+      .join("");
+
+    if (el.songsEmpty) el.songsEmpty.hidden = visible.length !== 0;
+
+    el.songsList.querySelectorAll(".song-row").forEach(wireSongClick);
+    if (el.songsStrip) el.songsStrip.querySelectorAll(".song-pill").forEach(wireSongClick);
+  }
+
+  function wireSongClick(btn) {
+    btn.addEventListener("click", function () {
+      state.filters.song = {
+        artist: btn.getAttribute("data-artist"),
+        title: btn.getAttribute("data-title"),
+      };
+      state.view = "list";
+      syncControlsFromState();
+      afterFilterChange();
+    });
+  }
+})();
+{% endraw %}

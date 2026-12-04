@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ dossier.title }} — {{ dossier.dateIso }} | Show Archive Explorer</title>
+    <meta
+      name="description"
+      content="{{ dossier.title }} at {{ dossier.venue.name }}, {{ dossier.venue.cityLabel }} on {{ dossier.dateIso }}."
+    />
+    <meta name="robots" content="noindex" />
+    {% include "./_style.njk" %}
+  </head>
+  <body>
+    <div class="dossier">
+      <a class="dossier-back" href="/shows-explorer/">&larr; back to explorer</a>
+
+      <header class="dossier-head">
+        <div class="dossier-kicker">{{ dossier.kicker }}</div>
+        <h1 class="dossier-title">{{ dossier.title }}</h1>
+        <p class="dossier-sub">
+          {{ dossier.venue.name }} &middot; {{ dossier.venue.cityLabel }}
+        </p>
+        {% if dossier.blurb %}
+        <p class="dossier-sub">{{ dossier.blurb }}</p>
+        {% endif %}
+      </header>
+
+      <section class="dossier-section">
+        <h2>Record</h2>
+        <dl class="field-table">
+          <dt>Date</dt>
+          <dd class="tabular">
+            {{ dossier.dateLong }}{% if dossier.eventTime %} &middot; {{ dossier.eventTime }}{% endif %}
+          </dd>
+
+          <dt>Status</dt>
+          <dd><span class="badge badge-status is-{{ dossier.status }}">{{ dossier.status }}</span></dd>
+
+          <dt>Event type</dt>
+          <dd>{{ dossier.eventType }}</dd>
+
+          <dt>Venue</dt>
+          <dd>{{ dossier.venue.name }}</dd>
+
+          <dt>City</dt>
+          <dd>{{ dossier.venue.cityLabel }}, {{ dossier.venue.country }}</dd>
+
+          <dt>Coordinates</dt>
+          <dd class="tabular">{{ dossier.venue.coord }}</dd>
+
+          <dt>Capacity</dt>
+          <dd class="tabular">{% if dossier.venue.capacity %}{{ dossier.venue.capacity }}{% else %}unknown{% endif %}</dd>
+
+          <dt>Cost</dt>
+          <dd class="tabular">{{ dossier.costDisplay }}</dd>
+
+          <dt>Tickets</dt>
+          <dd class="tabular">{% if dossier.numTickets %}{{ dossier.numTickets }}{% else %}&mdash;{% endif %}</dd>
+
+          <dt>Vendor(s)</dt>
+          <dd>{{ dossier.vendorsDisplay }}</dd>
+
+          <dt>Evidence</dt>
+          <dd>{{ dossier.evidence.source }} &middot; {{ dossier.evidence.confidence }} confidence</dd>
+        </dl>
+      </section>
+
+      {% if dossier.festivalRefNote %}
+      <section class="dossier-section">
+        <h2>Festival</h2>
+        <p>{{ dossier.festivalRefNote }}</p>
+      </section>
+      {% endif %}
+
+      {% if dossier.eventType == "festival" and dossier.festivalDays %}
+      <section class="dossier-section">
+        <h2>Festival days</h2>
+        {% for day in dossier.festivalDays %}
+        <div class="festival-day">
+          <h3>Day {{ day.day }} &middot; {{ day.date }} &middot; {{ day.status }}</h3>
+          {% if day.evidence %}<p>{{ day.evidence }}</p>{% endif %}
+          <ul class="lineup-list">
+            {% for act in day.acts %}
+            <li class="lineup-row">
+              <span class="lineup-seen {{ act.seen.cls }}" title="seen: {{ act.seen.symbol }}">{{ act.seen.symbol }}</span>
+              <span>
+                {{ act.artist }}
+                {% if act.performing %}<span class="lineup-role">performing {{ act.performing }}</span>{% endif %}
+              </span>
+              <span class="lineup-role">
+                {{ act.setTime or "" }}{% if act.stage %} &middot; {{ act.stage }}{% endif %}
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </section>
+      {% else %}
+      <section class="dossier-section">
+        <h2>Lineup</h2>
+        <ul class="lineup-list">
+          {% for act in dossier.lineup %}
+          <li class="lineup-row">
+            <span class="lineup-seen {{ act.seen.cls }}" title="seen: {{ act.seen.symbol }}">{{ act.seen.symbol }}</span>
+            <span>
+              {{ act.artist }}
+              {% if act.setStatus %}<span class="lineup-role">({{ act.setStatus }})</span>{% endif %}
+              {% if act.setNote %}<br /><span class="lineup-role">{{ act.setNote }}</span>{% endif %}
+            </span>
+            <span class="lineup-role">{{ act.role }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if dossier.hasSetlist %}
+      <section class="dossier-section">
+        <h2>Setlist</h2>
+        <ol class="setlist-list">
+          {% for song in dossier.setlist %}
+          <li>{{ song }}</li>
+          {% endfor %}
+        </ol>
+        {% if dossier.setlistfmUrl %}
+        <p class="poster-caption">
+          <a href="{{ dossier.setlistfmUrl }}" rel="noopener" target="_blank">view on setlist.fm &nearr;</a>
+        </p>
+        {% endif %}
+      </section>
+      {% elif dossier.setlistfmUrl %}
+      <section class="dossier-section">
+        <h2>Setlist</h2>
+        <p class="poster-caption">
+          No setlist recovered.
+          <a href="{{ dossier.setlistfmUrl }}" rel="noopener" target="_blank">checked setlist.fm &nearr;</a>
+        </p>
+      </section>
+      {% endif %}
+
+      {% if dossier.poster %}
+      <section class="dossier-section">
+        <h2>Poster</h2>
+        <figure class="poster-figure">
+          <img
+            eleventy:ignore
+            src="{{ dossier.poster.webPath }}"
+            width="{{ dossier.poster.width }}"
+            height="{{ dossier.poster.height }}"
+            loading="lazy"
+            alt="Concert poster for {{ dossier.title }} at {{ dossier.venue.name }}"
+          />
+          {% if dossier.poster.attribution %}
+          <figcaption class="poster-caption">{{ dossier.poster.attribution }}</figcaption>
+          {% endif %}
+        </figure>
+      </section>
+      {% endif %}
+
+      <nav class="dossier-nav">
+        {% if pagination.href.previous %}
+        <a href="{{ pagination.href.previous }}">&larr; newer show</a>
+        {% else %}
+        <span class="disabled">&larr; newer show</span>
+        {% endif %}
+        <a href="/shows-explorer/">all shows</a>
+        {% if pagination.href.next %}
+        <a href="{{ pagination.href.next }}">older show &rarr;</a>
+        {% else %}
+        <span class="disabled">older show &rarr;</span>
+        {% endif %}
+      </nav>
+    </div>
+  </body>
+</html>
