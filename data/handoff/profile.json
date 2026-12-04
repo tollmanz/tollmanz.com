@@ -1,0 +1,193 @@
+{
+ "count": 205,
+ "record_count": 244,
+ "missed_count": 28,
+ "date_range": [
+  "2000-07-23",
+  "2026-11-30"
+ ],
+ "total_spend_usd": 16869.47,
+ "spend_on_missed_usd": 1749.02,
+ "spend_on_upcoming_usd": 376.62,
+ "upcoming_count": 7,
+ "cancelled_count": 4,
+ "spend_on_cancelled_usd": 144.71,
+ "total_tickets": 300,
+ "sets_seen": 431,
+ "distinct_artists": 279,
+ "distinct_comedy_acts": 17,
+ "distinct_venues": 85,
+ "distinct_cities": 26,
+ "top_artists": [
+  [
+   "Josh Ritter",
+   11
+  ],
+  [
+   "Sigur Rós",
+   9
+  ],
+  [
+   "Wilco",
+   9
+  ],
+  [
+   "The Tallest Man on Earth",
+   9
+  ],
+  [
+   "Portugal. The Man",
+   9
+  ],
+  [
+   "The Decemberists",
+   8
+  ],
+  [
+   "The National",
+   7
+  ],
+  [
+   "Explosions in the Sky",
+   7
+  ],
+  [
+   "Jeff Tweedy",
+   7
+  ],
+  [
+   "Lake Street Dive",
+   6
+  ],
+  [
+   "Weyes Blood",
+   6
+  ],
+  [
+   "Joanna Newsom",
+   4
+  ]
+ ],
+ "top_venues": [
+  [
+   "Thalia Hall",
+   17
+  ],
+  [
+   "Crystal Ballroom",
+   11
+  ],
+  [
+   "The Salt Shed",
+   11
+  ],
+  [
+   "The Chicago Theatre",
+   9
+  ],
+  [
+   "McMenamins Edgefield Amphitheater",
+   8
+  ],
+  [
+   "Auditorium Theatre",
+   8
+  ],
+  [
+   "Doug Fir Lounge",
+   7
+  ],
+  [
+   "The Vic Theatre",
+   6
+  ],
+  [
+   "Union Park",
+   5
+  ],
+  [
+   "Pioneer Courthouse Square",
+   5
+  ],
+  [
+   "The Fillmore",
+   4
+  ],
+  [
+   "Fox Theater (Fox Oakland Theatre)",
+   4
+  ]
+ ],
+ "top_cities": [
+  [
+   "Chicago, IL",
+   95
+  ],
+  [
+   "Portland, OR",
+   44
+  ],
+  [
+   "San Francisco, CA",
+   9
+  ],
+  [
+   "Troutdale, OR",
+   8
+  ],
+  [
+   "Milwaukee, WI",
+   5
+  ],
+  [
+   "Berwyn, IL",
+   5
+  ],
+  [
+   "Los Angeles, CA",
+   4
+  ],
+  [
+   "Spokane, WA",
+   4
+  ],
+  [
+   "Oakland, CA",
+   4
+  ],
+  [
+   "Bend, OR",
+   3
+  ],
+  [
+   "Berkeley, CA",
+   3
+  ],
+  [
+   "Highland Park, IL",
+   3
+  ]
+ ],
+ "evidence_breakdown": {
+  "memory_web": 32,
+  "memory": 3,
+  "email_purchase": 155,
+  "email_attendance": 22,
+  "calendar": 31,
+  "told_assistant": 1
+ },
+ "status_breakdown": {
+  "attended": 205,
+  "missed": 28,
+  "cancelled": 4,
+  "upcoming": 7
+ },
+ "event_type_breakdown": {
+  "concert": 235,
+  "festival": 9
+ },
+ "unresolved": {
+  "acts_seen_unknown": 191,
+  "note": "Acts with seen 'unknown' are excluded from all seen-based figures. These numbers are a floor until the manual review pass resolves them."
+ }
+}
