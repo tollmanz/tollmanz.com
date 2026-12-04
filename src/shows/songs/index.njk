@@ -1,0 +1,67 @@
+---
+title: Songs heard live
+permalink: /shows/songs/
+description: Every song recovered from a setlist across the shows Zack Tollman attended.
+---
+{%- from "../_partials.njk" import stylesheet, subnav with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("songs") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Songs heard live</h1>
+    <p class="shows-hero__lede">
+      {{ songStats.performances }} song performances across {{ songStats.showCount }} attended shows with a recovered setlist, {{ shows.songs.length }} distinct songs in all.
+    </p>
+  </header>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">Top 50</h2>
+    <table class="shows-songs-table">
+      <thead>
+        <tr><th class="shows-num">Times</th><th>Song</th><th>Artist</th><th>Years</th></tr>
+      </thead>
+      <tbody>
+        {% for song in shows.songs | head(50) %}
+          {%- set slug = artistSlugMap[song.artist] -%}
+          {%- set firstYear = song.concerts[song.concerts.length - 1].year -%}
+          {%- set lastYear = song.concerts[0].year -%}
+          <tr>
+            <td class="shows-num">{{ song.count }}</td>
+            <td>{{ song.title }}</td>
+            <td>{% if slug %}<a href="/shows/artists/{{ slug }}/">{{ song.artist }}</a>{% else %}{{ song.artist }}{% endif %}</td>
+            <td>{{ firstYear }}{% if lastYear != firstYear %} to {{ lastYear }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">By artist</h2>
+    {% for entry in topSongArtists %}
+      {#- selectattr only tests truthiness, not equality; loop instead. -#}
+      {%- set artistSongs = [] -%}
+      {%- for song in shows.songs -%}
+        {%- if song.artist == entry.name -%}{%- set _ = artistSongs.push(song) -%}{%- endif -%}
+      {%- endfor -%}
+      <div class="shows-day">
+        <h3 class="shows-day__title">
+          {% if entry.slug %}<a href="/shows/artists/{{ entry.slug }}/">{{ entry.name }}</a>{% else %}{{ entry.name }}{% endif %}
+          <small>{{ pluralize(entry.count, "performance") }} &middot; {{ pluralize(artistSongs.length, "song") }}</small>
+        </h3>
+        <table class="shows-songs-table">
+          <tbody>
+            {% for song in artistSongs %}
+              <tr>
+                <td class="shows-num">{{ song.count }}</td>
+                <td>{{ song.title }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endfor %}
+  </section>
+</div>
