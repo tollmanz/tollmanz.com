@@ -1,0 +1,26 @@
+---
+permalink: /shows-posters/hits/
+---
+{%- from "./_partials.njk" import htmlOpen, htmlClose, topNav with context -%}
+{{ htmlOpen("The Hits — songs heard live", "The most-played songs across " ~ shows.profile.count ~ " attended shows, from recovered setlists.", "pw-hits") }}
+{{ topNav("hits") }}
+<header class="pw-hero">
+  <h1>The Hits</h1>
+  <p>The most-played songs across {{ shows.profile.count }} attended shows, tallied from every setlist recovered so far.</p>
+</header>
+
+<ol class="jukebox">
+  {%- for song in shows.songs %}
+  {%- if loop.index0 < 40 %}
+  <li class="jukebox__item">
+    <span class="jukebox__disc" aria-hidden="true"><span class="jukebox__hole"></span></span>
+    <span class="jukebox__info">
+      <span class="jukebox__title">{{ song.title }}</span>
+      <span class="jukebox__artist">{{ song.artist }}</span>
+      <span class="jukebox__count">× {{ song.count }}</span>
+    </span>
+  </li>
+  {%- endif %}
+  {%- endfor %}
+</ol>
+{{ htmlClose() }}

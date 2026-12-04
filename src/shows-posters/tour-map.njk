@@ -1,0 +1,41 @@
+---
+permalink: /shows-posters/tour-map/
+---
+{%- from "./_partials.njk" import htmlOpen, htmlClose, topNav with context -%}
+{{ htmlOpen("The Routing — tour map", shows.profile.distinct_venues ~ " venues across " ~ shows.profile.distinct_cities ~ " cities, mapped like a tour-poster itinerary.", "pw-map") }}
+{{ topNav("map") }}
+<header class="pw-hero">
+  <h1>The Routing</h1>
+  <p>{{ shows.profile.distinct_venues }} venues, {{ shows.profile.distinct_cities }} cities. Star size tracks how many shows happened there.</p>
+</header>
+
+<div class="tour-map">
+  <svg class="tour-map__svg" viewBox="0 0 {{ shows.map.width }} {{ shows.map.height }}" role="img" aria-label="Map of the United States with a star at every venue attended">
+    <title>Venues attended, United States</title>
+    {%- for state in shows.map.states %}
+    <path d="{{ state.d }}" class="tour-map__state"></path>
+    {%- endfor %}
+    {%- for pt in shows.map.points %}
+    <path class="tour-map__star" d="{{ starPath(pt.x, pt.y, pt.venue.concerts.length) }}">
+      <title>{{ pt.venue.name }}, {{ pt.venue.cityLabel }} — {{ pluralize(pt.venue.concerts.length, "show") }}</title>
+    </path>
+    {%- endfor %}
+  </svg>
+</div>
+
+<div class="itinerary">
+  <h2>The itinerary</h2>
+  <div class="itinerary__grid">
+    {%- for city in itinerary %}
+    <div class="itinerary__city">
+      <p class="itinerary__city-name">{{ city.cityLabel }}</p>
+      <ul class="itinerary__venues">
+        {%- for v in city.venues %}
+        <li>{{ v.name }} <span class="itinerary__count">× {{ v.attendedCount }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</div>
+{{ htmlClose() }}
