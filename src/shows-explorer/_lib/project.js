@@ -177,6 +177,17 @@ export function buildDossier(c) {
     performing: act.performing || null,
   }));
 
+  const actSetlists = [];
+  for (const act of c.lineup) {
+    if (act.setlist && act.setlist.length) {
+      actSetlists.push({
+        artist: act.artist,
+        setlist: act.setlist,
+        setlistfmUrl: act.setlistfm_url || null,
+      });
+    }
+  }
+
   let festivalDays = null;
   if (c.festival) {
     festivalDays = (c.festival.days || []).map(day => ({
@@ -228,6 +239,7 @@ export function buildDossier(c) {
     hasSetlist: c.hasSetlist,
     setlist: c.hasSetlist ? c.setlist : [],
     setlistfmUrl: c.setlistfm_url || null,
+    actSetlists,
     poster: c.poster,
     blurb: c.blurb || null,
   };

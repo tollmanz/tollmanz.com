@@ -108,7 +108,7 @@
 
       {% if dossier.hasSetlist %}
       <section class="dossier-section">
-        <h2>Setlist</h2>
+        <h2>{% if dossier.actSetlists.length %}Setlist &middot; {{ dossier.title }}{% else %}Setlist{% endif %}</h2>
         <ol class="setlist-list">
           {% for song in dossier.setlist %}
           <li>{{ song }}</li>
@@ -129,6 +129,22 @@
         </p>
       </section>
       {% endif %}
+
+      {% for act in dossier.actSetlists %}
+      <section class="dossier-section">
+        <h2>Setlist &middot; {{ act.artist }}</h2>
+        <ol class="setlist-list">
+          {% for song in act.setlist %}
+          <li>{{ song }}</li>
+          {% endfor %}
+        </ol>
+        {% if act.setlistfmUrl %}
+        <p class="poster-caption">
+          <a href="{{ act.setlistfmUrl }}" rel="noopener" target="_blank">view on setlist.fm &nearr;</a>
+        </p>
+        {% endif %}
+      </section>
+      {% endfor %}
 
       {% if dossier.poster %}
       <section class="dossier-section">
