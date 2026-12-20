@@ -1,0 +1,54 @@
+---
+title: Shows
+permalink: /shows/
+description: A personal archive of concerts, festivals and comedy shows.
+---
+{%- from "./_partials.njk" import stylesheet, subnav, concertRow with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("index") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Shows</h1>
+    <p class="shows-hero__lede">
+      I’ve attended {{ shows.profile.count }} shows since {{ shows.profile.date_range[0].slice(0, 4) }}. The archive also covers shows I missed and cancellations.
+    </p>
+    <dl class="shows-stats">
+      <div class="shows-stat">
+        <dt>Shows attended</dt>
+        <dd>{{ shows.profile.count }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Artists seen</dt>
+        <dd>{{ shows.profile.distinct_artists }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Venues</dt>
+        <dd>{{ shows.profile.distinct_venues }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Cities</dt>
+        <dd>{{ shows.profile.distinct_cities }}</dd>
+      </div>
+      <div class="shows-stat">
+        <dt>Sets seen</dt>
+        <dd>{{ shows.profile.sets_seen }}</dd>
+      </div>
+    </dl>
+    <p class="shows-note">
+      {{ shows.profile.missed_count }} missed, {{ shows.profile.cancelled_count }} cancelled. Only confirmed sets count toward the totals.
+    </p>
+  </header>
+
+  {% for group in shows.years %}
+    <section class="shows-year-group">
+      <h2 class="shows-year">{{ group.year }}<span class="shows-year__count">{{ pluralize(group.attendedCount, "show") }} attended{% if group.concerts.length > group.attendedCount %} &middot; {{ group.concerts.length - group.attendedCount }} more on the books{% endif %}</span></h2>
+      <ul class="shows-list">
+        {% for c in group.concerts %}
+          {{ concertRow(c) }}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

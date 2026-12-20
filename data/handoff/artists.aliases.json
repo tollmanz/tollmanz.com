@@ -1,0 +1,24 @@
+{
+ "_comment": "Artist name canonicalization for counting. Records keep names as billed; tallies roll variants up to the key.",
+ "aliases": {
+  "Josh Ritter": [
+   "Josh Ritter & the Royal City Band"
+  ],
+  "Jeff Tweedy": [
+   "Tweedy"
+  ],
+  "Nick Cave": [
+   "Nick Cave & The Bad Seeds",
+   "Nick Cave & Warren Ellis"
+  ],
+  "MJ Lenderman": [
+   "MJ Lenderman & The Wind"
+  ],
+  "Sallie Ford": [
+   "Sallie Ford & the Sound Outside"
+  ],
+  "Bonnie \"Prince\" Billy": [
+   "Bonny \"Prince\" Billy & Jon Langford"
+  ]
+ }
+}

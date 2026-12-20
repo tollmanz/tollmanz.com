@@ -1,0 +1,66 @@
+---
+title: Artists
+permalink: /shows/artists/
+description: Every artist Zack Tollman has seen live, ranked by times seen and listed A to Z.
+---
+{%- from "../_partials.njk" import stylesheet, subnav with context -%}
+{{ stylesheet() }}
+
+{#- Nunjucks's selectattr/rejectattr only take (array, attr) and test
+    truthiness of that attribute; they don't support a Jinja-style test name
+    plus comparison value. A plain loop is what actually filters by type. -#}
+{%- set musicSeen = [] -%}
+{%- set comedySeen = [] -%}
+{%- for a in shows.artists -%}
+  {%- if a.seenCount > 0 -%}
+    {%- if a.actType == "music" -%}{%- set _ = musicSeen.push(a) -%}
+    {%- elif a.actType == "comedy" -%}{%- set _ = comedySeen.push(a) -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set musicAz = musicSeen | sort(false, false, "name") -%}
+{%- set comedyAz = comedySeen | sort(false, false, "name") -%}
+
+<div class="shows">
+  {{ subnav("artists") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Artists</h1>
+    <p class="shows-hero__lede">
+      {{ shows.profile.distinct_artists }} music artists seen live, plus {{ shows.profile.distinct_comedy_acts }} comedy acts, alias-rolled so a name change or a solo/band split still counts as one artist.
+    </p>
+  </header>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">Most seen</h2>
+    <ol class="shows-entity-list">
+      {% for pair in shows.profile.top_artists %}
+        {%- set slug = artistSlugMap[pair[0]] -%}
+        <li>
+          <a href="/shows/artists/{{ slug }}/">
+            <span class="shows-entity-list__name">{{ pair[0] }}</span>
+            <span class="shows-entity-list__meta">{{ pluralize(pair[1], "show") }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">All music artists, A to Z</h2>
+    <ul class="shows-az">
+      {% for artist in musicAz %}
+        <li><a href="/shows/artists/{{ artist.slug }}/">{{ artist.name }}</a> <span class="shows-entity-list__meta">{{ artist.seenCount }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">Comedy</h2>
+    <ul class="shows-az">
+      {% for artist in comedyAz %}
+        <li><a href="/shows/artists/{{ artist.slug }}/">{{ artist.name }}</a> <span class="shows-entity-list__meta">{{ artist.seenCount }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

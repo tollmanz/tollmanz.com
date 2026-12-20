@@ -1,0 +1,44 @@
+---
+title: Map
+permalink: /shows/map/
+description: Every venue Zack Tollman has attended a show at, plotted on a map of the US.
+---
+{%- from "../_partials.njk" import stylesheet, subnav with context -%}
+{{ stylesheet() }}
+
+<div class="shows">
+  {{ subnav("map") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Map</h1>
+    <p class="shows-hero__lede">
+      {{ shows.profile.distinct_venues }} venues across {{ shows.profile.distinct_cities }} cities, circle size by shows attended. The list below is the accessible version of the same data.
+    </p>
+  </header>
+
+  <svg class="shows-map" viewBox="0 0 {{ shows.map.width }} {{ shows.map.height }}" role="img" aria-label="Map of the United States showing venues attended, sized by number of shows.">
+    {% for state in shows.map.states %}
+      <path class="shows-map__state" d="{{ state.d }}"></path>
+    {% endfor %}
+    {% for point in mapPoints %}
+      <a class="shows-map__point" href="/shows/venues/{{ point.venue.slug }}/">
+        <title>{{ point.venue.name }}, {{ point.venue.cityLabel }}: {{ pluralize(point.venue.attendedCount, "show") }}</title>
+        <circle cx="{{ point.x }}" cy="{{ point.y }}" r="{{ point.radius }}"></circle>
+      </a>
+    {% endfor %}
+  </svg>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">Cities, by shows attended</h2>
+    <ul class="shows-map-list">
+      {% for city in shows.cities %}
+        {% if city.attendedCount > 0 %}
+          <li>
+            <a href="/shows/cities/{{ city.slug }}/">{{ city.label }}</a>
+            <span class="shows-map-list__count">{{ pluralize(city.attendedCount, "show") }}</span>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+</div>

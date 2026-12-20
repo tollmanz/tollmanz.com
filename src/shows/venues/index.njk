@@ -1,0 +1,47 @@
+---
+title: Venues
+permalink: /shows/venues/
+description: Every venue Zack Tollman has bought a ticket to, ranked by shows attended.
+---
+{%- from "../_partials.njk" import stylesheet, subnav with context -%}
+{{ stylesheet() }}
+
+{%- set attended = shows.venues | selectattr("attendedCount", "greaterthan", 0) | list -%}
+{%- set neverAttended = shows.venues | rejectattr("attendedCount", "greaterthan", 0) | list -%}
+
+<div class="shows">
+  {{ subnav("venues") }}
+
+  <header class="shows-hero">
+    <h1 class="shows-hero__title">Venues</h1>
+    <p class="shows-hero__lede">
+      {{ shows.profile.distinct_venues }} venues attended, topped by {{ shows.profile.top_venues[0][0] }} at {{ shows.profile.top_venues[0][1] }} shows.
+    </p>
+  </header>
+
+  <section class="shows-section">
+    <h2 class="shows-section__title">By shows attended</h2>
+    <ul class="shows-entity-list">
+      {% for v in attended %}
+        <li>
+          <a href="/shows/venues/{{ v.slug }}/">
+            <span class="shows-entity-list__name">{{ v.name }}</span>
+            <span class="shows-entity-list__meta">{{ v.cityLabel }} &middot; {{ pluralize(v.attendedCount, "show") }}{% if v.capacity %} &middot; cap. {{ v.capacity }}{% endif %}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if neverAttended.length %}
+    <section class="shows-section">
+      <h2 class="shows-section__title">Booked, not attended</h2>
+      <p class="shows-note">Venues tied only to missed, cancelled or upcoming shows.</p>
+      <ul class="shows-az">
+        {% for v in neverAttended | sort(false, false, "name") %}
+          <li><a href="/shows/venues/{{ v.slug }}/">{{ v.name }}</a> <span class="shows-entity-list__meta">{{ v.cityLabel }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
