@@ -174,15 +174,25 @@ eleventyExcludeFromCollections: true
 {%- endmacro -%}
 
 {%- macro setlistTracks(show) -%}
+{%- set actSets = show.lineup | selectattr("setlist") -%}
 {%- if show.hasSetlist %}
 <div class="tracklist">
-  <p class="tracklist__label">Setlist</p>
+  <p class="tracklist__label">{% if actSets.length %}Setlist · {{ show.canonicalHeadliner }}{% else %}Setlist{% endif %}</p>
   <ol class="tracklist__list">
     {%- for song in show.setlist %}<li>{{ song }}</li>{% endfor %}
   </ol>
   {%- if show.setlistfm_url %}<a class="tracklist__link" href="{{ show.setlistfm_url }}">View on setlist.fm →</a>{% endif %}
 </div>
 {%- endif %}
+{%- for act in actSets %}
+<div class="tracklist">
+  <p class="tracklist__label">Setlist · {{ act.artist }}</p>
+  <ol class="tracklist__list">
+    {%- for song in act.setlist %}<li>{{ song }}</li>{% endfor %}
+  </ol>
+  {%- if act.setlistfm_url %}<a class="tracklist__link" href="{{ act.setlistfm_url }}">View on setlist.fm →</a>{% endif %}
+</div>
+{%- endfor %}
 {%- endmacro -%}
 
 {%- macro ticketStub(show) -%}
