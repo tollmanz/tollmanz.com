@@ -1,13 +1,13 @@
 {
  "meta": {
   "description": "Concert attendance archive. Public projection.",
-  "dataset_version": "1.11.0",
-  "content_hash": "e7421e04689b",
+  "dataset_version": "1.12.0",
+  "content_hash": "5257c731485c",
   "generated_from": "build/concerts.json",
-  "record_count": 237,
+  "record_count": 239,
   "date_range": [
    "2000-07-23",
-   "2026-11-30"
+   "2026-12-19"
   ],
   "note": "Past events only. Ticket details and private provenance excluded.",
   "fields": {
@@ -16715,6 +16715,134 @@
     "Sherpa"
    ],
    "setlistfm_url": "https://www.setlist.fm/setlist/angine-de-poitrine/2026/the-salt-shed-chicago-il-2b72c47a.html",
+   "setlist_found": true,
+   "date_source": "calendar",
+   "date_confidence": "high",
+   "evidence": {
+    "source": "calendar",
+    "confidence": "high"
+   },
+   "tickets": {}
+  },
+  {
+   "concert_id": "lord-huron-2026-12-08-the-chicago-theatre",
+   "event_date": "2026-12-08",
+   "event_time": "",
+   "event_type": "concert",
+   "status": "missed",
+   "headliner": "Lord Huron",
+   "openers": [],
+   "lineup": [
+    {
+     "artist": "Lord Huron",
+     "role": "headliner",
+     "seen": false,
+     "act_type": "music"
+    }
+   ],
+   "venue": {
+    "name": "The Chicago Theatre",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "USA",
+    "latitude": 41.8854968,
+    "longitude": -87.6271883,
+    "capacity": 3600,
+    "geocode_confidence": "high"
+   },
+   "setlist": [],
+   "setlistfm_url": "",
+   "setlist_found": false,
+   "date_source": "calendar",
+   "date_confidence": "high",
+   "evidence": {
+    "source": "calendar",
+    "confidence": "high"
+   },
+   "tickets": {}
+  },
+  {
+   "concert_id": "ratboys-2026-12-19-the-salt-shed-the-fairgrounds",
+   "event_date": "2026-12-19",
+   "event_time": "",
+   "event_type": "concert",
+   "status": "attended",
+   "headliner": "Ratboys",
+   "openers": [
+    "Friko",
+    "Florry"
+   ],
+   "lineup": [
+    {
+     "artist": "Ratboys",
+     "role": "headliner",
+     "seen": true,
+     "act_type": "music"
+    },
+    {
+     "artist": "Friko",
+     "role": "opener",
+     "seen": true,
+     "act_type": "music",
+     "provenance": "research",
+     "setlist": [
+      "Guess",
+      "Still Around",
+      "Chemical",
+      "Hot Air Balloon",
+      "Crashing Through",
+      "Seven Degrees",
+      "Necessary",
+      "The Pace",
+      "Choo Choo",
+      "Ceremony (New Order cover)",
+      "Where We've Been",
+      "Get Numb to It!"
+     ],
+     "setlistfm_url": "https://www.setlist.fm/setlist/friko/2026/the-salt-shed-chicago-il-137da57d.html"
+    },
+    {
+     "artist": "Florry",
+     "role": "opener",
+     "seen": true,
+     "act_type": "music",
+     "provenance": "research",
+     "setlistfm_url": "https://www.setlist.fm/setlist/florry/2026/the-salt-shed-chicago-il-b7da572.html"
+    }
+   ],
+   "venue": {
+    "name": "The Salt Shed",
+    "room": "The Shed",
+    "setting": "indoor",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "USA",
+    "latitude": 41.906736,
+    "longitude": -87.659207,
+    "capacity": 3600,
+    "geocode_confidence": "high"
+   },
+   "setlist": [
+    "Open Up",
+    "Anywhere",
+    "Penny in the Lake",
+    "Know You Then",
+    "Making Noise for the Ones You Love",
+    "Morning Zoo",
+    "Peter the Wild Boy",
+    "The World, So Madly",
+    "Elvis Is in the Freezer",
+    "Go Outside",
+    "The Window",
+    "I Go Out at Night",
+    "Light Night Mountains All That",
+    "Just Want You to Know the Truth",
+    "What's Right?",
+    "Burn It Down",
+    "Black Earth, WI",
+    "The End (The Beatles cover) (with Friko and Florry)"
+   ],
+   "setlistfm_url": "https://www.setlist.fm/setlist/ratboys/2026/the-salt-shed-chicago-il-7373428d.html",
    "setlist_found": true,
    "date_source": "calendar",
    "date_confidence": "high",

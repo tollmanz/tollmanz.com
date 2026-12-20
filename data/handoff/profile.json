@@ -1,15 +1,15 @@
 {
- "count": 205,
- "record_count": 237,
- "missed_count": 28,
+ "count": 206,
+ "record_count": 239,
+ "missed_count": 29,
  "date_range": [
   "2000-07-23",
-  "2026-11-30"
+  "2026-12-19"
  ],
  "upcoming_count": 0,
  "cancelled_count": 4,
- "sets_seen": 431,
- "distinct_artists": 279,
+ "sets_seen": 434,
+ "distinct_artists": 281,
  "distinct_comedy_acts": 17,
  "distinct_venues": 85,
  "distinct_cities": 26,
@@ -69,11 +69,11 @@
    17
   ],
   [
-   "Crystal Ballroom",
-   11
+   "The Salt Shed",
+   12
   ],
   [
-   "The Salt Shed",
+   "Crystal Ballroom",
    11
   ],
   [
@@ -116,7 +116,7 @@
  "top_cities": [
   [
    "Chicago, IL",
-   95
+   96
   ],
   [
    "Portland, OR",
@@ -168,16 +168,16 @@
   "memory": 3,
   "email_purchase": 154,
   "email_attendance": 22,
-  "calendar": 25,
+  "calendar": 27,
   "told_assistant": 1
  },
  "status_breakdown": {
-  "attended": 205,
-  "missed": 28,
+  "attended": 206,
+  "missed": 29,
   "cancelled": 4
  },
  "event_type_breakdown": {
-  "concert": 228,
+  "concert": 230,
   "festival": 9
  },
  "unresolved": {

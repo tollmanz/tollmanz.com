@@ -754,3 +754,10 @@ Tier is multi_date_tour_including_show rather than exact_show because the print 
 * Found at: [Consequence](https://consequence.net/2026/07/protomartyr-2026-tour-dates/)
 * Image URL: https://consequence.net/wp-content/uploads/2026/07/Protomartyr-tour-dates.jpg
 * Match evidence: Official 2026-2027 world tour admat (eagle artwork, headed 'PROTOMARTYR / TOUR 2026-2027'). Artwork inspected directly: the printed itinerary reads '19 CHICAGO, IL — METRO ^' under the November column, an exact date and venue match, and the support key reads '^ J.R.C.G.', confirming the opener for this night on the artwork itself. Unlike most admats this one prints venue names per date.
+
+## Ratboys - 2026-12-19 - The Salt Shed, Chicago
+
+* File: `posters/ratboys-2026-12-19-the-salt-shed-the-fairgrounds/ratboys-2026-12-19-the-salt-shed-the-fairgrounds-01.webp` (3277x4096, 13.42 MP, 561 KB, excellent)
+* Found at: [ma.to](https://ma.to/event/93xrt-winter-jam-ratboys-19-dec-2026)
+* Image URL: https://cdn.ma.to/prod/a696ec27-70e0-4ceb-a45d-0afecbf9d7b5-original.webp
+* Match evidence: Official show poster, artwork inspected directly at 3277x4096: headed '93XRT WINTER JAM PRESENTS', 'Ratboys' large, 'WITH SPECIAL GUESTS FRIKO AND FLORRY', and the footer prints 'DECEMBER 19, 2026 * THE SALT SHED * CHICAGO, ILLINOIS', an exact date and venue match naming the full bill. Artwork: two rats flank a Chicago snow globe holding the Morton Salt building, under a dumpster with a 'TARGET: RATS' extermination notice.

@@ -2,7 +2,7 @@
  "meta": {
   "description": "Canonical links for every headlining act in the concert archive.",
   "generated_by": "tools/build_posters.py",
-  "artist_count": 111,
+  "artist_count": 113,
   "note": "Links were checked to resolve and to belong to the named act. Absent keys mean not found or not verifiable, never guessed."
  },
  "artists": [
@@ -1424,6 +1424,42 @@
    "posters_collected": 0
   },
   {
+   "name": "Lord Huron",
+   "sort_name": "Lord Huron",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Los Angeles, CA, USA",
+   "formed_year": 2010,
+   "website": "https://www.lordhuron.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Lord_Huron",
+    "bandcamp": "https://lordhuron.bandcamp.com",
+    "instagram": "https://www.instagram.com/lordhuron",
+    "x": "https://twitter.com/LordHuron",
+    "facebook": "https://www.facebook.com/lordhuron",
+    "youtube": "https://www.youtube.com/channel/UC48UiYdP4S_QuKZXSBcwawg",
+    "spotify": "https://open.spotify.com/artist/6ltzsmQQbmdoHHbLZ4ZN25",
+    "musicbrainz": "https://musicbrainz.org/artist/51c76d97-0635-433c-b26d-66beb81657f8",
+    "allmusic": "https://www.allmusic.com/artist/lord-huron-mn0002571333"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram",
+    "x",
+    "facebook",
+    "youtube",
+    "spotify"
+   ],
+   "concert_ids": [
+    "lord-huron-2026-12-08-the-chicago-theatre"
+   ],
+   "show_count": 1,
+   "posters_collected": 0
+  },
+  {
    "name": "Margo Price",
    "sort_name": "Price, Margo",
    "kind": "solo",
@@ -2168,6 +2204,32 @@
    ],
    "show_count": 3,
    "posters_collected": 2
+  },
+  {
+   "name": "Ratboys",
+   "sort_name": "Ratboys",
+   "kind": "band",
+   "active": true,
+   "disbanded_year": null,
+   "origin": "Chicago, IL, USA",
+   "formed_year": 2010,
+   "website": "https://www.ratboysband.com",
+   "links": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Ratboys",
+    "bandcamp": "https://ratboys.bandcamp.com",
+    "instagram": "https://www.instagram.com/ratboysband"
+   },
+   "verified": [
+    "website",
+    "wikipedia",
+    "bandcamp",
+    "instagram"
+   ],
+   "concert_ids": [
+    "ratboys-2026-12-19-the-salt-shed-the-fairgrounds"
+   ],
+   "show_count": 1,
+   "posters_collected": 1
   },
   {
    "name": "Ryan Adams",

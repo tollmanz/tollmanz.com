@@ -3,9 +3,9 @@
   "description": "Show-specific concert posters collected for the concert archive.",
   "generated_by": "tools/build_posters.py",
   "authority": "posters/_work/records/*.json (per-concert) and the image bytes on disk",
-  "concerts_total": 237,
-  "posters_collected": 80,
-  "coverage_pct": 33.8,
+  "concerts_total": 239,
+  "posters_collected": 81,
+  "coverage_pct": 33.9,
   "acceptance_rule": "A poster is only recorded when it was printed for this specific date and venue, or is a multi-date tour poster whose printed itinerary includes this date and venue. Tour posters that do not name the date, album art, band photos and platform-generated event graphics are all rejected.",
   "quality_bands": {
    "excellent": ">=3000px long edge",
@@ -17,10 +17,10 @@
    "good": 28,
    "ok": 27,
    "low": 6,
-   "excellent": 19
+   "excellent": 20
   },
   "match_tiers": {
-   "exact_show": 55,
+   "exact_show": 56,
    "multi_date_tour_including_show": 23,
    "multi_day_festival_poster_including_this_date": 2
   },
@@ -41,7 +41,7 @@
    "Poster dealer": 1,
    "Casey Burns Creative": 1
   },
-  "total_bytes": 60948615,
+  "total_bytes": 61523453,
   "rights": "Rights retained by the poster artist, venue or promoter. Collected for a personal, non-commercial concert archive. Not licensed for redistribution."
  },
  "posters": [
@@ -5827,6 +5827,56 @@
    "state": "IL",
    "has_poster": false,
    "poster": null
+  },
+  {
+   "concert_id": "lord-huron-2026-12-08-the-chicago-theatre",
+   "event_date": "2026-12-08",
+   "status": "missed",
+   "event_type": "concert",
+   "headliner": "Lord Huron",
+   "festival_name": "",
+   "openers": [],
+   "venue": "The Chicago Theatre",
+   "city": "Chicago",
+   "state": "IL",
+   "has_poster": false,
+   "poster": null
+  },
+  {
+   "concert_id": "ratboys-2026-12-19-the-salt-shed-the-fairgrounds",
+   "event_date": "2026-12-19",
+   "status": "attended",
+   "event_type": "concert",
+   "headliner": "Ratboys",
+   "festival_name": "",
+   "openers": [
+    "Friko",
+    "Florry"
+   ],
+   "venue": "The Salt Shed",
+   "city": "Chicago",
+   "state": "IL",
+   "has_poster": true,
+   "poster": {
+    "file": "posters/ratboys-2026-12-19-the-salt-shed-the-fairgrounds/ratboys-2026-12-19-the-salt-shed-the-fairgrounds-01.webp",
+    "format": "WEBP",
+    "width": 3277,
+    "height": 4096,
+    "bytes": 574838,
+    "sha256": "8a56126e0965a25f245aa5fc0b27218deabefc1f257b337b0f3e0ec99d8113c3",
+    "image_url": "https://cdn.ma.to/prod/a696ec27-70e0-4ceb-a45d-0afecbf9d7b5-original.webp",
+    "source_page_url": "https://ma.to/event/93xrt-winter-jam-ratboys-19-dec-2026",
+    "source_site": "ma.to",
+    "source_site_url": "https://ma.to",
+    "match_tier": "exact_show",
+    "match_evidence": "Official show poster, artwork inspected directly at 3277x4096: headed '93XRT WINTER JAM PRESENTS', 'Ratboys' large, 'WITH SPECIAL GUESTS FRIKO AND FLORRY', and the footer prints 'DECEMBER 19, 2026 * THE SALT SHED * CHICAGO, ILLINOIS', an exact date and venue match naming the full bill. Artwork: two rats flank a Chicago snow globe holding the Morton Salt building, under a dumpster with a 'TARGET: RATS' extermination notice.",
+    "print_year": 2026,
+    "rights_note": "Official show poster commissioned for the 93XRT Winter Jam date. Downloaded for a personal, non-commercial concert archive. Not licensed for redistribution.",
+    "attribution": "93XRT Winter Jam poster, Ratboys with Friko and Florry at The Salt Shed, Dec 19, 2026. Via ma.to.",
+    "megapixels": 13.42,
+    "long_edge_px": 4096,
+    "quality": "excellent"
+   }
   }
  ]
 }
