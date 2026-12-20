@@ -7,12 +7,26 @@ import { buildArtistSlugMap } from "./artists.js";
 // attended-only figures directly rather than reusing that headline number.
 export function buildSongStats(concerts) {
   // Plain for-of, not .filter/.reduce: see the note in shows.11tydata.js.
+  // Mirrors the aggregation in lib/shows/data.js: headliner setlists plus
+  // act-level setlists for watched support sets.
   let showCount = 0;
   let performances = 0;
   for (const c of concerts) {
-    if (c.status === "attended" && c.hasSetlist) {
+    if (c.status !== "attended") continue;
+    let here = c.hasSetlist ? c.setlist.length : 0;
+    for (const act of c.lineup) {
+      if (
+        act.seen === true &&
+        Array.isArray(act.setlist) &&
+        act.setlist.length > 0 &&
+        act.role !== "headliner"
+      ) {
+        here += act.setlist.length;
+      }
+    }
+    if (here > 0) {
       showCount += 1;
-      performances += c.setlist.length;
+      performances += here;
     }
   }
   return { showCount, performances };

@@ -98,9 +98,10 @@ eleventyComputed:
       </div>
     {% endif %}
 
+    {%- set actSetlists = c.lineup | selectattr("setlist") -%}
     {% if c.hasSetlist %}
       <div class="shows-section">
-        <h2 class="shows-section__title">Setlist</h2>
+        <h2 class="shows-section__title">{% if actSetlists.length %}{{ c.canonicalHeadliner }} setlist{% else %}Setlist{% endif %}</h2>
         <ol class="shows-setlist">
           {% for song in c.setlist %}<li>{{ song }}</li>{% endfor %}
         </ol>
@@ -111,6 +112,15 @@ eleventyComputed:
         <p class="shows-note">No recovered setlist. <a href="{{ c.setlistfm_url }}">Check setlist.fm</a>.</p>
       </div>
     {% endif %}
+    {% for act in actSetlists %}
+      <div class="shows-section">
+        <h2 class="shows-section__title">{{ act.artist }} setlist</h2>
+        <ol class="shows-setlist">
+          {% for song in act.setlist %}<li>{{ song }}</li>{% endfor %}
+        </ol>
+        {% if act.setlistfm_url %}<p class="shows-note"><a href="{{ act.setlistfm_url }}">View on setlist.fm</a></p>{% endif %}
+      </div>
+    {% endfor %}
 
     {% if c.tickets.total_cost != null %}
       <div class="shows-section">
