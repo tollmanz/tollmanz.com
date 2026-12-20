@@ -43,10 +43,37 @@ test("alias-rolled music artists seen matches the profile", () => {
 
 test("song aggregation covers every attended setlist entry", () => {
   const expected = data.concerts
-    .filter(c => c.status === "attended" && c.hasSetlist)
-    .reduce((sum, c) => sum + c.setlist.length, 0);
+    .filter(c => c.status === "attended")
+    .reduce((sum, c) => {
+      const headliner = c.hasSetlist ? c.setlist.length : 0;
+      const acts = c.lineup
+        .filter(
+          a =>
+            a.seen === true &&
+            Array.isArray(a.setlist) &&
+            a.setlist.length > 0 &&
+            a.role !== "headliner"
+        )
+        .reduce((s, a) => s + a.setlist.length, 0);
+      return sum + headliner + acts;
+    }, 0);
   const actual = data.songs.reduce((sum, s) => sum + s.count, 0);
   assert.equal(actual, expected);
+});
+
+test("act-level setlists join the songs facet under their own artist", () => {
+  const ratboys = data.concerts.find(
+    c => c.concert_id === "ratboys-2026-12-19-the-salt-shed-the-fairgrounds"
+  );
+  assert.ok(ratboys);
+  assert.equal(ratboys.status, "attended");
+  assert.equal(ratboys.setlist.length, 18);
+  const friko = ratboys.lineup.find(a => a.artist === "Friko");
+  assert.equal(friko.seen, true);
+  assert.equal(friko.setlist.length, 12);
+  const frikoSongs = data.songs.filter(s => s.artist === "Friko");
+  assert.ok(frikoSongs.length >= 12);
+  assert.ok(frikoSongs.some(s => s.title === "Ceremony (New Order cover)"));
 });
 
 test("aliases roll up to canonical names", () => {
